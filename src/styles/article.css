@@ -11,6 +11,13 @@
   margin-top: 18px;
 }
 
+/* A long unbroken string, such as a number written out in full, breaks instead
+   of widening the page. */
+.prose p,
+.prose li {
+  overflow-wrap: break-word;
+}
+
 .prose h2 {
   margin-top: 56px;
   font-size: 26px;
@@ -151,6 +158,12 @@
   overflow: hidden;
 }
 
+/* The box around a table (added at build time): a table too wide for the screen
+   scrolls here instead of widening the page. */
+.prose .table-scroll {
+  overflow-x: auto;
+}
+
 .prose th,
 .prose td {
   padding: 11px 14px;
@@ -207,7 +220,9 @@
   font-weight: 600;
   line-height: 1.3;
   text-align: center;
-  white-space: nowrap;
+  /* A label stays on one line while there is room and wraps evenly when a row
+     of boxes would be wider than the figure. */
+  text-wrap: balance;
 }
 
 .prose .node small {
@@ -218,7 +233,9 @@
 
 .prose .arrow {
   position: relative;
-  flex: none;
+  /* Gives up some length before a row of boxes would be wider than the figure. */
+  flex: 0 1 auto;
+  min-width: 16px;
   width: 28px;
   height: 2px;
   background: var(--muted);
@@ -247,6 +264,7 @@
 /* Labeled arrows (data-label="reads") and several flows in one diagram,
    each with a small name above it. */
 .prose .arrow[data-label] {
+  flex-shrink: 0;
   width: 64px;
 }
 
@@ -414,8 +432,9 @@
    place is set inline (style="--x: 40%"). */
 .prose .scale {
   position: relative;
-  height: 84px;
+  min-height: 84px;
   margin: 12px 14px 0;
+  padding-top: 66px;
 }
 
 .prose .scale .line {
@@ -452,14 +471,18 @@
 }
 
 .prose .scale .ends {
-  position: absolute;
-  left: -14px;
-  right: -14px;
-  top: 66px;
+  /* In the normal flow, so a description that wraps on a phone pushes the
+     caption down instead of covering it. */
   display: flex;
   justify-content: space-between;
+  gap: 16px;
+  margin: 0 -14px;
   color: var(--muted);
   font-size: 13px;
+}
+
+.prose .scale .ends > :last-child {
+  text-align: right;
 }
 
 /* Horizontal bars: a label, a bar sized inline (style="--w: 50%") and a value.
@@ -471,7 +494,7 @@
 
 .prose .hbar {
   display: grid;
-  grid-template-columns: 170px 1fr 58px;
+  grid-template-columns: 170px 1fr 72px;
   align-items: center;
   gap: 14px;
   font-size: 15px;
@@ -730,6 +753,7 @@
     justify-content: center;
   }
   .prose .arrow {
+    min-width: 0;
     width: 2px;
     height: 22px;
   }
