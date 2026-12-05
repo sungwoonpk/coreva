@@ -8,13 +8,13 @@ Each iteration does four things, in the order that Browne and colleagues list in
 
 <figure class="diagram">
 <div class="flow">
-<div class="node">1 Selection: walk down the tree</div>
+<div class="node">1&nbsp;Selection: walk down the tree</div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="node">2 Expansion: add a new child</div>
+<div class="node">2&nbsp;Expansion: add a new child</div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="node">3 Simulation: play to the end</div>
+<div class="node">3&nbsp;Simulation: play to the end</div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="node hl">4 Backpropagation: update the path</div>
+<div class="node hl">4&nbsp;Backpropagation: update the path</div>
 </div>
 <figcaption>One iteration. Thousands of them build a tree that is deep where the play looks promising</figcaption>
 </figure>
