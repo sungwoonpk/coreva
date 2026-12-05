@@ -1,7 +1,7 @@
 // Opens every built page in headless Chrome at phone, in-between and desktop
-// widths and reports two defects: a page that scrolls sideways, and a diagram or
-// chart that does not fit inside its figure. Wide tables may scroll inside their
-// own box. Needs Node 22 and a local Chrome (set CHROME_PATH if it is elsewhere).
+// widths and reports three defects: a page that scrolls sideways, a diagram or
+// chart that does not fit inside its figure, and one that runs into its caption.
+// Wide tables may scroll inside their own box. Needs Node 22 and a local Chrome (set CHROME_PATH if it is elsewhere).
 //
 //   npm run build && npm run check:layout
 //   npm run check:layout -- data-ai/paper-     only pages whose path contains this
@@ -62,18 +62,46 @@ async function inspect() {
     const culprit = [...document.querySelectorAll('body *')].find((el) => el.getBoundingClientRect().right > width + 1 && !scrolls(el));
     problems.push(`page scrolls sideways (${document.documentElement.scrollWidth} px wide)${culprit ? ': ' + name(culprit) : ''}`);
   }
+  // Whether the text or boxes inside an element are wider than the element.
+  // Labels placed outside their anchor on purpose (absolutely positioned, or
+  // pulled out with a negative margin) do not count; the figure frame check
+  // still applies to them.
+  const spills = (el) => {
+    if (el.tagName === 'svg') return false;
+    const style = getComputedStyle(el);
+    if (style.overflowX !== 'visible') return el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1;
+    if (style.display === 'inline') return false;
+    const box = el.getBoundingClientRect();
+    return [...el.childNodes].some((child) => {
+      let rects = [];
+      if (child.nodeType === Node.TEXT_NODE) {
+        const range = document.createRange();
+        range.selectNodeContents(child);
+        rects = [...range.getClientRects()];
+      } else if (child.nodeType === Node.ELEMENT_NODE && !child.classList.contains('arrow')) {
+        const own = getComputedStyle(child);
+        const placed = own.position === 'absolute' || parseFloat(own.marginLeft) < 0 || parseFloat(own.marginRight) < 0;
+        if (!placed) rects = [child.getBoundingClientRect()];
+      }
+      return rects.some((r) => r.width && (r.right > box.right + 1 || r.left < box.left - 1));
+    });
+  };
+  const overlap = (a, b) => a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left + 1 && a.left < b.right - 1;
   for (const figure of document.querySelectorAll('.prose figure')) {
     const frame = figure.getBoundingClientRect();
+    const caption = figure.querySelector('figcaption');
     for (const el of figure.querySelectorAll('*')) {
       // Arrow heads are drawn outside their 2 px line on purpose; SVG shapes are
       // measured by the svg element that holds them.
       if (el.classList.contains('arrow') || (el instanceof SVGElement && el.tagName !== 'svg')) continue;
       const box = el.getBoundingClientRect();
       if (!box.width) continue;
-      const outside = box.right > frame.right + 1 || box.left < frame.left - 1;
-      const spills = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1;
-      if (outside || spills) {
+      if (box.right > frame.right + 1 || box.left < frame.left - 1 || spills(el)) {
         problems.push(`figure does not fit: ${name(el)}`);
+        break;
+      }
+      if (caption && el !== caption && !caption.contains(el) && !el.contains(caption) && overlap(box, caption.getBoundingClientRect())) {
+        problems.push(`figure runs into its caption: ${name(el)}`);
         break;
       }
     }
