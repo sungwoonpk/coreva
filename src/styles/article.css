@@ -151,6 +151,12 @@
   overflow: hidden;
 }
 
+/* The box around a table (added at build time): a table too wide for the screen
+   scrolls here instead of widening the page. */
+.prose .table-scroll {
+  overflow-x: auto;
+}
+
 .prose th,
 .prose td {
   padding: 11px 14px;
@@ -207,7 +213,9 @@
   font-weight: 600;
   line-height: 1.3;
   text-align: center;
-  white-space: nowrap;
+  /* A label stays on one line while there is room and wraps evenly when a row
+     of boxes would be wider than the figure. */
+  text-wrap: balance;
 }
 
 .prose .node small {
