@@ -51,7 +51,7 @@ Do all of these after the last edit, every time:
 - **Visuals**: reread each section and ask whether a diagram, chart, table or example would explain it faster. Decide on purpose, and add one where it truly helps. If nothing helps, leave it
 - **Facts**: check each claim, number and example against the sources once more, and fix anything wrong or misleading
 - **Grammar and wording**: read the whole page aloud in your head for broken or awkward sentences, and for absolutes
-- **Fit**: check every diagram, table and code block at phone width and at the widths in between
+- **Fit**: run `npm run build && npm run check:layout` until it reports no problems. It opens every page at phone, in-between and desktop widths and finds pages that scroll sideways and figures that do not fit or run into their caption. It cannot tell whether a figure reads well, so still look at each new one
 
 - Does each section follow from the one before? Does the running example carry through?
 - Is the definition complete, including what the thing is for?
@@ -77,7 +77,7 @@ A page is one story told in order, not a stack of facts. The reader should feel 
 
 ## Building blocks
 
-Markdown covers paragraphs, lists, tables and code. For a diagram of boxes and arrows, use the HTML below; it follows the theme and turns into a column on narrow screens.
+Markdown covers paragraphs, lists, tables and code. A table wider than the screen scrolls sideways inside its own box, so put the columns that matter first. For a diagram of boxes and arrows, use the HTML below; it follows the theme and turns into a column on narrow screens.
 
 ```html
 <figure class="diagram">
@@ -110,7 +110,7 @@ A bar chart: set each bar's height inline, and mark the bars to notice with `pea
 </figure>
 ```
 
-Arrows can carry a word (`<div class="arrow" data-label="reads" aria-hidden="true"></div>`). A label of about ten characters or more needs the `wide` class (`class="arrow wide"`) so it doesn't touch the boxes, and the node text may need shortening if the row then overflows. One diagram can hold several flows, each under a small name (`<p class="rowname">Read</p>` before its `flow`), for example a write path and a read path.
+Arrows can carry a word (`<div class="arrow" data-label="reads" aria-hidden="true"></div>`). A label of about ten characters or more needs the `wide` class (`class="arrow wide"`) so it doesn't touch the boxes. Box text wraps when a row is tight, while a labeled arrow keeps its length, so shorten the text if the boxes come out tall and thin. Use `&nbsp;` to keep a step number on the same line as its name. One diagram can hold several flows, each under a small name (`<p class="rowname">Read</p>` before its `flow`), for example a write path and a read path.
 
 Horizontal bars, for a few labeled values (see 1.6): a `chart` figure holding `hbars`, each row `<div class="hbar"><span>Label</span><span class="track"><span class="fill" style="--w: 50%"></span></span><span class="value">60 ms</span></div>`, with `peak` on the bar to notice.
 
