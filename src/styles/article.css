@@ -11,6 +11,13 @@
   margin-top: 18px;
 }
 
+/* A long unbroken string, such as a number written out in full, breaks instead
+   of widening the page. */
+.prose p,
+.prose li {
+  overflow-wrap: break-word;
+}
+
 .prose h2 {
   margin-top: 56px;
   font-size: 26px;
