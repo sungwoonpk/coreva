@@ -429,8 +429,9 @@
    place is set inline (style="--x: 40%"). */
 .prose .scale {
   position: relative;
-  height: 84px;
+  min-height: 84px;
   margin: 12px 14px 0;
+  padding-top: 66px;
 }
 
 .prose .scale .line {
@@ -467,14 +468,18 @@
 }
 
 .prose .scale .ends {
-  position: absolute;
-  left: -14px;
-  right: -14px;
-  top: 66px;
+  /* In the normal flow, so a description that wraps on a phone pushes the
+     caption down instead of covering it. */
   display: flex;
   justify-content: space-between;
+  gap: 16px;
+  margin: 0 -14px;
   color: var(--muted);
   font-size: 13px;
+}
+
+.prose .scale .ends > :last-child {
+  text-align: right;
 }
 
 /* Horizontal bars: a label, a bar sized inline (style="--w: 50%") and a value.
