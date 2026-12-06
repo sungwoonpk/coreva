@@ -2,7 +2,7 @@
 
 Each subject has one data file, `src/data/system-design.ts`, `src/data/algorithms.ts` and `src/data/data-ai.ts`, and `src/data/subjects.ts` lists the subjects. The shared shape and helpers (numbering, grouping) are in `src/lib/roadmap.ts`.
 
-- Two levels: **phase** > **topic**. Phases are few (9 to 11), topics are many. Every topic has a `group`; on the roadmap a phase shows its groups and each group expands.
+- Two levels: **phase** > **topic**. Phases are few (9 to 14), topics are many. Every topic has a `group`; on the roadmap a phase shows its groups and each group expands.
 - A topic has a stable `slug`, a `title` and an optional `group`. The group only clusters topics under a small heading inside a phase.
 - Display numbers (`1.1`, `1.2`, ...) are computed from order. Reordering never breaks a link, because URLs use the slug (`/<subject>/<slug>`).
 - Slugs are unique. Rename a title freely, but avoid changing a slug once an article exists.

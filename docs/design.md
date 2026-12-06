@@ -4,7 +4,7 @@ Simple and quiet, in the spirit of Apple's own sites: system font, lots of white
 
 ## Identity
 
-The header shows the logo and the name, **Coreva**. The name links to Home. Browser tabs read `Coreva` on Home, the subject name on a subject's roadmap ("System Design", "Algorithms"), and `<topic> · Coreva` on a topic.
+The header shows the logo and the name, **Coreva**. The name links to Home. Browser tabs read `Coreva` on Home, the subject name on a subject's roadmap ("System Design", "Algorithms", "Data & AI"), and `<topic> · Coreva` on a topic.
 
 The logo is the artwork in `docs/assets/logo-source.png`, a transparent PNG, cropped to the shape. It sits directly on the page in both themes.
 
@@ -16,11 +16,11 @@ The logo is the artwork in `docs/assets/logo-source.png`, a transparent PNG, cro
 
 ## Pages
 
-- **Home (`/`)** is a plain page with a small ocean planet in the middle and one moon per subject circling it on a thin orbit, each with the subject's name under it (`src/components/Moons.astro`). A moon passes in front of the planet and behind it; its name stays above the planet, and while the moon is hidden behind the planet a faint copy of it and its name show through, so it can still be seen and clicked. A moon stops under the pointer or keyboard focus, and the orbit narrows to fit small screens. Home has no search button in the header, since there is nothing on the page to search. The planet (`src/components/Globe.astro`, WebGL2) is all sea in the logo's colors: currents of deep blue, sky, lavender and pink drift past each other, thin clouds drift (there are no waves), and a soft atmosphere fades from blue to pink at the rim. The currents and clouds are baked once into a cube map (no seams, no pinched poles), so each frame stays smooth. It turns slowly on its own axis; drag to turn it in any direction, all the way round, and a flick glides before the slow turn comes back. Without WebGL2 the logo is shown; with reduced motion it holds still but can still be turned by hand.
-- **Subjects.** The site holds several subjects, each under its own path: System Design at `/system-design` and Algorithms at `/algorithms`. Both subjects use the same two components, `RoadmapPage` and `TopicPage`. The menu button at the far right of the header lists Home and the subjects and marks the current one; it closes on outside click or Escape, instantly (a menu still fading out would cancel the page transition).
-- **Roadmap (`/system-design`, `/algorithms`)** is a subject's front page. A side list of phases (always shown, current one highlighted as you scroll) and, for each phase, a rounded list of its groups. A group expands to show its numbered topics.
+- **Home (`/`)** is a plain page with a small ocean planet in the middle and one moon per subject circling it on a thin orbit, each with the subject's name under it (`src/components/Moons.astro`). A moon passes in front of the planet and behind it; its name stays above the planet, and while the moon is hidden behind the planet a faint copy of it and its name show through, so it can still be seen and clicked. A moon stops under the pointer or keyboard focus, and the orbit narrows to fit small screens. Home has no search button in the header, since there is nothing on the page to search. The planet (`src/components/Globe.astro`, WebGL2) is all sea in the logo's colors: currents of deep blue, sky, lavender and pink drift past each other, thin clouds drift (there are no waves), and a soft atmosphere fades from blue to white with a trace of pink. The currents and clouds are baked once into a cube map (no seams, no pinched poles), so each frame stays smooth. It turns slowly on its own axis; drag to turn it in any direction, all the way round, and a flick glides before the slow turn comes back. Without WebGL2 the logo is shown; with reduced motion it holds still but can still be turned by hand.
+- **Subjects.** The site holds several subjects, each under its own path: System Design at `/system-design`, Algorithms at `/algorithms` and Data & AI at `/data-ai`. All of them use the same two components, `RoadmapPage` and `TopicPage`. The menu button at the far right of the header lists Home and the subjects and marks the current one; it closes on outside click or Escape, instantly (a menu still fading out would cancel the page transition).
+- **Roadmap (`/system-design`, `/algorithms`, `/data-ai`)** is a subject's front page. A side list of phases (always shown, current one highlighted as you scroll) and, for each phase, a rounded list of its groups. A group expands to show its numbered topics.
 - **Topic (`/<subject>/<slug>`)** is a reading column with a back link, the number, the title, the article, and previous/next links. On wide screens a sticky folded map of the whole subject sits on the left (`src/components/SideNav.astro`): the phase and the group being read are open, showing only their topics (for 1.1 that is 1.1, 1.2 and 1.3), and every other group and phase is a folded row, so a reader can jump to any topic without going back to the front page. It is hidden on narrow screens. A topic without an article keeps its text in the same place. Article text is 18px with generous line height, short sections under clear headings, plain tables, and boxes-and-arrows diagrams built in HTML so they follow the theme (`src/styles/article.css`). Until an article exists the page says "Coming soon."
-- **Footer** on every page: the author credit and the last updated date (the last commit's date, or the build date without git history).
+- **Footer** on every page: the last updated date (the last commit's date, or the build date without git history).
 
 ## Search
 
@@ -42,14 +42,17 @@ All colors and fonts are CSS custom properties at the top of `src/styles/global.
 | `--border` | Hairline dividers. |
 | `--text`, `--muted` | Body text and secondary text. |
 | `--accent` | Links and the back link. |
+| `--term` | Bold terms where they are defined, and highlighted parts of figures. |
+| `--bad` | Parts of a figure that are wrong or failing. |
+| `--orbit` | The moons' orbit on Home. |
 
 ## Light and dark
 
-- Light is the default, whatever the operating system prefers. Dark uses a true black page with `#1c1c1e` lists.
+- Dark is the default, whatever the operating system prefers. It uses a true black page with `#1c1c1e` lists.
 - The header button switches it and the choice is saved in `localStorage` under `theme`.
 - A tiny inline script in `<head>` applies the saved choice before first paint, so there is no flash.
-- The explicit choice is a `data-theme="light|dark"` attribute on `<html>`. Without it the page is light.
+- The explicit choice is a `data-theme="light|dark"` attribute on `<html>`. Pages are built with `dark`, and a saved choice replaces it.
 
 ## Motion
 
-Colors ease over 0.2 to 0.3s, rows nudge their chevron on hover, in-page jumps scroll smoothly, and page-to-page navigation uses the browser's cross-document view transition (no JavaScript). On the roadmap, clicking the name scrolls back to the top in under half a second instead of reloading. All of it is switched off for `prefers-reduced-motion`.
+Colors ease over 0.2 to 0.3s, rows nudge their chevron on hover, in-page jumps scroll smoothly, and page-to-page navigation uses the browser's cross-document view transition (no JavaScript). On Home, clicking the name does not reload the page. All of it is switched off for `prefers-reduced-motion`.
