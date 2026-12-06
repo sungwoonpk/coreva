@@ -25,7 +25,7 @@ This is the half open loop from [Binary Search](/algorithms/binary-search), with
 
 The question is the only thing that changes from problem to problem, and the array was only one way to ask it. The lower bound is the special case `pred(i) = a[i] >= x`, which gave `first_true` the same answer as Python's `bisect_left` on our example list.
 
-Go builds its standard search on exactly this shape: `sort.Search(n, f)` returns the first index where `f` is true, and its documentation says `f` must be false for a prefix and true for the rest.
+Go builds its standard search on exactly this shape: `sort.Search(n, f)` returns the first index where `f` is true, and requires `f` to be false for a prefix and true for the rest.
 
 ## Finding the Commit That Broke the Test
 

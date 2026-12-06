@@ -138,7 +138,7 @@ Its implementation is the same structure: a dictionary from keys to links in a c
 
 Strict LRU has a cost. Each read changes the list, which in a cache shared by many threads means taking a lock on each read, and each entry carries two extra pointers. Large systems often approximate it instead.
 
-Redis, an in-memory database, doesn't track exact recency. When it needs to evict, it samples a few random keys and removes the one that has gone unused the longest. Its documentation says the exact version would cost more memory, and that sampling about ten keys gets very close to true LRU. PostgreSQL's buffer manager uses a related idea, a clock sweep with a small usage counter for each page.
+Redis, an in-memory database, doesn't track exact recency. When it needs to evict, it samples a few random keys and removes the one that has gone unused the longest. An exact version would cost more memory, and sampling about ten keys gets very close to true LRU. PostgreSQL's buffer manager uses a related idea, a clock sweep with a small usage counter for each page.
 
 Sampling is cheap, and we tested how well it works on the same course requests.
 

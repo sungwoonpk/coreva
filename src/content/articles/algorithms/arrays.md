@@ -103,7 +103,7 @@ Real libraries pick modest factors, because a big factor leaves a lot of unused 
 | Java ArrayList | About 1.5 times | 10, 15, 22, 33, 49, 73 |
 | Go slice, Go 1.27 | Doubling at first, then less | 4, 8, 16, ..., 512, 848, 1280, 1792, 2560 |
 
-The Python and Go rows are what we measured, and the Java row follows the growth rule in OpenJDK's source, which adds half of the current capacity. The Java documentation promises only that adding is amortized constant time.
+The Python and Go rows are what we measured, and the Java row follows the growth rule in OpenJDK's source, which adds half of the current capacity. Java itself promises only that adding to an `ArrayList` takes amortized constant time.
 
 ## What Lives in the Slots
 

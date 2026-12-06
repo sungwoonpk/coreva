@@ -10,7 +10,7 @@ More features are not always better. Each one adds cost to collect and serve, gi
 | Wrapper | Train models on candidate subsets and keep the best | Forward selection, backward elimination | Expensive, and easy to overfit the search |
 | Embedded | The training method selects as it fits | Lasso, tree-based importance | Tied to one model family |
 
-scikit-learn's documentation lists these as univariate selection, recursive feature elimination and model-based selection, and its common pitfalls page explains how pipelines prevent data leakage of the kind shown below.
+In scikit-learn they appear as univariate selection, recursive feature elimination and model-based selection, and putting the selector inside a pipeline prevents data leakage of the kind shown below.
 
 ## The Classic Mistake
 

@@ -133,7 +133,7 @@ Binary search leans on three assumptions, and breaking any of them gives wrong a
 
 Bob, Carol and `dave` were found, but `alice` was reported missing even though it is in the list: the first look at Carol said the target belongs to the left, where the list has no `alice`, because the middle checks assumed an order that the list didn't have. Sorting with the case-insensitive key fixed all four.
 
-**It needs fast access by position.** An array gives the middle in one step. On a linked list, reaching the middle costs a walk, and Java's documentation says that a binary search of a list without fast positional access does a number of link traversals proportional to n, along with only log n comparisons. The advantage disappears.
+**It needs fast access by position.** An array gives the middle in one step. On a linked list, reaching the middle costs a walk. Java's binary search on a list without fast positional access does a number of link traversals proportional to n, along with only log n comparisons. The advantage disappears.
 
 **Inserting into a sorted array is still slow.** Binary search finds the spot in O(log n), but opening a gap shifts the items after it, which is O(n), so Python's `bisect.insort` is dominated by the shifting. When a collection needs both fast search and fast insertion, a balanced tree is the better fit, as in [Balanced Trees and Ordered Maps](/algorithms/balanced-trees).
 

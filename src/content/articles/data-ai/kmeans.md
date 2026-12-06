@@ -13,7 +13,7 @@ Given k:
 
 Each step lowers, or at least doesn't raise, the **inertia**, the sum of squared distances from every point to its center, so the process always converges.
 
-It finds a local minimum, not necessarily the best one. This is Lloyd’s algorithm, the one in the scikit-learn documentation, and Stanford’s CS229 notes present it as the standard clustering algorithm. The inertia is the objective, and the documentation notes that it assumes clusters are convex and isotropic, roughly round blobs.
+It finds a local minimum, not necessarily the best one. This is Lloyd’s algorithm, the standard way to run k-means. The inertia is the objective, and it assumes clusters are convex and isotropic, roughly round blobs.
 
 ## Choosing k
 

@@ -92,7 +92,7 @@ Because the log is reliable, the daemon can replay invalidations that were lost 
 <figcaption>The database's own log drives the deletes</figcaption>
 </figure>
 
-The general technique is **change data capture**. Debezium's FAQ describes it as reading a database's transaction log, and publishing each row change as an event in commit order, and lists removing entries from a cache among its uses.
+The general technique is **change data capture**. It reads a database's transaction log and publishes each row change as an event in commit order, and removing entries from a cache is one of its uses. Debezium is one tool that does this.
 
 This ties into [Event-Driven Architecture](/system-design/event-driven) and [The Transactional Outbox](/system-design/transactional-outbox). The price is more machinery, and a small delay between the commit and the delete.
 

@@ -69,8 +69,8 @@ const pageTitle = title ? (plainTitle ? title : `${title} · ${SITE.name}`) : SI
       <slot />
     </main>
     <script>
-      // On the home page (the first subject's roadmap), the name scrolls back to
-      // the top quickly and smoothly instead of reloading. Elsewhere it links home.
+      // On the home page, the name scrolls back to the top quickly and smoothly
+      // instead of reloading. Elsewhere it links home.
       const DURATION = 450;
       const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 

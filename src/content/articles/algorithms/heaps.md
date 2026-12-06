@@ -101,9 +101,9 @@ The cost is worse on adversarial input: pushing numbers in descending order, so 
 
 ## Priority Queues in Practice
 
-Most languages ship a heap. Python's `heapq` is a min-heap on a list: `heappush`, `heappop` and `heapify`. Java's `PriorityQueue` has offer and poll in O(log n) and peek in O(1). Neither keeps equal priorities in insertion order, and Java's documentation says ties are broken arbitrarily.
+Most languages ship a heap. Python's `heapq` is a min-heap on a list: `heappush`, `heappop` and `heapify`. Java's `PriorityQueue` has offer and poll in O(log n) and peek in O(1). Neither keeps equal priorities in insertion order, and Java breaks ties arbitrarily.
 
-To get first-in order among equal priorities, add a counter as a second part of the key, which Python's documentation recommends.
+To get first-in order among equal priorities, add a counter as a second part of the key.
 
 ```python
 import heapq, itertools

@@ -1,6 +1,6 @@
 > Online experiments go wrong in ways a clean test statistic hides: peeking at results and stopping early, short tests that catch novelty, users who interact with one another, mismatched assignment, and metrics that move for the wrong reason. Each inflates false positives or biases the effect, and each has a known remedy.
 
-The arithmetic of [Controlled Experiments and A/B Tests](/data-ai/ab-testing) assumes a design followed to the end. Real experiments run on dashboards that update daily, on users who talk to each other, and under pressure to ship. This article lists the failures that Kohavi, Longbotham, Sommerfield and Henne described in their survey of controlled experiments on the web, plus the ones our own simulations show.
+The arithmetic of [Controlled Experiments and A/B Tests](/data-ai/ab-testing) assumes a design followed to the end. Real experiments run on dashboards that update daily, on users who talk to each other, and under pressure to ship. This article lists the common failures of controlled experiments on the web, and shows several of them in our own simulations.
 
 ## Peeking
 

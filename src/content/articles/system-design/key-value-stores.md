@@ -23,7 +23,7 @@ The key is `session:9f3a`. The value is a string that holds some JSON, and the s
 
 `EX 1800` says the entry should disappear after 1,800 seconds, so a forgotten session cleans itself up. An expired key is removed in two ways: when a client asks for it after it expired, and by a background process that samples keys that have timeouts.
 
-One gotcha from the Redis documentation: a plain `SET` on a key that has a timeout clears the timeout, so the entry can live forever if the code forgets to set it again.
+One gotcha in Redis: a plain `SET` on a key that has a timeout clears the timeout, so the entry can live forever if the code forgets to set it again.
 
 ## What Fits
 

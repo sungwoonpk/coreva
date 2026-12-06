@@ -9,7 +9,7 @@ Most models compress the training data into weights. k-nearest neighbors keeps a
 3. Take the k closest
 4. Predict the average label, or the majority class, optionally weighting closer cases more
 
-No weights are fitted, so training is instant, and prediction does the work: it needs the whole training set in memory and a search at every query. Brute force costs time proportional to the number of examples. The scikit-learn documentation describes trees that speed up the search, and notes that they lose their advantage as the number of dimensions grows.
+No weights are fitted, so training is instant, and prediction does the work: it needs the whole training set in memory and a search at every query. Brute force costs time proportional to the number of examples. Tree structures can speed up the search, but they lose their advantage as the number of dimensions grows.
 
 ## Choosing k
 

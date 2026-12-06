@@ -19,7 +19,7 @@ The Act is organized by use, not by technology. The same classifier can be minim
 
 ## Prohibited Practices
 
-The Commission says the Act prohibits nine practices.
+The Act prohibits nine practices.
 
 They include: manipulation or deception that distorts behavior, exploiting vulnerabilities, social scoring, assessing or predicting the risk of a natural person committing a criminal offence, untargeted scraping of facial images from the internet or CCTV footage, inferring emotions of a person in workplaces and education institutions, biometric categorisation of protected characteristics, real-time remote biometric identification in publicly accessible spaces for law enforcement, with listed exceptions, and generating non-consensual sexual content or child abuse material.
 
@@ -27,7 +27,7 @@ The ninth was added by the 2026 amendment described below.
 
 ## High-Risk Systems
 
-The Commission lists the high-risk areas as: critical infrastructure, education, product safety components, employment and workers, essential private and public services, remote biometric identification and emotion recognition, law enforcement, migration, asylum and border control, and administration of justice and democratic processes.
+The high-risk areas are: critical infrastructure, education, product safety components, employment and workers, essential private and public services, remote biometric identification and emotion recognition, law enforcement, migration, asylum and border control, and administration of justice and democratic processes.
 
 A system in these areas must meet requirements before it is placed on the market. They include a risk management system, data governance, technical documentation, logging, transparency to users, human oversight, and accuracy, robustness and cybersecurity.
 
@@ -43,7 +43,7 @@ The compute test links to [Counting FLOPs and Memory](/data-ai/compute-accountin
 
 ## When It Applies
 
-The Commission's page says the Act entered into force on 1 August 2024 and became applicable on 2 August 2026, with some exceptions, applying in stages:
+The Act entered into force on 1 August 2024 and became applicable on 2 August 2026, with some exceptions, applying in stages:
 
 | Part | Date |
 | --- | --- |

@@ -50,7 +50,7 @@ The study also found 8 to 18 percent of the HumanEval benchmark overlapping with
 
 ## Grade the Answers
 
-The Claude documentation sorts graders by speed and nuance. Code based grading, such as an exact match or a check that a citation is present, is the fastest and most reliable and the least nuanced. A person is the most flexible and slow and costly, so use people for a sample that calibrates the others.
+Graders differ in speed and nuance. Code based grading, such as an exact match or a check that a citation is present, is the fastest and most reliable and the least nuanced. A person is the most flexible and slow and costly, so use people for a sample that calibrates the others.
 
 A model as grader is fast and flexible and has to be tested for reliability first. Useful tips are a detailed rubric, a constrained output such as a score from 1 to 5, and a different model as the judge than the one that wrote the answer.
 

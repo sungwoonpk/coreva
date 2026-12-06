@@ -76,7 +76,7 @@ The cost of waiting is a loss on a crash, the last window of counts held in memo
 A traditional B tree database updates pages in place, which means random disk writes. Log structured merge trees, or **LSM trees**, turn the writes into sequential ones. The path in RocksDB and LevelDB:
 
 - **The write path**: a write is appended to a log, a sequentially written file, and inserted into an in memory table. The log makes it durable. The in memory table serves reads
-- **Flush**: when the table is full, it is written out as a sorted file, in the background, and writes continue into a new table. LevelDB's notes say the log becomes a level 0 table at about 4 MB
+- **Flush**: when the table is full, it is written out as a sorted file, in the background, and writes continue into a new table. In LevelDB the log becomes a level 0 table at about 4 MB
 - **Compaction**: sorted files are merged into larger ones in levels, using bulk reads and writes, and each level is about 10 times the size of the one above it
 - **The bill**: in RocksDB leveled compaction has a write amplification that is often larger than 10, since a byte is rewritten as it moves down the levels. Reads can touch a file at each level, and too many level 0 files hurt reads, which is why Bloom filters and compaction exist
 - **The ceiling**: the write throughput of an LSM database directly depends on the speed at which compactions can occur, and when compaction falls behind, writes stall

@@ -71,7 +71,7 @@ Old files still occupy storage until a cleanup job, often called vacuum or expir
 
 ## Schema and Partition Evolution
 
-Iceberg's specification lists evolution as a goal: safe add, drop, reorder and rename of columns, even in nested structures. It tracks columns by an internal ID rather than name or position, so a rename doesn't break old files. 
+Iceberg sets out to make evolution safe: add, drop, reorder and rename of columns, even in nested structures. It tracks columns by an internal ID rather than name or position, so a rename doesn't break old files. 
 
 It also treats partitioning as table configuration and plans reads using predicates on data values, so queries needn't mention partition columns, and the partitioning can change over time. These are the files-level counterpart to the contract rules of [Data Contracts and Schema Changes](/data-ai/data-contracts).
 

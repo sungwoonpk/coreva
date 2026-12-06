@@ -1,10 +1,18 @@
 # Coreva
 
-A text-first study guide with one ordered roadmap per subject: **System Design** (fundamentals, building blocks, distributed systems, patterns and the classic papers) and **Algorithms** (the data structures, techniques and strategies behind coding problems). It is for learning concepts, not for practicing exercises. The site name is **Coreva** and lives in `src/config.ts`.
+A text-first study guide with one ordered roadmap per subject: **System Design** (fundamentals, building blocks, distributed systems, patterns and the classic papers), **Algorithms** (the data structures, techniques and strategies behind coding problems) and **Data & AI** (from data and math through machine learning and language models to the landmark papers). It is for learning concepts, not for practicing exercises. The site name is **Coreva** and lives in `src/config.ts`.
 
 ## Status
 
-Both subjects are fully written: System Design has 9 phases and 187 topics, and Algorithms has 11 phases and 137 topics, from Foundations to Hard Problems. Each subject's front page shows its phases and groups; groups expand to show topics, and a search field filters the page as you type. Home shows a slowly turning planet in the logo's colors, with one moon per subject circling it. The header has search across both subjects, a theme toggle and a menu for Home and the subjects. A topic without an article says "Coming soon."
+All three subjects are fully written:
+
+| Subject | Phases | Topics |
+| --- | --- | --- |
+| System Design | 9 | 187 |
+| Algorithms | 11 | 137 |
+| Data & AI | 14 | 260 |
+
+Each subject's front page shows its phases and groups; groups expand to show topics, and a search field filters the page as you type. Home shows a slowly turning planet in the logo's colors, with one moon per subject circling it. The header has search across all subjects, a toggle between the dark theme (the default) and the light one, and a menu for Home and the subjects. A topic without an article says "Coming soon."
 
 ## Why this shape
 
@@ -12,7 +20,7 @@ Both subjects are fully written: System Design has 9 phases and 187 topics, and 
 | --- | --- |
 | Few phases, many numbered topics | Easy to see where you are (`4.12`), and topics can grow without reshaping the roadmap. |
 | One topic, one article | Small focused reads, simple progress, simple links between topics. |
-| Static site (Astro) | Fast, no server, writing is plain Markdown later. |
+| Static site (Astro) | Fast, no server, writing is plain Markdown. |
 | Roadmap as a data file | The site structure comes from one place, so reordering is a one-line change. |
 
 ## Run it
@@ -26,10 +34,10 @@ npm run dev      # http://localhost:4321
 
 | To do this | Do this |
 | --- | --- |
-| Change the name or author credit | Edit `SITE` in `src/config.ts`. |
+| Change the site name or description | Edit `SITE` in `src/config.ts`. |
 | Add a subject | Add its data file in `src/data/`, list it in `src/data/subjects.ts`, and add `index.astro` and `[slug].astro` under `src/pages/<subject>/` (copy an existing subject's two files). |
 | Write a topic's article | Add `src/content/articles/<subject>/<slug>.md` and follow [docs/writing.md](docs/writing.md). |
-| Add, rename or move a topic | Edit `src/data/system-design.ts` or `src/data/algorithms.ts`. Numbers follow the order. |
+| Add, rename or move a topic | Edit the subject's file in `src/data/` (`system-design.ts`, `algorithms.ts` or `data-ai.ts`). Numbers follow the order. |
 | Change colors or fonts | Edit the tokens at the top of `src/styles/global.css`. |
 | Check everything | `npm run check` (type check plus a full build). |
 | Check that pages fit every width | `npm run build && npm run check:layout` (needs Node 22 and Google Chrome; set `CHROME_PATH` if Chrome is not in the usual macOS place). |
@@ -41,4 +49,4 @@ npm run dev      # http://localhost:4321
 | [docs/design.md](docs/design.md) | Visual design, tokens, theming, search. |
 | [docs/roadmap.md](docs/roadmap.md) | How the roadmap data works and how topics become articles. |
 | [docs/writing.md](docs/writing.md) | How articles read: voice, shape, sources, diagrams. |
-| [docs/decisions/](docs/decisions/) | Short records of the decisions that shape the project: static site, roadmap as data, nine phases, distributed data in one phase, our own patterns, subjects and the Algorithms roadmap, and its revision. |
+| [docs/decisions/](docs/decisions/) | Short records of the decisions that shape the project: static site, roadmap as data, nine phases, distributed data in one phase, our own patterns, subjects and the Algorithms roadmap, its revision, and the Data & AI roadmap. |

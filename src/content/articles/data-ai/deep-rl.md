@@ -53,7 +53,7 @@ Henderson and colleagues' study found that variation from seeds and implementati
 
 - **AlphaZero** reached superhuman strength in chess, shogi and Go from self-play, given only the rules, with search guided by a network
 - **Robotics, control and recommendation**, often trained in simulation first
-- **Offline RL** learns from logged data without acting, and Levine and colleagues' tutorial explains why estimating actions the data rarely took is the main difficulty
+- **Offline RL** learns from logged data without acting, and the main difficulty is estimating the value of actions the data rarely took
 - **Language models** are tuned with reinforcement learning from feedback, as in [Reinforcement Learning from Human Feedback](/data-ai/rlhf)
 
 ## Before Using It

@@ -75,7 +75,7 @@ A reply that uses a student's own data must be cached for that student alone. Th
 
 Exact matching misses paraphrases: "is this the 9th edition" and "which edition is this" are different strings. A **semantic cache** embeds the question, a topic of [Semantic Search with Embeddings](/system-design/embeddings), and looks for the nearest stored question. If the similarity passes a threshold, it returns the stored answer.
 
-GPTCache uses a vector store for similarity search, and its documentation warns that false positives on hits and false negatives on misses occur.
+GPTCache uses a vector store for similarity search, so false positives on hits and false negatives on misses occur.
 
 A semantic cache has a similarity threshold, the minimum score to count as a match, and a time to live, both editable. A response served from the cache costs no output tokens.
 

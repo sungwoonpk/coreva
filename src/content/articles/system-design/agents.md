@@ -8,7 +8,7 @@ That freedom is what makes agents useful, and what makes them costly, slow and r
 
 ## A Workflow or an Agent
 
-Anthropic's article on building effective agents draws the line. In a **workflow**, language models and tools are orchestrated through predefined code paths. In an **agent**, the model dynamically directs its own process and tool use.
+What separates the two is who decides the path. In a **workflow**, language models and tools are orchestrated through predefined code paths. In an **agent**, the model dynamically directs its own process and tool use.
 
 The advice is to find the simplest solution possible, and to increase complexity just when needed. Agentic systems often trade latency and cost for better results on a task, and optimizing a single call with retrieval and examples is often enough.
 
@@ -103,7 +103,7 @@ With a success rate of 60 percent and independent trials, our arithmetic gives 3
 
 ## Designing Tools
 
-Anthropic's article spends most of its appendix on tools, and says its team spent more time on them than on the prompt. Its example is a coding agent that kept making mistakes with relative file paths, which stopped when the tool was changed to require absolute paths.
+Anthropic's team has reported spending more time on tools than on the prompt. Its example is a coding agent that kept making mistakes with relative file paths, which stopped when the tool was changed to require absolute paths.
 
 The idea is to design the interface so mistakes are hard to make, which it calls poka-yoke, from the Japanese term for mistake proofing.
 

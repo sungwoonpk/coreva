@@ -36,7 +36,7 @@ The tidy table has 9 rows and 3 columns, against 3 rows and 4 columns, and it ho
 
 ## Common Ways Data Is Messy
 
-Wickham's paper lists the recurring patterns, and each has a fix:
+Untidy data tends to follow a few recurring patterns, and each has a fix:
 
 - **Column headers are values**: seasons, years or weeks in the headers, as above, fixed by melting
 - **Several variables in one column**: a field such as "CS101-8th" holding the course and the edition, fixed by splitting it

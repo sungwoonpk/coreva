@@ -127,7 +127,7 @@ The same list, with the same arrows, went from 3 ms to a full second after its n
 
 The advantage on edits is not as clear as it seems either. Inserting at a random position needs the position first, and a linked list finds it by walking. We inserted 20,000 items at random positions in a list of 100,000. The array shifted items with a block copy and took 149 ms.
 
-The linked list walked to each position and took 1,570 ms, more than ten times longer, even though its nodes sat in mostly sequential memory. Rust's documentation for its own linked list gives similar advice: reach for a vector or a ring buffer first, because array based containers are usually faster and use less memory.
+The linked list walked to each position and took 1,570 ms, more than ten times longer, even though its nodes sat in mostly sequential memory. The same advice holds for the linked list in Rust's standard library: reach for a vector or a ring buffer first, because array based containers are usually faster and use less memory.
 
 ## Where Linked Lists Win
 
@@ -135,7 +135,7 @@ Linked lists earn their place when you already hold the node and want to edit ar
 
 - **Edit at a node you hold**: unlink it or insert next to it in O(1), with no search. A cache that moves the most recently used entry to the front does this on each access, as in [Building an LRU Cache](/algorithms/lru-cache)
 - **Stable addresses**: nodes stay where they are when others are added or removed, so a pointer to one stays valid
-- **Several lists at once**: the Linux kernel embeds the link fields inside its own structures, so one object can sit on several lists and no separate node has to be allocated. Its documentation warns about poor locality too, and calls a plain array the better choice where one would do
+- **Several lists at once**: the Linux kernel embeds the link fields inside its own structures, so one object can sit on several lists and no separate node has to be allocated. The price is poor locality here too, so a plain array is the better choice where one would do
 - **Joining lists**: connecting the end of one list to the head of another is a pointer change
 
 [Reversing and Merging Linked Lists](/algorithms/reversing-merging-lists) works with the pointer edits in this article, and [Stacks](/algorithms/stacks) and [Queues and Deques](/algorithms/queues-deques) show structures that are often built on top of them.

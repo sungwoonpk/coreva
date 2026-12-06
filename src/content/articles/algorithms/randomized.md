@@ -70,7 +70,7 @@ Repeating an algorithm to push down its error is called **amplification**. Karge
 ## Randomness in Practice
 
 - **Seeds**: a generator started from a fixed seed repeats its numbers, so a test that fails can be rerun exactly. Use a fixed seed in tests and a fresh one in production
-- **Not cryptographic**: Python's `random` is the Mersenne Twister, which is completely deterministic. The documentation says to use the `secrets` module for security uses
+- **Not cryptographic**: Python's `random` is the Mersenne Twister, which is completely deterministic. Use the `secrets` module for security uses
 - **Independence**: repeated trials must use fresh random choices, or the error bound doesn't multiply
 - **Cost of a rare failure**: choose the number of repetitions so the chance of failure is far below the chance of other faults, like a hardware error
 

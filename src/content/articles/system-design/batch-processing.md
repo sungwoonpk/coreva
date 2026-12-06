@@ -40,7 +40,7 @@ def reduce_fn(course, counts):
     return (course, sum(counts))
 ```
 
-Between the two, the framework does the **shuffle**: it moves each pair with the same key to the same reducer and sorts them by key. Hadoop's tutorial describes it as the reducers fetching each mapper's share of the output over the network, and grouping it by key.
+Between the two, the framework does the **shuffle**: it moves each pair with the same key to the same reducer and sorts them by key. Each reducer fetches its share of every mapper's output over the network and groups it by key.
 
 | Course | Values After the Shuffle | Reduce Output |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Between the two, the framework does the **shuffle**: it moves each pair with the
 <figcaption>The framework splits the input, groups the map output by key and writes the reduce output</figcaption>
 </figure>
 
-Each map task reads one slice of the input, called a split, and Hadoop's tutorial says the number of map tasks follows the number of input blocks: its example is 10 TB of input in 128 MB blocks, which makes about 82,000 maps.
+Each map task reads one slice of the input, called a split, and the number of map tasks follows the number of input blocks: 10 TB of input in 128 MB blocks makes about 82,000 maps.
 
 Google ran jobs with 200,000 map tasks and 5,000 reduce tasks on 2,000 machines, with each map task reading 16 to 64 MB of input.
 

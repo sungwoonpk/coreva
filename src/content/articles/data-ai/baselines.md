@@ -59,7 +59,7 @@ Rule 3 of the same guide says to choose machine learning over a complex heuristi
 
 ## Turning a Heuristic Into a Feature
 
-A good rule need not be discarded when a model arrives. The guide says to turn heuristics into features or handle them outside the model. 
+A good rule need not be discarded when a model arrives. Turn it into a feature, or handle it outside the model. 
 
 We tested it: feeding the rung 7 table's suggestion into the ridge model as one more input gave $3.23, the same as without it ($3.22), because the model had already learned what the table knew. When a rule encodes knowledge the data can't show, such as a new policy, the same move would carry it into the model.
 

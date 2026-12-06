@@ -79,7 +79,7 @@ for student in ["Ana", "Ben", "Cy", "Dee", "Eli"]:
 print(list(recent))        # ['Cy', 'Dee', 'Eli']
 ```
 
-That is the last three check-ins at the library door, with no code to drop old entries. Java's `ArrayDeque` plays the same role, and its documentation says it is likely faster than `LinkedList` as a queue and faster than `Stack` as a stack.
+That is the last three check-ins at the library door, with no code to drop old entries. Java's `ArrayDeque` plays the same role, and is likely faster than `LinkedList` as a queue and faster than `Stack` as a stack.
 
 ## Example: Office Hours Round Robin
 

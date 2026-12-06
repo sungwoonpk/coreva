@@ -6,7 +6,7 @@ A model that predicts has a target to be wrong about. A clustering has only the 
 
 The **silhouette** of a point compares a, its average distance to the other points in its own cluster, with b, its average distance to the points of the nearest other cluster: (b − a) / max(a, b). It runs from −1 to 1. Near 1 means the point sits well inside its cluster, near 0 on a boundary and negative means it may be in the wrong cluster.
 
-The average over points is the silhouette score, and scikit-learn’s documentation uses it to compare numbers of clusters. Other internal scores, such as the Davies–Bouldin and Calinski–Harabasz indexes, also reward compact, separated groups.
+The average over points is the silhouette score, a common way to compare numbers of clusters. Other internal scores, such as the Davies–Bouldin and Calinski–Harabasz indexes, also reward compact, separated groups.
 
 **Inertia**, the total squared distance to the centers, falls with every added cluster and can't choose k alone. For mixture models, likelihood-based scores such as BIC work, as in [Gaussian Mixtures and the EM Algorithm](/data-ai/gmm-em).
 

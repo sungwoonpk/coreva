@@ -121,7 +121,7 @@ For random keys, a plain tree of 200,000 keys was 47 levels tall and an AVL tree
 
 Other schemes trade the strictness of balance for cheaper repairs. A **red-black tree** colors nodes red or black and keeps rules that limit how unevenly the colors can stack, which keeps the height under 2 log₂ n. It is a binary form of a 2-3-4 tree, a perfectly balanced tree whose nodes hold one to three keys.
 
-An update to a red-black tree needs at most a couple of rotations: the Linux kernel's documentation says at most two for an insert and three for a delete, a bounded cost per update.
+An update to a red-black tree needs at most a couple of rotations: in the Linux kernel's version, at most two for an insert and three for a delete, a bounded cost per update.
 
 Lookups are slightly slower than in an AVL tree because the tree can be a bit taller. The kernel uses them for I/O scheduling, timers and memory areas, and Java's `TreeMap` is a red-black tree with log n guaranteed for lookup, insert and remove.
 

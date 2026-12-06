@@ -50,7 +50,7 @@ We also ran 2.4 million Fisher–Yates shuffles of 4 items and compared the coun
 
 ## A Limit Set by the Generator
 
-A shuffle can only produce as many orders as its generator has states. Python's `random` uses the Mersenne Twister, whose period is 2¹⁹⁹³⁷ − 1. The documentation notes that the largest list for which all orders fit within that period has length 2,080. We checked it: 2,080! is about 2¹⁹⁹³², which is below the period, and 2,081! is above it. For longer lists, most orders can't be produced, however fair the shuffle is.
+A shuffle can only produce as many orders as its generator has states. Python's `random` uses the Mersenne Twister, whose period is 2¹⁹⁹³⁷ − 1. The largest list for which all orders fit within that period has length 2,080. We checked it: 2,080! is about 2¹⁹⁹³², which is below the period, and 2,081! is above it. For longer lists, most orders can't be produced, however fair the shuffle is.
 
 ## Sampling From a Stream
 

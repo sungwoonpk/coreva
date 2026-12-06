@@ -89,7 +89,7 @@ Time follows the same shape. Sorting a million integers took 165 ms when random,
 
 ## The Quick Sort Family
 
-When equal items don't need to keep their order, libraries often prefer a quick sort hybrid. The Java standard library sorts arrays of primitives such as `int` with a dual-pivot quicksort, since equal integers can't be told apart and stability means nothing. Objects go to a merge based sort, which the documentation requires to be stable.
+When equal items don't need to keep their order, libraries often prefer a quick sort hybrid. The Java standard library sorts arrays of primitives such as `int` with a dual-pivot quicksort, since equal integers can't be told apart and stability means nothing. Objects go to a merge based sort, and Java requires that one to be stable.
 
 Go's `sort` package has used pattern-defeating quicksort since Go 1.19. It switches to heapsort when too many partitions are unbalanced, which guards the worst case, the safeguard described in [Quick Sort](/algorithms/quick-sort). Rust's unstable sort works the same way: it combines quick sort's typical speed with heapsort as a fallback, and runs in linear time on sorted or reversed input.
 

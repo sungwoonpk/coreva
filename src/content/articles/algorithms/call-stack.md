@@ -37,7 +37,7 @@ The depth you can reach is the stack size divided by the frame size, so it diffe
 
 The numbers vary with the machine and the size of each frame, so read them as orders of magnitude. Our C frame was 32 bytes, and a function with more local variables reaches less. Java depends on the platform and the setting, and the default thread stack is 1 MB on Linux on x86-64, adjustable with the `-Xss` option.
 
-Python's limit can be raised with `sys.setrecursionlimit`. On Python 3.13, raising it to 200,000 let a recursive sum 150,000 calls deep finish. The documentation warns that a limit set too high can crash the interpreter, so raising it is a patch and not a design.
+Python's limit can be raised with `sys.setrecursionlimit`. On Python 3.13, raising it to 200,000 let a recursive sum 150,000 calls deep finish. A limit set too high can crash the interpreter, so raising it is a patch and not a design.
 
 ## Depth Is the Space Cost
 
