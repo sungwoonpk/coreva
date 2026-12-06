@@ -25,7 +25,7 @@ Writing transformations as code gives us what software already has: version hist
 
 ## Materializations
 
-The dbt documentation lists five ways to persist a model, and the choice is a performance decision:
+dbt has five ways to persist a model, and the choice is a performance decision:
 
 | Materialization | What It Does | Use When |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The dbt documentation lists five ways to persist a model, and the choice is a pe
 | Ephemeral | Inlined into dependents, not stored | Small helper steps used once or twice |
 | Materialized view | The database keeps it fresh | Where the database supports it |
 
-The documentation's advice is to start with views and change only when performance requires it, and not to begin with incremental models, which need extra configuration.
+A good default is to start with views and change only when performance requires it. Incremental models are a poor starting point, since they need extra configuration.
 
 ## The Price of Incremental
 

@@ -4,7 +4,7 @@
 
 ## The Three Layers
 
-The Databricks documentation describes the medallion architecture as layers that denote the quality of data, and calls it a recommended practice and not a requirement. The idea is older than the name, and many teams use staging, core and marts, or raw, clean and curated.
+The medallion architecture, a name Databricks uses, is a set of layers that mark the quality of data. It is a recommended practice and not a requirement. The idea is older than the name, and many teams use staging, core and marts, or raw, clean and curated.
 
 | | Bronze: Raw | Silver: Cleaned | Gold: Curated |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The Databricks documentation describes the medallion architecture as layers that
 | Users | Pipelines, audits | Analysts, data scientists | Business users, dashboards, ML |
 | Changes | Appended, never edited | Rebuilt from bronze | Rebuilt from silver |
 
-The guidance for bronze is to do almost nothing: keep the source's state, append incrementally, and store most fields as strings or binary to guard against unexpected schema changes, adding columns such as the source file name and the load time. Silver is where the cleaning happens: schema enforcement, handling of nulls, deduplication, late and out-of-order data, and quality checks. The documentation also recommends that bad records go to quarantine and not vanish.
+The guidance for bronze is to do almost nothing: keep the source's state, append incrementally, and store most fields as strings or binary to guard against unexpected schema changes, adding columns such as the source file name and the load time. Silver is where the cleaning happens: schema enforcement, handling of nulls, deduplication, late and out-of-order data, and quality checks. Bad records are best sent to quarantine and not left to vanish.
 
 ## A Run Through the Layers
 

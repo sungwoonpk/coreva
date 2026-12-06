@@ -55,7 +55,7 @@ Manheim and Garrabrant separate it into several failure modes and argue that the
 | Add guardrail metrics | Sellers who edit the suggestion by more than $10, complaints, a minimum sell rate |
 | Revisit when the product changes | The link holds only while the sellers' behavior holds |
 
-Zinkevich's "Rules of Machine Learning" advises a simple, observable and attributable metric for the first objective, and another rule in the guide warns against adding features once misaligned objectives are the real problem. That is the right order: pick something measurable, then keep checking that it still points the right way.
+A good first objective is simple, observable and attributable. Once a misaligned objective is the real problem, adding features won't solve it. That is the right order: pick something measurable, then keep checking that it still points the right way.
 
 The final check is a live experiment. An offline score estimates what would happen, and only a controlled comparison of the old and new suggestion shows what does happen, as in [Controlled Experiments and A/B Tests](/data-ai/ab-testing). In our case the experiment would compare two groups of sellers, one shown the 1.05 suggestion and one the 0.90 suggestion, and compare their sales.
 

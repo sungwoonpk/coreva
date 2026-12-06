@@ -4,13 +4,13 @@ Moving to files in object storage gave us cheap capacity and removed the databas
 
 ## File Formats
 
-Analytical data is stored in **columnar** formats such as Apache Parquet. The Parquet documentation describes the layout: a file is split into **row groups**, each row group holds one chunk per column, and a footer stores metadata including per-chunk statistics.
+Analytical data is stored in **columnar** formats such as Apache Parquet. A Parquet file is split into **row groups**, each row group holds one chunk per column, and a footer stores metadata including per-chunk statistics.
 
 A query that needs two columns reads only those chunks, and a statistic such as the minimum and maximum lets it skip a chunk altogether. [OLTP, OLAP and Data Warehouses](/system-design/oltp-olap) gave the case for columns, and the same idea carries into files.
 
 
 
-The Parquet documentation recommends large row groups, in the range of 512 MB to 1 GB, so reads are long and sequential, at the cost of more buffering when writing. In practice, aim for files of tens to hundreds of megabytes.
+Parquet favors large row groups, in the range of 512 MB to 1 GB, so reads are long and sequential, at the cost of more buffering when writing. In practice, aim for files of tens to hundreds of megabytes.
 
 ## Partitioning
 
@@ -25,7 +25,7 @@ We modeled the textbook app's click events: 500,000 rows a day at 100 bytes each
 | By day, a file every minute from streaming | 525,600 | 35 KB | 10,080 |
 | By seller then day, 10,000 sellers | 3,650,000 | 5 KB | 70,000 |
 
-The same data, in the same bytes, takes 365 files or 3.65 million. The last two layouts hit the **small files problem**: each file carries open and metadata cost, listing millions of objects is slow, and the engine spends its time on overhead. The Delta Lake paper by Armbrust and colleagues gives the guidance: keep frequently accessed data close together sequentially, make objects large but not too large, and avoid listing operations.
+The same data, in the same bytes, takes 365 files or 3.65 million. The last two layouts hit the **small files problem**: each file carries open and metadata cost, listing millions of objects is slow, and the engine spends its time on overhead. The remedy is to keep frequently accessed data close together sequentially, make objects large but not too large, and avoid listing operations.
 
 ## Choosing the Partition Column
 

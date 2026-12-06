@@ -34,7 +34,7 @@ Without a balancing term, three of the eight experts were never chosen. With it,
 
 ## Balancing
 
-The Switch paper adds an auxiliary loss that pushes the router to spread tokens evenly, and sets a **capacity**: how many tokens an expert takes before the rest are dropped or passed on. The aim is predictable hardware use, which is also why strict balance can cost some accuracy.
+Switch Transformers add an auxiliary loss that pushes the router to spread tokens evenly, and sets a **capacity**: how many tokens an expert takes before the rest are dropped or passed on. The aim is predictable hardware use, which is also why strict balance can cost some accuracy.
 
 ## Trade-Offs
 

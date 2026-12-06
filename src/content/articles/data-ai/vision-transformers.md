@@ -18,7 +18,7 @@ A learned **class token** or an average over patches produces the image label.
 
 ## Fewer Built-In Assumptions
 
-A convolution assumes that neighboring pixels matter together and that a pattern means the same anywhere. A transformer assumes neither: from the start, every patch can attend to every other, and it must learn from data which neighbors matter. The paper says Vision Transformers lack some of the **inductive biases** of convolutional networks, so they do worse when trained on insufficient data, and that training on large datasets trumps this bias.
+A convolution assumes that neighboring pixels matter together and that a pattern means the same anywhere. A transformer assumes neither: from the start, every patch can attend to every other, and it must learn from data which neighbors matter. Vision Transformers therefore lack some of the **inductive biases** of convolutional networks. They do worse when trained on insufficient data, and training on large datasets trumps this bias.
 
 ## Our Small Test
 

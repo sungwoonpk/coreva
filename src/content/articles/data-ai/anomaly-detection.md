@@ -13,7 +13,7 @@ Fraud, scam listings, failing machines and data pipeline faults are rare, vary a
 | Reconstruction | A model of normal data rebuilds anomalies badly | PCA reconstruction error, autoencoders | Needs a good model of normal |
 | One-class | Fit a boundary around normal data | One-class SVM | Sensitive to settings and scale |
 
-The scikit-learn documentation separates **outlier detection**, where the training data may contain anomalies and we want to find them, from **novelty detection**, where the training data is clean and we look for new anomalies later.
+It helps to separate **outlier detection**, where the training data may contain anomalies and we want to find them, from **novelty detection**, where the training data is clean and we look for new anomalies later.
 
 ## Isolation Forest
 

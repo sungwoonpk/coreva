@@ -14,7 +14,7 @@ Intuitively, a boundary with a wide margin is less sensitive to small changes in
 
 ## Support Vectors
 
-Only points on the margin, or inside it or on the wrong side, affect the solution. Delete any other point and the boundary doesn't move. These are the **support vectors**. The scikit-learn documentation notes that because the decision function uses only a subset of the training points, the support vectors, it is also memory efficient.
+Only points on the margin, or inside it or on the wrong side, affect the solution. Delete any other point and the boundary doesn't move. These are the **support vectors**. Because the decision function uses only this subset of the training points, it is also memory efficient.
 
 On 230 points that a line separates with a gap, our SVM found a minimum functional margin of 0.88 and only 7 points at or near that margin, 3 percent of the data, while the other 223 could have been removed without changing it.
 

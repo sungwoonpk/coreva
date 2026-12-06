@@ -1,6 +1,6 @@
 > An **agent** is anything that perceives its environment through sensors and acts on it through actuators. A **rational** agent picks the action expected to do best by a stated performance measure, given what it has perceived so far. Classical AI starts here: describe the task environment precisely, then choose an agent design that suits it.
 
-The earlier parts of this book mostly built models that answer a question: what price, how likely a scam. This part asks a different one: what should a program do, step after step? That is the oldest framing of the field. The authors of the standard textbook describe AI as the study of agents that receive percepts from the environment and perform actions.
+The earlier parts of this book mostly built models that answer a question: what price, how likely a scam. This part asks a different one: what should a program do, step after step? That is the oldest framing of the field. A standard way to define AI is as the study of agents that receive percepts from the environment and perform actions.
 
 ## The Task: Collecting Returned Books
 

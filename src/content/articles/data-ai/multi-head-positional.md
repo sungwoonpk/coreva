@@ -29,7 +29,7 @@ The original Transformer adds to each position a fixed vector of sines and cosin
 | 2 | 0.909 | −0.416 | 0.199 | 0.980 |
 | 3 | 0.141 | −0.990 | 0.296 | 0.955 |
 
-Early dimensions change quickly, like a second hand, and later ones slowly, like an hour hand, so every position gets a distinct pattern. The paper reports nearly the same results with positions learned as ordinary weights.
+Early dimensions change quickly, like a second hand, and later ones slowly, like an hour hand, so every position gets a distinct pattern. In the original Transformer experiments, positions learned as ordinary weights gave nearly the same results.
 
 ## Does It Matter
 

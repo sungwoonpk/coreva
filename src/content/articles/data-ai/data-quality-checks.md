@@ -40,13 +40,13 @@ Whatever the tool, a check is a stated expectation, an automatic run and a clear
 - **After transformation**: uniqueness of keys, references between tables, ranges and business rules
 - **Before serving**: checks on the training table and on feature distributions
 
-The Google paper on data validation argues for catching errors early, since they propagate through pipelines and feedback loops, and for checking the data directly instead of relying on a drop in model quality. A model is resilient to noise and can lose accuracy only slightly, or only on one slice, so a model metric is a late and weak alarm.
+It pays to catch errors early, since they propagate through pipelines and feedback loops, and to check the data directly instead of relying on a drop in model quality. A model is resilient to noise and can lose accuracy only slightly, or only on one slice, so a model metric is a late and weak alarm.
 
 ## Schema and Distribution Checks for ML
 
-That paper describes the system Google uses for machine learning pipelines. It rests on a **schema** that states what correct data looks like: which features exist, their types, their allowed domains and how often they may be missing. Each new batch is validated against it. It also checks for **skew** between training and serving data, such as a feature whose value differs between the two or whose distribution has shifted.
+Google built such a system for its machine learning pipelines. It rests on a **schema** that states what correct data looks like: which features exist, their types, their allowed domains and how often they may be missing. Each new batch is validated against it. It also checks for **skew** between training and serving data, such as a feature whose value differs between the two or whose distribution has shifted.
 
-A point with wide reach is that the authors found that classic statistical tests, such as chi-squared, are too sensitive at ML data volumes, since the test statistic's variance shrinks with the number of examples, so tiny differences become significant.
+A finding with wide reach is that classic statistical tests, such as chi-squared, are too sensitive at ML data volumes, since the test statistic's variance shrinks with the number of examples, so tiny differences become significant.
 
 They sought a distance measure whose meaning teams could understand and tune, and designed alerts to be high precision, because on-call engineers ignore spammy or unactionable ones. The lesson of [Statistical Power and Sample Size](/data-ai/power-sample-size) shows up in operations: with millions of rows, "statistically significant" is almost always true and tells us nothing.
 

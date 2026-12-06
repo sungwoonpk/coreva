@@ -4,7 +4,7 @@ Each page of this part has been about one kind of risk: biased outcomes, leaked 
 
 ## What the Framework Is
 
-The National Institute of Standards and Technology released AI RMF 1.0 in January 2023. It describes itself as intended for voluntary use, and it is non-sector-specific and use-case agnostic. NIST released a Generative AI Profile, NIST AI 600-1, on July 26, 2024. NIST's page also says the framework is being revised as part of the White House AI Action Plan, so check for the current version.
+The National Institute of Standards and Technology released AI RMF 1.0 in January 2023. It describes itself as intended for voluntary use, and it is non-sector-specific and use-case agnostic. NIST released a Generative AI Profile, NIST AI 600-1, on July 26, 2024. The framework is also being revised as part of the White House AI Action Plan, so check for the current version.
 
 The framework defines risk as the composite measure of an event's probability of occurring and the magnitude of the consequences. Impacts can be positive, negative or both. When considering the negative impact, risk depends on the size of the harm if the event occurs and the likelihood of it occurring, and the harm can fall on individuals, groups, communities, organizations, society, the environment and the planet.
 

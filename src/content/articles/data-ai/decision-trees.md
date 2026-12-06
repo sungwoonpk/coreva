@@ -11,7 +11,7 @@ At each node, with the examples that reach it:
 3. Pick the best split, divide the examples and repeat on each side
 4. Stop at a maximum depth, a minimum group size or when a group is pure
 
-For classification, the impurity is commonly the **Gini index**, 2p(1 − p) for a yes or no label with positive share p. It is 0 for a pure group and 0.5 for an even mix. For regression, the impurity is the variance of the label. The leaf predicts the group's average, which means a regression tree is a **piecewise constant** function, as the scikit-learn documentation puts it.
+For classification, the impurity is commonly the **Gini index**, 2p(1 − p) for a yes or no label with positive share p. It is 0 for a pure group and 0.5 for an even mix. For regression, the impurity is the variance of the label. The leaf predicts the group's average, which means a regression tree is a **piecewise constant** function.
 
 The search is **greedy**: each split is the best at that moment, with no look ahead, and finding the best whole tree is a much harder problem that is not attempted.
 
@@ -43,7 +43,7 @@ Its leaves run from a 71 percent chance of selling, for a young book priced abou
 
 ## Weaknesses
 
-- **Instability**: small changes in the data can change the top split, and with it the whole tree. The scikit-learn documentation lists this among the main drawbacks. On one test listing, the prediction of a depth-12 tree trained on bootstrap samples varied with a standard deviation of 0.30 across 20 retrainings, on a scale of 0 to 1
+- **Instability**: small changes in the data can change the top split, and with it the whole tree. This is one of the main drawbacks of trees. On one test listing, the prediction of a depth-12 tree trained on bootstrap samples varied with a standard deviation of 0.30 across 20 retrainings, on a scale of 0 to 1
 - **Steps, not slopes**: smooth trends are approximated by staircases, and trees can't extrapolate beyond the range seen in training
 - **Greedy splitting** misses interactions that only pay off after two splits
 - **Bias toward features with many split points**, and toward dominant classes

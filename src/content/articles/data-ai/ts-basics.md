@@ -32,7 +32,7 @@ The seasonal naive forecast, one line of code, is about five times more accurate
 | MAPE | Average error as a percent of the actual | Infinite or undefined when actual values are zero, extreme when near zero |
 | MASE | Error divided by the error of a naive forecast on the training data | Below 1 beats that benchmark |
 
-The textbook points out that percentage errors have the disadvantage of being infinite or undefined if a value is zero, and having extreme values near zero. **MASE**, proposed by Hyndman and Koehler, avoids this and compares across series of different sizes. For seasonal data the scale uses the seasonal naive error. Here that scale is 34.5.
+Percentage errors have the disadvantage of being infinite or undefined if a value is zero, and having extreme values near zero. **MASE**, proposed by Hyndman and Koehler, avoids this and compares across series of different sizes. For seasonal data the scale uses the seasonal naive error. Here that scale is 34.5.
 
 Percentage error also treats over and under forecasts unequally. Forecasting 150 when the truth is 100 is a 50% error, and forecasting 100 when the truth is 150 is 33%, though both miss by 50 books. A model tuned to MAPE therefore tends to forecast low.
 

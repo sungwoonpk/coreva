@@ -16,7 +16,7 @@ BERT, from Devlin and colleagues, trains on **masked** words: hide some words an
 
 ## Decoder Only
 
-A causal model predicts each token from the earlier ones, so it can generate by sampling one token at a time. The GPT-3 paper describes a decoder-only model with 175 billion parameters that does many tasks from a prompt, without further training. Most large language models today have this shape. [In-Context Learning and Prompting](/data-ai/in-context-learning) covers the behavior, and [Language Modeling and Perplexity](/data-ai/language-modeling) the objective.
+A causal model predicts each token from the earlier ones, so it can generate by sampling one token at a time. GPT-3, a decoder-only model with 175 billion parameters, does many tasks from a prompt, without further training. Most large language models today have this shape. [In-Context Learning and Prompting](/data-ai/in-context-learning) covers the behavior, and [Language Modeling and Perplexity](/data-ai/language-modeling) the objective.
 
 ## Encoder-Decoder
 

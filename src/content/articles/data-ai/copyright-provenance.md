@@ -32,7 +32,7 @@ Part 3, on generative AI training, notes that dozens of lawsuits are pending in 
 
 The Office wrote that various uses in training are likely to be transformative, but whether they are fair depends on what works were used, from what source, for what purpose and with what controls on the outputs. It added that making commercial use of vast troves of copyrighted works to produce expressive content that competes with them in existing markets, especially where access was illegal, goes beyond established fair use boundaries.
 
-It saw licensing markets emerging and thought government intervention premature. The Office's page says a final version will follow, without substantive changes expected, and courts may decide differently.
+It saw licensing markets emerging and thought government intervention premature. A final version is due to follow, with no substantive changes expected, and courts may decide differently.
 
 ## Other Countries
 
