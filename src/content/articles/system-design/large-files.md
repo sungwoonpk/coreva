@@ -127,7 +127,7 @@ Downloads need the same care in the other direction. HTTP range requests let a c
 - **A changed file**: `If-Range`, with an ETag or a date, makes a resumed download restart if the file changed, with a 200 and the full body in place of a 206
 - **A bad range**: a 416 for a range outside the file
 
-Object stores use the same mechanism for speed. S3's guidance is to fetch large objects with several concurrent range requests, aligned with the part sizes used for the upload, which raises throughput and makes a retry cheap.
+Object stores use the same mechanism for speed. With S3, fetch large objects with several concurrent range requests, aligned with the part sizes used for the upload, which raises throughput and makes a retry cheap.
 
 S3 also states per prefix request rates of at least 3,500 writes and 5,500 reads a second, with a 503 Slow Down while the service scales up.
 

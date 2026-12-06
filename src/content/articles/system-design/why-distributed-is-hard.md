@@ -125,7 +125,7 @@ These are the subject of [Timeouts, Retries and Backoff](/system-design/timeouts
 
 Each computer has its own clock, and the clocks drift apart. A program that compares timestamps from two machines to decide which event happened first can be wrong.
 
-Kingsbury's notes describe a time sync service that steps a clock backwards, and a leap second in 2017 that made time run backwards on Cloudflare's servers. A negative duration crashed part of their DNS software, and about 1 percent of HTTP requests failed for several hours.
+A time sync service can step a clock backwards. A leap second in 2017 made time run backwards on Cloudflare's servers. A negative duration crashed part of their DNS software, and about 1 percent of HTTP requests failed for several hours.
 
 For this reason, ordering events in a distributed system uses logical clocks and agreement between machines, as in [Physical and Logical Clocks](/system-design/clocks).
 

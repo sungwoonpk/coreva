@@ -80,7 +80,7 @@ At a task boundary, such as the student finishing a comparison, the cleanest mov
 
 ## Memory Beyond the Window
 
-LangGraph's documentation separates two scopes. Short term memory belongs to one thread and is saved as the state of the conversation so it can resume.
+LangGraph separates two scopes. Short term memory belongs to one thread and is saved as the state of the conversation so it can resume.
 
 Long term memory is shared across threads and kept as documents in a store, with names and keys, searchable by meaning and by content. It also names three kinds of long term memory:
 

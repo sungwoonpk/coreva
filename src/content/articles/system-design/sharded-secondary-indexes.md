@@ -87,7 +87,7 @@ An index can be a hotspot of its own. In Spanner, using the commit timestamp as 
 
 CockroachDB solves the same problem with hash sharded indexes: it adds a hidden shard column computed as a hash of the key modulo a bucket count, which becomes the index key prefix, so sequential writes spread over ranges.
 
-The price is that a scan over the sequential key reads each bucket. CockroachDB's documentation advises against more buckets than nodes.
+The price is that a scan over the sequential key reads each bucket. CockroachDB advises against more buckets than nodes.
 
 ## Choosing
 

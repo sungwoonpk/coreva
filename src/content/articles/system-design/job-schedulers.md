@@ -47,7 +47,7 @@ If each of the 6 servers has the digest in its crontab, the students get 6 email
 
 The first is the most common. BullMQ's job schedulers define a schedule with `upsertJobScheduler`, with a name and either an interval or a cron pattern. Because it is an upsert, creating the same scheduler on every server at startup doesn't create 6 schedules: it updates or creates it without duplicates.
 
-BullMQ's documentation also notes that the next job is produced only when the previous one begins processing, so a busy queue can make jobs run less often than the interval says.
+In BullMQ the next job is also produced only when the previous one begins processing, so a busy queue can make jobs run less often than the interval says.
 
 The second is how Quartz, a Java scheduler, works. It uses nodes that share one database, where the first node to get the lock on a trigger fires it:
 

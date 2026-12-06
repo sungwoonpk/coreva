@@ -104,7 +104,7 @@ Envoy also has settings it calls circuit breakers. They are limits on connection
 
 Not everyone likes them. Circuit breakers are widely promoted, and they add modal behavior, a system that acts one way when closed and another when open, which is hard to test and can slow recovery.
 
-AWS's guidance prefers a local token bucket for retries, which throttles retries without a state machine. Our simulation's 5.6 seconds of delay is an example of the slow recovery they warn about.
+AWS prefers a local token bucket for retries, which throttles retries without a state machine. Our simulation's 5.6 seconds of delay is an example of that slow recovery.
 
 Another way is **adaptive throttling**. Each client keeps two counts over the last 2 minutes: the requests it attempted and the requests the backend accepted.
 

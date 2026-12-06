@@ -72,7 +72,7 @@ The combination was the best, at 1.06. There is a limit: a local cache is invali
 
 A copy doesn't help a write, since each copy has to be updated. The fix is to split the key:
 
-- **Write sharding with a suffix**: DynamoDB's guidance appends a number to the key, from 1 to 200 in its example, so the writes spread over partitions. A read queries each suffix and merges. A calculated suffix, derived from an attribute of the item, makes a single item readable directly
+- **Write sharding with a suffix**: Append a number to the key, from 1 to 200 in DynamoDB's example, so the writes spread over partitions. A read queries each suffix and merges. A calculated suffix, derived from an attribute of the item, makes a single item readable directly
 - **Sharded counters**: one counter becomes 16, each update picks one at random, and a read sums them. The cost is a read of 16 values
 - **Aggregation before writing**: count in memory and flush a total, as in [Scaling Writes](/system-design/scaling-writes)
 - **Hashing sequential keys**: in MongoDB, with a key that keeps increasing, the new inserts go to the chunk with the maximum value, and the shard holding it becomes the write bottleneck. A hashed shard key spreads the inserts, at the cost of range queries, which become broadcasts to the full set of shards

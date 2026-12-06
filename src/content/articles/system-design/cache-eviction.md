@@ -73,7 +73,7 @@ You rarely implement these yourself. You choose among the policies your cache of
 
 Exact LRU needs a list in order of use that is updated on every read, which costs memory and time. Redis takes a shortcut: when it needs to evict, it samples a few random keys and removes the one used longest ago.
 
-The setting is `maxmemory-samples`. The Redis documentation uses 5 in its example and says that 10 gets very close to true LRU, for a little more CPU.
+The setting is `maxmemory-samples`. Redis's example uses 5, and 10 gets very close to true LRU, for a little more CPU.
 
 ```text
 maxmemory 100mb

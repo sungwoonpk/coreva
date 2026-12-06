@@ -95,7 +95,7 @@ Cache-Control: private
 - **The second** suits a listing page: browsers keep it for a minute and the CDN for five
 - **The third** keeps a personalized page out of shared caches
 
-Getting the third one wrong is a real danger. If a page with someone's data is cached as if it were public, the CDN can show it to the next visitor. The usual guidance, in MDN's caching guide, is to mark such responses `private` and not to rely on tricks such as varying the cache on cookies.
+Getting the third one wrong is a real danger. If a page with someone's data is cached as if it were public, the CDN can show it to the next visitor. Mark such responses `private`, and don't rely on tricks such as varying the cache on cookies.
 
 The cache key matters too. The CDN stores a copy per key, which by default is the URL, extended by any headers named in `Vary`. So `?utm_source=ad` on a link makes a separate copy unless the CDN is told to ignore that parameter, and `Vary: User-Agent` can split one page into hundreds of copies.
 
