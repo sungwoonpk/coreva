@@ -18,7 +18,7 @@ A stack offers few operations on purpose. You can push an item, pop the top one,
 
 An array makes a good stack. Python's list does it with `append` to push and `pop` to pop, and both work at the end of the list, where there is no shifting.
 
-A linked list works too, with the top at the head, so push and pop touch only the first node. In Java, the `Stack` class is a legacy one, and the documentation recommends a `Deque` such as `ArrayDeque` for stack work. [Queues and Deques](/algorithms/queues-deques) says more about that.
+A linked list works too, with the top at the head, so push and pop touch only the first node. In Java, the `Stack` class is a legacy one, so use a `Deque` such as `ArrayDeque` for stack work. [Queues and Deques](/algorithms/queues-deques) says more about that.
 
 The restriction is the point. Code that only pushes and pops tells the reader that items are used in reverse order of arrival, and no other detail about the contents is needed.
 

@@ -140,13 +140,13 @@ def range(self, lo, hi):                            # keys with lo <= key < hi
         node = node.next[0]
 ```
 
-The cost is one search plus the number of keys returned. Redis uses this idea for its sorted sets: the documentation says they are implemented with both a skip list and a hash table, so adding an element is an O(log N) operation, and listing members in order needs no sorting.
+The cost is one search plus the number of keys returned. Redis uses this idea for its sorted sets: they are implemented with both a skip list and a hash table, so adding an element is an O(log N) operation, and listing members in order needs no sorting.
 
-In Java, `ConcurrentSkipListMap` is a sorted map built as a concurrent skip list. Its documentation promises expected average log(n) time for `containsKey`, `get`, `put` and `remove`, and says insertion, removal, update and access can safely run at the same time on several threads.
+In Java, `ConcurrentSkipListMap` is a sorted map built as a concurrent skip list. It promises expected average log(n) time for `containsKey`, `get`, `put` and `remove`, and insertion, removal, update and access can safely run at the same time on several threads.
 
 ## In Practice
 
-Concurrency is a real strength. An update changes a few nearby pointers, while a balanced tree rotation can touch a whole path, so updates by different threads rarely collide. Pugh's paper describes algorithms for many processors to update a skip list at once that are much simpler than concurrent balanced trees.
+Concurrency is a real strength. An update changes a few nearby pointers, while a balanced tree rotation can touch a whole path, so updates by different threads rarely collide. Algorithms that let many processors update a skip list at once are also much simpler than those for concurrent balanced trees.
 
 In Python the picture is mixed. With 100,000 random keys and p = 1/4, building our skip list took 0.20 s and a sorted list with `bisect.insort` took 0.76 s, since every insert shifts part of the list. But 100,000 searches took 0.21 s in the skip list against 0.02 s for `bisect` on the list, because the list's search runs in C.
 

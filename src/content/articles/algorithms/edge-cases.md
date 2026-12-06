@@ -20,7 +20,7 @@ as a 32 bit int = -1,194,967,296   (wrapped past 2,147,483,647)
 mid             = -597,483,648     (a negative index)
 ```
 
-A negative index is out of bounds. In Java that throws an exception, and in C it reads from the wrong place. The failure needs an array of about a billion elements, so it stayed hidden for years: the post says the book's version escaped detection for two decades and the library's for about nine years.
+A negative index is out of bounds. In Java that throws an exception, and in C it reads from the wrong place. The failure needs an array of about a billion elements, so it stayed hidden for years: the book's version escaped detection for two decades and the library's for about nine years.
 
 The fix keeps the numbers small by adding half the distance to `low`.
 

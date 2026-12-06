@@ -99,9 +99,9 @@ We reproduced each in turn.
 
 **Less or equal.** We sorted the records (1, a), (1, b), (1, c), (0, d), (1, e) by their first value with a comparator that returned "first" on ties. The result was (0, d), (1, e), (1, c), (1, b), (1, a), with the equal items in reverse order, where a stable sort keeps them in the order a, b, c, e.
 
-Some libraries react more harshly. Java's documentation says a sort may throw an exception when it detects a comparator that breaks the contract, and Rust's may panic.
+Some libraries react more harshly. A Java sort may throw an exception when it detects a comparator that breaks the contract, and a Rust sort may panic.
 
-**NaN.** `sorted([3, nan, 1, 2])` in Python returns `[3, nan, 1, 2]`, which is not sorted, and other input orders give other nonsense, because every comparison with NaN is false. The documentation for Python's sorting advises removing NaN values first.
+**NaN.** `sorted([3, nan, 1, 2])` in Python returns `[3, nan, 1, 2]`, which is not sorted, and other input orders give other nonsense, because every comparison with NaN is false. Remove NaN values before sorting.
 
 **Not transitive.** Rock beats scissors, scissors beats paper and paper beats rock. Sorting those three words with that rule gave three different outputs from the six possible input orders, since there is no true order to find.
 
