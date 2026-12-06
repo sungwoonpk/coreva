@@ -44,7 +44,7 @@ It pays to catch errors early, since they propagate through pipelines and feedba
 
 ## Schema and Distribution Checks for ML
 
-Google built such a system for its machine learning pipelines. It rests on a **schema** that states what correct data looks like: which features exist, their types, their allowed domains and how often they may be missing. Each new batch is validated against it. It also checks for **skew** between training and serving data, such as a feature whose value differs between the two or whose distribution has shifted.
+Google built a data validation system for its machine learning pipelines. It rests on a **schema** that states what correct data looks like: which features exist, their types, their allowed domains and how often they may be missing. Each new batch is validated against it. It also checks for **skew** between training and serving data, such as a feature whose value differs between the two or whose distribution has shifted.
 
 A finding with wide reach is that classic statistical tests, such as chi-squared, are too sensitive at ML data volumes, since the test statistic's variance shrinks with the number of examples, so tiny differences become significant.
 

@@ -8,7 +8,7 @@ That freedom is what makes agents useful, and what makes them costly, slow and r
 
 ## A Workflow or an Agent
 
-The line is about who decides the path. In a **workflow**, language models and tools are orchestrated through predefined code paths. In an **agent**, the model dynamically directs its own process and tool use.
+What separates the two is who decides the path. In a **workflow**, language models and tools are orchestrated through predefined code paths. In an **agent**, the model dynamically directs its own process and tool use.
 
 The advice is to find the simplest solution possible, and to increase complexity just when needed. Agentic systems often trade latency and cost for better results on a task, and optimizing a single call with retrieval and examples is often enough.
 

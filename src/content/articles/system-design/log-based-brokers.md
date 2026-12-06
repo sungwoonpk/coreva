@@ -85,7 +85,7 @@ With compaction a log holds the full current state and not only recent changes. 
 
 ## Pull, Not Push
 
-Kafka consumers pull. They send fetch requests that include their offset. There are good reasons. A broker that pushes controls the rate, so a slow consumer is overwhelmed, whereas a consumer that pulls takes what it can handle. Pulling also batches well, since the consumer takes everything after its position, up to a limit.
+Kafka consumers pull. They send fetch requests that include their offset. There are good reasons to pull. A broker that pushes controls the rate, so a slow consumer is overwhelmed, whereas a consumer that pulls takes what it can handle. Pulling also batches well, since the consumer takes everything after its position, up to a limit.
 
 The weakness of pulling is a tight loop of polling an empty log, which a long poll solves by letting the request wait until data arrives. This is the shape that makes [Backpressure](/system-design/backpressure) natural: a consumer that falls behind simply has more lag, and the log holds the difference.
 

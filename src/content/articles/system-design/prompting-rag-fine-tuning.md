@@ -8,13 +8,13 @@ A common mistake is to reach for the heaviest tool first. Teams fine-tune to tea
 
 ## Diagnose First
 
-The choices lie on two axes. One axis is context: what the model needs to know and doesn't, such as private, recent or missing information. The other is the model itself: how it should behave, such as format, tone and reasoning.
+The choices differ along two axes. One axis is context: what the model needs to know and doesn't, such as private, recent or missing information. The other is the model itself: how it should behave, such as format, tone and reasoning.
 
 A failed test is one or the other. Missing knowledge is an in context problem, which retrieval or a fixed block of context fixes. A habit the model hasn't learned is a learned memory problem, which examples in the prompt or fine-tuning fix.
 
 A step comes before any of them, with two prerequisites: a clear definition of the success criteria for the use case, and some way to test against those criteria empirically.
 
-Not every success criterion or failing test is best solved by prompt engineering, and that you can sometimes improve latency and cost more easily by choosing a different model.
+Not every success criterion or failing test is best solved by prompt engineering, and you can sometimes improve latency and cost more easily by choosing a different model.
 
 | Symptom | What Is Missing | First Lever |
 | --- | --- | --- |

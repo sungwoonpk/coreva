@@ -100,7 +100,7 @@ Prefer choreography for simple workflows and few services, as in [Event-Driven A
 
 An engine isn't free. Temporal limits the history: a warning at 10,240 events, and termination of the execution beyond 51,200. For a process that runs for a long time, the answer is to start a fresh execution with a feature called Continue-As-New.
 
-Long running workflows can run into versioning problems, because code that changes while an old execution is still replaying must stay compatible with its history.
+In Temporal, long running workflows can also run into versioning problems, because code that changes while an old execution is still replaying must stay compatible with its history.
 
 Step Functions shows the pricing side. Its Standard workflows run up to a year, with each step executed exactly once and pricing per state transition.
 
