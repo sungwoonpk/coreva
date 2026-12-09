@@ -25,6 +25,8 @@ Each subject's front page shows its phases and groups; groups expand to show top
 
 ## Run it
 
+Needs Node 22.23.4 or newer.
+
 ```sh
 npm install
 npm run dev      # http://localhost:4321
@@ -40,7 +42,7 @@ npm run dev      # http://localhost:4321
 | Add, rename or move a topic | Edit the subject's file in `src/data/` (`system-design.ts`, `algorithms.ts` or `data-ai.ts`). Numbers follow the order. |
 | Change colors or fonts | Edit the tokens at the top of `src/styles/global.css`. |
 | Check everything | `npm run check` (type check plus a full build). |
-| Check that pages fit every width | `npm run build && npm run check:layout` (needs Node 22 and Google Chrome; set `CHROME_PATH` if Chrome is not in the usual macOS place). |
+| Check that pages fit every width | `npm run build && npm run check:layout` (needs Google Chrome; set `CHROME_PATH` if Chrome is not in the usual macOS place). |
 
 ## Docs
 
