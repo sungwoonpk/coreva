@@ -1,7 +1,7 @@
 // Opens every built page in headless Chrome at phone, in-between and desktop
 // widths and reports three defects: a page that scrolls sideways, a diagram or
 // chart that does not fit inside its figure, and one that runs into its caption.
-// Wide tables may scroll inside their own box. Needs Node 22 and a local Chrome (set CHROME_PATH if it is elsewhere).
+// Wide tables may scroll inside their own box. Needs Node 22.23.4 or newer and a local Chrome (set CHROME_PATH if it is elsewhere).
 //
 //   npm run build && npm run check:layout
 //   npm run check:layout -- data-ai/paper-     only pages whose path contains this
