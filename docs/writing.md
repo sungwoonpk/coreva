@@ -71,6 +71,8 @@ The words on Coreva are ours. We learn from the sources, understand them, and th
 - **Our numbers first**: Prefer a number we measured or derived. When an outside figure is needed, give it plainly with the system or incident it belongs to.
 - **Reports list what was read**: When reporting a finished page, list the primary sources read, in the chat and not in the page.
 
+When an article quotes a number from our own simulation or measurement, commit the script under [sims/](../sims/README.md) in the same change, so the number can be checked later.
+
 ## Reads like a story
 
 A page is one story told in order, not a stack of facts. The reader should feel carried: each paragraph ends by raising the question the next one answers, and each section's first lines pick up exactly where the last one stopped. The running example (the textbook app) is the thread: a problem shows up in it, we try the obvious thing, it breaks in a way the reader can picture, and the next idea arrives as the fix. Lists, tables and diagrams serve the story at the point where it needs them, and they are introduced by a sentence and followed by a sentence about what they showed. Cut any section that is a catalog and not a step in the story.

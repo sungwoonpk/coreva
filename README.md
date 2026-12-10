@@ -51,4 +51,5 @@ npm run dev      # http://localhost:4321
 | [docs/design.md](docs/design.md) | Visual design, tokens, theming, search. |
 | [docs/roadmap.md](docs/roadmap.md) | How the roadmap data works and how topics become articles. |
 | [docs/writing.md](docs/writing.md) | How articles read: voice, shape, sources, diagrams. |
+| [sims/](sims/README.md) | Scripts behind the numbers in the articles, and which ones are missing. |
 | [docs/decisions/](docs/decisions/) | Short records of the decisions that shape the project: static site, roadmap as data, nine phases, distributed data in one phase, our own patterns, subjects and the Algorithms roadmap, its revision, and the Data & AI roadmap. |
