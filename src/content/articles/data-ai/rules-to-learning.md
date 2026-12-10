@@ -35,7 +35,7 @@ Each rule helped, and each had to be noticed by a person first.
 <figcaption>Average error of the hand written price rules on 2,000 simulated sales, lower is better</figcaption>
 </figure>
 
-The rulebook went from $16 to $6, and only half of its suggestions landed within $5 of the real price. It would keep improving as long as someone kept looking for the next factor and tuning its numbers by hand. The shape of the rule, a list price times a rate that depends on the other columns, was a guess too. A person is the bottleneck.
+Four rules cut the error from $16 to $6, yet only half of the suggestions landed within $5 of the real price. The rulebook could keep improving, but only as long as someone kept looking for the next factor and tuning its numbers by hand. The shape of the rule, a list price times a rate that depends on the other columns, was a guess too. A person is the bottleneck.
 
 ## Letting the Data Pick the Numbers
 
@@ -112,7 +112,7 @@ Rules haven't gone away, and a good design often uses both.
 - **Guarantees**: a rule can promise that a suggestion never goes below $5 or above the list price, and a model can't promise that alone
 - **Explanations**: a short rulebook can be read aloud in a meeting, while a model with millions of weights usually can't
 
-In practice, our suggestion would run the model and then apply the rules that clamp its answer to a sensible range. [Baselines and Heuristics](/data-ai/baselines) returns to why the rulebook comes first.
+In practice, our suggestion would run the model and then use a rule to keep its answer inside a sensible range. [Baselines and Heuristics](/data-ai/baselines) returns to why the rulebook comes first.
 
 ## Key Points
 
