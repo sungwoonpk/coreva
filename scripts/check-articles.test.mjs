@@ -42,6 +42,7 @@ test('dashes are reported, but not inside code', () => {
   assert.deepEqual(rules(with_('```text\na — b\na - b\n```')), []);
   assert.deepEqual(rules(with_('| a | b |\n| --- | --- |\n| x - y | z |')), []);
   assert.deepEqual(rules(with_('A key-value store.')), []);
+  assert.deepEqual(rules(with_('The Fisher–Yates shuffle, the road Dorm–Quad and pages 5–10.')), []);
 });
 
 test('Key Points holds three to five items', () => {
@@ -78,6 +79,7 @@ test('a claim is not passed on as what a source says', () => {
   assert.ok(rules(with_('According to the paper, it is fast.')).includes('voice'));
   assert.deepEqual(rules(with_('The documentation says to use a pool.'), { exemptFromVoice: true }), []);
   assert.deepEqual(rules(with_('Write the documentation for the API.')), []);
+  assert.deepEqual(rules(with_('Manual notes get skipped.')), []);
 });
 
 test('links to topics point at a real topic and use its title', () => {
