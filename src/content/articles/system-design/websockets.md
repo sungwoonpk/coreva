@@ -161,10 +161,8 @@ Start with the simplest one that meets the need. A notification feed rarely need
 
 ## Key Points
 
-- A WebSocket starts as an HTTP upgrade request, and after a 101 reply it carries messages both ways over one long lived connection
-- There are no URLs or status codes after the upgrade, so apps define their own message format, with types and ids
-- Use ping and pong to keep idle connections open and spot dead ones, and reconnect with growing, random waits and a way to catch up
+- A WebSocket starts as an HTTP upgrade request and after a 101 reply carries messages both ways over one long lived connection, with no URLs or status codes after the upgrade, so apps define their own message format, with types and ids
+- Use ping and pong to keep idle connections open and spot dead ones, reconnect with growing, random waits and a way to catch up, and plan for connection capacity, uneven load after scaling and reconnect surges after deploys
 - <u>A WebSocket ties a user to one server</u>, so many servers need a publish and subscribe layer to deliver messages across them
-- Plan for connection capacity, uneven load after scaling and reconnect surges after deploys
 - Check the Origin, authenticate the connection, authorize each message and limit sizes and rates
 - Choose the simplest option that works, and use WebSockets when both sides talk often and delay matters

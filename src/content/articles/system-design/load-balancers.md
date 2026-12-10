@@ -157,5 +157,4 @@ The next two topics go inside the box: [Load Balancing Algorithms](/system-desig
 - Layer 4 sees only addresses and ports and is fast and protocol neutral, while layer 7 reads HTTP and can route by path, host and headers
 - The balancer itself must not be a single point of failure, so it runs as several nodes, or many behind routers that share the packets
 - <u>Cross-zone balancing</u> evens out load across zones of different sizes
-- Sticky sessions pin a user to a server, and draining lets a server finish its work before leaving
-- Watch idle timeouts, header limits, queues under overload and retries
+- Sticky sessions pin a user to a server, draining lets a server finish its work before leaving, and idle timeouts, header limits, queues under overload and retries need watching

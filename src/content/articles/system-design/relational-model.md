@@ -151,7 +151,6 @@ For the textbook app, though, [Estimating Capacity](/system-design/estimation) f
 
 - The relational model stores data as tables of rows with the same columns, linked by keys
 - Primary keys identify rows, and constraints and foreign keys keep the data valid inside the database
-- Splitting data into linked tables keeps each fact in one place, and joins bring it back together
-- Join types differ in what they do with rows that have no match, and a join always needs a condition
+- Splitting data into linked tables keeps each fact in one place, and joins bring it back together, with join types differing in what they do with rows that have no match and every join needing a condition
 - <u>SQL says what, and the planner decides how</u>, using indexes and cost estimates
 - NULL means unknown, so compare with IS NULL, and remember that UNIQUE and CHECK treat it specially

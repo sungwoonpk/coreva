@@ -147,8 +147,7 @@ Provider support contacts should be known in advance, dashboards ready, and the 
 ## Key Points
 
 - A DDoS floods a target from many sources, so limits for each client don't trigger and the defenses live at the edge
-- Floods come in three kinds: volumetric, protocol and application, and each needs its own defense
+- Floods come in three kinds, volumetric, protocol and application, each with its own defense, and application floods look like real users, so rely on caches, limits on expensive paths, a WAF and challenges
 - Reflection and amplification turn small forged requests into huge floods, and SYN cookies stop SYN floods from filling the connection table
-- Application floods look like real users, so rely on caches, limits on expensive paths, a WAF and challenges
 - <u>Absorb it at the edge</u>: capacity and reach decide the outcome, as GitHub did by moving to a provider with more of both
 - Tell a rush from an attack by sources and behavior, scale with a ceiling and keep a written plan

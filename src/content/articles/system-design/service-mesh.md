@@ -125,8 +125,7 @@ The next topic goes in the opposite direction, to platforms that hide the server
 
 ## Key Points
 
-- A service mesh puts a proxy beside each service instance, so encryption, retries, routing and metrics live outside the application code
-- The proxies are the data plane, and a control plane configures them, gives them certificates and feeds them the list of instances
+- A service mesh puts a proxy beside each service instance, so encryption, retries, routing and metrics live outside the application code, with the proxies forming the data plane and a control plane configuring them, giving them certificates and feeding them the list of instances
 - Meshes provide traffic management, security with automatic mutual TLS, and observability, all through configuration
 - Sidecars cost CPU, memory, latency and operational effort, and Istio's ambient mode shares proxies per machine to reduce that
 - <u>Retries from the mesh are only safe for calls that are safe to repeat</u>

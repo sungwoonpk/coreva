@@ -159,7 +159,6 @@ For a small system, the reverse proxy you already have is enough. The next topic
 
 - A gateway gives clients one front door, so they don't track services, and shared work happens once
 - Its three jobs are routing, aggregation and offloading of TLS, authentication, rate limits and logging
-- Aggregation cuts round trips for slow clients, and should run calls in parallel and degrade gracefully
-- A Backend for Frontend gives each kind of client its own gateway, owned by that client's team
+- Aggregation cuts round trips for slow clients, and should run calls in parallel and degrade gracefully, while a Backend for Frontend gives each kind of client its own gateway, owned by that client's team
 - <u>Keep business logic out of the gateway</u>, and run it redundantly, since everything depends on it
 - A gateway handles outside clients, a load balancer spreads copies of a service, and a mesh handles calls between services

@@ -109,10 +109,8 @@ After a timeout the client can try again. But the first try may have worked, wit
 
 ## Key Points
 
-- The client starts the conversation and the server answers. A role belongs to one conversation, not to a machine
-- A request asks for something and a response says how it went. 4xx means the request was wrong, 5xx means the server failed
-- To reach a server, the client needs a name, an address, a port and a protocol
+- The client starts the conversation and the server only answers, so clients poll or keep a connection open, and a role belongs to one conversation, not to a machine
+- A request asks for something and a response says how it went, with 4xx meaning the request was wrong and 5xx the server failed, and to reach a server the client needs a name, an address, a port and a protocol
 - HTTP is stateless: each request stands alone, and cookies and session IDs add the memory
-- The server only answers, so clients poll or keep a connection open
 - <u>The client is outside your control</u>, so check what it sends on the server
 - Silence is how failure looks, so give network calls a sensible timeout

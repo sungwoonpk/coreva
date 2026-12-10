@@ -154,8 +154,7 @@ Two cautions apply: retry a limited number of times, and avoid stacking retries 
 ## Key Points
 
 - A lost reply makes a retry run twice, which is how a card gets charged two times
-- An operation is idempotent if repeating it leaves the same server state, and "set it to this" is idempotent where "add one more" is not
-- Prefer idempotent designs first: set instead of add, client chosen ids, unique constraints
+- An operation is idempotent if repeating it leaves the same server state, and "set it to this" is idempotent where "add one more" is not, so prefer set instead of add, client chosen ids and unique constraints
 - <u>An idempotency key</u> lets a repeat return the saved result: the client makes one key per operation and reuses it on every retry
 - Save the key and the change together in one transaction, reject a key reused with different data, and delete old keys on a schedule
 - Queues also deliver twice, so consumers record what they have handled

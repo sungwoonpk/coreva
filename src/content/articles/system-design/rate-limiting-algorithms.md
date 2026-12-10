@@ -168,8 +168,7 @@ On the client side, the response is a wait, then a retry with growing delays, as
 ## Key Points
 
 - Rate limiting protects against overload, abuse and unfair use, and can count requests, concurrent requests or priority
-- A fixed window counter is the simplest and lets double the limit through at a boundary
-- A sliding window counts the last N seconds, exactly with a log or approximately with two counters
+- A fixed window counter is the simplest and lets double the limit through at a boundary, and a sliding window counts the last N seconds, exactly with a log or approximately with two counters
 - <u>A token bucket allows bursts up to its capacity</u> at a steady average rate, and a leaky bucket smooths traffic to a steady output
 - Choose the key with care, since shared IP addresses and forwarded headers can make per IP limits unfair or easy to dodge
 - Answer with 429 and `Retry-After`, report the remaining budget, and expect clients to back off

@@ -123,7 +123,6 @@ Start with the default, which is usually round robin, and change it when measure
 
 - A load balancing algorithm picks the server for each request, and the right one depends on how alike the servers and requests are
 - Round robin takes turns and is blind to load, and weights give bigger servers a bigger share
-- Fewest in flight avoids busy servers, and <u>two random choices</u> gets most of the benefit for far less work
-- In our simulation, looking at load cut the slowest 1% of requests from 4.4 seconds to about 1 second
+- Fewest in flight avoids busy servers, and <u>two random choices</u> gets most of the benefit for far less work: in our simulation, looking at load cut the slowest 1% of requests from 4.4 seconds to about 1 second
 - Hashing keeps a client or a URL on one server for caches, and consistent hashing moves far fewer keys when servers change
 - Ramp new servers up gradually, and remember that no rule helps a broken server, so health checks come next

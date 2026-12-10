@@ -97,6 +97,5 @@ A practical target joins them: pick a latency goal, such as p99 under 300 ms, an
 - Latency is how long one request takes, throughput is requests finished per second, and bandwidth is the most the pipe could carry
 - Averages hide the slow requests, so look at p95 and p99
 - <u>Slow calls add up</u>: a 1% slow call hits 63% of requests that make 100 of them
-- Response time climbs steeply as a server gets busy, so keep a margin at peak
-- Requests in flight equals requests per second times seconds per request, which is how to size pools
+- Response time climbs steeply as a server gets busy, so keep a margin at peak, and requests in flight equals requests per second times seconds per request, which is how to size pools
 - Caches and closer servers lower latency, more servers and batching raise throughput, and batching can cost latency

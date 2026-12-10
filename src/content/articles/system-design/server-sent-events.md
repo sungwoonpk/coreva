@@ -178,8 +178,7 @@ When the browser also has to send often and quickly, as in chat or a shared whit
 
 ## Key Points
 
-- SSE keeps one HTTP response open and streams events down it, one way from server to browser
-- The format is plain text: `data`, `event`, `id` and `retry` fields, with a blank line ending each event
+- SSE keeps one HTTP response open and streams events down it, one way from server to browser, in a plain text format of `data`, `event`, `id` and `retry` fields with a blank line ending each event
 - <u>`EventSource` reconnects on its own</u> and sends `Last-Event-ID`, so the server can replay what was missed, as long as it keeps recent events
 - It carries text, not binary, and can't set headers, so login usually rides on cookies, and browsers limit connections per domain on HTTP/1.1
 - Turn off proxy buffering, send a keep alive comment before idle timeouts, and spread reconnects after a deploy

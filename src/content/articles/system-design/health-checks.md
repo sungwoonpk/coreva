@@ -153,7 +153,6 @@ Health checks also drive failover beyond a single data center. DNS can take an u
 
 - A health check asks each server on a schedule whether it can take requests, and failing servers are skipped until they pass again
 - The interval and thresholds set how fast failures are noticed: AWS's defaults take about a minute to remove a server, Google's about ten seconds
-- Liveness checks the process, local health checks its own resources, and dependency checks look at other services
+- Liveness checks the process, local health checks its own resources and dependency checks look at other services, and in Kubernetes readiness removes a pod from traffic and liveness restarts it, so keep liveness shallow
 - <u>Keep the load balancer's check local</u>, because a check on a shared database can remove every server at once
 - Fail open, watch real traffic as well, and keep checks cheap, protected and answered first even under load
-- In Kubernetes, readiness removes a pod from traffic and liveness restarts it, so keep liveness shallow

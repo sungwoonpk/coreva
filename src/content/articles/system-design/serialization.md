@@ -131,6 +131,5 @@ Many systems use two, JSON at the edge for clients and a binary format inside. W
 - Serialization turns in memory data into bytes for sending or storing, and deserialization rebuilds it
 - JSON is readable and needs no schema, binary formats like Protocol Buffers and Avro are smaller and faster but need one
 - Old and new versions meet during every update, so data must be backward compatible and forward compatible
-- <u>Never reuse a field number</u>: add a new field, stop using the old one and reserve it
-- Check schema changes automatically, with a build check or a schema registry
+- <u>Never reuse a field number</u>: add a new field, stop using the old one and reserve it, and check schema changes automatically, with a build check or a schema registry
 - Pick the format by who reads the data, and don't rebuild objects from untrusted bytes

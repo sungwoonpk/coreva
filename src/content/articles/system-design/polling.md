@@ -162,6 +162,5 @@ When the server needs to send a steady stream one way, [Server-Sent Events](/sys
 - Polling asks again and again, so news is up to one interval late, and a short interval means many requests
 - Most polls find nothing, so ask for only what is new, use ETag and 304, and let the server set the interval
 - <u>Long polling</u> holds each request until there is news or a timeout, then the client asks again right away
-- Use a cursor so nothing is lost between answers, and keep the hold time below proxy and load balancer timeouts
-- Held requests cost connections and memory, so long polling needs a server built for many idle connections
+- Use a cursor so nothing is lost between answers, keep the hold time below proxy and load balancer timeouts, and remember that held requests cost connections and memory, so long polling needs a server built for many idle connections
 - Pick polling for simple updates, or ones that can arrive late, long polling for near live ones, and move to SSE or WebSockets when a steady stream is needed

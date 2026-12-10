@@ -187,6 +187,5 @@ The group on live updates ends here, and the next topics are about getting traff
 - A webhook is the provider calling a URL you registered when something happens, which beats polling for events between servers
 - The endpoint is public, so verify each call: HTTPS, an HMAC signature over the raw body, a timestamp limit and a unique event id
 - <u>Reply with a 2xx quickly and do the work later</u>, through a queue
-- Events can repeat and arrive out of order, so record event ids, and fetch current state when order matters
-- Senders retry with growing waits over days, so back them with a periodic check in case delivery fails for good
+- Events can repeat and arrive out of order, so record event ids and fetch current state when order matters, and since senders retry with growing waits over days, back them with a periodic check in case delivery fails for good
 - If you send webhooks, sign them, log and retry with backoff, isolate slow endpoints, and block requests to internal addresses, because users choose the URL

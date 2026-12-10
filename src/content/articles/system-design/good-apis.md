@@ -131,9 +131,8 @@ The cheapest time to fix an API is before anyone uses it. Write the contract fir
 
 ## Key Points
 
-- An API is a contract, and clients depend on it while the servers behind it keep changing
+- An API is a contract, and clients depend on it, even on behavior you never wrote down, while the servers behind it keep changing, so adding is usually safe and removing or changing isn't
 - Name resources as nouns, let the HTTP method say the action, and keep one style everywhere
 - <u>Errors are part of the API</u>: use the right status code, a stable code for programs and a message for people
 - Plan for retries with unique keys, and for scale with pagination, limits and rate limits
-- Adding is usually safe and removing or changing isn't, and clients depend on behavior you never wrote down
 - Return only what the caller needs, and design the API on paper before building it

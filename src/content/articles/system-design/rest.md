@@ -127,5 +127,4 @@ One caution is that the file describes what the server should do, and nothing in
 - Use plural nouns, shallow nesting, the right status codes, and query parameters for filter, sort and limit
 - PUT replaces the whole resource and PATCH changes part of it, and POST creates and is the method that needs a plan for repeats
 - <u>The style fits the web's machinery</u>: stateless requests scale out, GET responses cache, and layers like CDNs slot in
-- Most "REST" APIs are JSON over HTTP without hypermedia, and that is fine
-- Plain REST can be chatty or wasteful, so embed related data, trim fields, shape endpoints, or consider GraphQL
+- Most "REST" APIs are JSON over HTTP without hypermedia, which is fine, though plain REST can be chatty or wasteful, so embed related data, trim fields, shape endpoints, or consider GraphQL

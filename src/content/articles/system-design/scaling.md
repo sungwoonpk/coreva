@@ -71,8 +71,7 @@ In the cloud, adding or removing a machine takes minutes and no hardware order. 
 ## Key Points
 
 - Scaling up makes one machine bigger and scaling out adds more machines
-- Scaling up is simple, but it has a ceiling, often needs restarts and leaves a single point of failure
-- Scaling out has a distant ceiling and survives failures, but it needs preparation
+- Scaling up is simple but has a ceiling, often needs restarts and leaves a single point of failure, while scaling out has a distant ceiling and survives failures but needs preparation
 - Servers must be stateless before copies help, and <u>the data layer is the hard part</u>
 - In practice the web servers and workers scale out, and the database scales up first, then out
 - Autoscaling adds and removes machines to follow load, but starting them takes time
