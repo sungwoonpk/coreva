@@ -51,6 +51,7 @@ Do all of these after the last edit, every time:
 - **Visuals**: reread each section and ask whether a diagram, chart, table or example would explain it faster. Decide on purpose, and add one where it truly helps. If nothing helps, leave it
 - **Facts**: check each claim, number and example against the sources once more, and fix anything wrong or misleading
 - **Grammar and wording**: read the whole page aloud in your head for broken or awkward sentences, and for absolutes
+- **Rules**: run `npm run check:articles` until it reports 0 problems. It checks the rules above that a program can check: the opening callout, three to five Key Points, no dashes used as punctuation, filler words, banned sources, source-relaying wording, internal link titles, figure captions and Title Case headings. Words with a real statistical meaning, such as `robust`, are fine. It cannot judge whether the writing is good, so it does not replace the reads above
 - **Fit**: run `npm run build && npm run check:layout` until it reports no problems. It opens every page at phone, in-between and desktop widths and finds pages that scroll sideways and figures that do not fit or run into their caption. It cannot tell whether a figure reads well, so still look at each new one
 
 - Does each section follow from the one before? Does the running example carry through?
