@@ -138,6 +138,5 @@ Search results are a special case. Ranking them for each query is costly, so sea
 - Pagination keeps responses small by returning a list one page at a time
 - Offset and limit is simple and allows page numbers, but deep pages get slow and a changing list repeats or skips rows
 - <u>A cursor points at a row, not a position</u>, so the cost stays flat and inserts don't shift pages
-- A cursor needs a unique sort key, such as a timestamp plus an id, and the client should treat it as opaque
-- Cursors give up page jumps and cheap totals, so choose by how big and busy the list is
+- A cursor needs a unique sort key, such as a timestamp plus an id, and the client should treat it as opaque, and cursors give up page jumps and cheap totals, so choose by how big and busy the list is
 - Set a default and a maximum page size, document the sort order, and use one style across the API

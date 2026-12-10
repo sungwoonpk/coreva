@@ -140,5 +140,4 @@ If most cells are empty, a **sparse** representation is smaller still: a diction
 - Python lists of lists share a trap: `[[0] * C] * R` repeats one row, so build rows with a loop
 - Visit cells in memory order, because walking down columns of row-major data can be more than ten times slower
 - Direction offsets with a bounds check handle neighbors, and Python's negative indexes make a missing check give wrong answers silently
-- Transpose, rotation and spiral traversal are small loops worth knowing, and the spiral is a good exercise in stating an invariant
-- Large grids need compact storage, and mostly empty grids need a sparse form
+- Transpose, rotation and spiral traversal are small loops worth knowing, the spiral being a good exercise in stating an invariant, and large grids need compact storage, mostly empty ones a sparse form

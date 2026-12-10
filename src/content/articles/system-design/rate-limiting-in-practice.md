@@ -140,6 +140,5 @@ Keep trusted partners on their own allowance, publish the limits in the document
 - A counter on each server lets too much through, and a shared counter is the only one that is exact whatever the load balancer does
 - The shared store, usually Redis, needs atomic updates, adds a round trip and becomes a dependency
 - Combine a local bucket for bursts with a shared one for precision, or accept approximation where it is good enough
-- Limit at several layers, and tell clients which limit they hit
+- Limit at several layers and tell clients which limit they hit, and clients should back off with jitter, retry at one layer and budget their own retries
 - <u>Decide whether the limiter fails open or closed</u>, give it a time budget, launch it in shadow mode and keep a kill switch
-- Clients should back off with jitter, retry at one layer and budget their own retries

@@ -128,7 +128,6 @@ The practical stakes are large. If P were equal to NP, finding a certificate wou
 
 - P is the set of yes or no problems solved in polynomial time, and NP is the set whose yes answers can be checked in polynomial time with a certificate
 - Checking a tour took about a microsecond at 10 to 16 stops while finding the best one grew from 0.003 s to 0.257 s, and a million-stop tour checked in 0.11 s
-- Every problem in P is in NP, and NP means nondeterministic polynomial time, not "not polynomial"
+- Every problem in P is in NP, and NP means nondeterministic polynomial time, not "not polynomial", and whether P equals NP is open, with most researchers believing it does not, a belief that rests on decades of failed searches for fast methods
 - Similar problems land on both sides: the Euler test took 3 to 7 µs where our Hamiltonian cycle search took up to 1.2 s at 22 vertices
 - A yes or no algorithm gives the real answer too: our tour finder used at most 29 calls on 200 random instances and matched the optimum each time
-- Whether P equals NP is open, most researchers believe it does not, and the belief rests on decades of failed searches for fast methods

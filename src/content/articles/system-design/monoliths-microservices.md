@@ -166,6 +166,5 @@ The pattern has two cautions: the proxy can become a bottleneck or single point 
 - A monolith is one deployable program, and microservices are many, each owning one business job and its own data
 - Splitting buys independent deployment, strong boundaries, separate scaling and team autonomy
 - <u>It costs distribution, eventual consistency and operational complexity</u>, and most of the benefits are about organization, not speed
-- Start with a monolith, since boundaries are hard to place early, and split when the system or the organization is clearly too big
-- A modular monolith gives clear boundaries without the network, and a bad split gives a distributed monolith
+- Start with a monolith, since boundaries are hard to place early, and split when the system or the organization is clearly too big, perhaps through a modular monolith that gives clear boundaries without the network
 - Split along business jobs, give each service its own data, and move one piece at a time with a strangler fig proxy

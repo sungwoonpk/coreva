@@ -142,7 +142,7 @@ A WebSocket is a door that stays open, so check who comes in, and what they say:
 - **The Origin**: browsers send the page's origin during the handshake, and the server can refuse origins it doesn't trust. It matters when login rides on cookies, since otherwise a script on another site could open a connection as the user. Other clients can send any Origin they like, so it isn't a login
 - **Who is connecting**: authenticate the connection itself, with the cookie sent in the handshake or a short lived token sent as the first message, and keep tokens out of the URL, since URLs end up in logs. See [Authentication and Authorization](/system-design/authn-authz)
 - **Each message**: a connection that was allowed to join one chat isn't allowed to write to another, and the server decides on each message, because the client is outside your control, as in [How Clients and Servers Talk](/system-design/client-server)
-- **What arrives**: set a maximum message size and a message rate for each connection. The browser's WebSocket has no way to push back on a flood of messages, so a busy sender can overwhelm a page, and a server needs its own limits for the same reason.
+- **What arrives**: set a maximum message size and a message rate for each connection. The browser's WebSocket has no way to push back on a flood of messages, so a busy sender can overwhelm a page, and a server needs its own limits for the same reason
 
 ## Choosing a Way to Stay Up to Date
 
@@ -161,10 +161,8 @@ Start with the simplest one that meets the need. A notification feed rarely need
 
 ## Key Points
 
-- A WebSocket starts as an HTTP upgrade request, and after a 101 reply it carries messages both ways over one long lived connection
-- There are no URLs or status codes after the upgrade, so apps define their own message format, with types and ids
-- Use ping and pong to keep idle connections open and spot dead ones, and reconnect with growing, random waits and a way to catch up
+- A WebSocket starts as an HTTP upgrade request and after a 101 reply carries messages both ways over one long lived connection, with no URLs or status codes after the upgrade, so apps define their own message format, with types and ids
+- Use ping and pong to keep idle connections open and spot dead ones, reconnect with growing, random waits and a way to catch up, and plan for connection capacity, uneven load after scaling and reconnect surges after deploys
 - <u>A WebSocket ties a user to one server</u>, so many servers need a publish and subscribe layer to deliver messages across them
-- Plan for connection capacity, uneven load after scaling and reconnect surges after deploys
 - Check the Origin, authenticate the connection, authorize each message and limit sizes and rates
 - Choose the simplest option that works, and use WebSockets when both sides talk often and delay matters

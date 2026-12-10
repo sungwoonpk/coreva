@@ -144,8 +144,7 @@ Most small systems should stay in one region and add a CDN first, since a second
 ## Key Points
 
 - Global routing sends each user to a nearby region that works, for speed, resilience and data rules
-- DNS routing answers differently by policy: weighted, latency, geolocation, failover and others, and it is held back by resolver location and cache TTLs
-- Anycast announces one address from many places and lets the network pick the nearest, which is fast to fail over and risky for long connections when routes change
+- DNS routing answers differently by policy (weighted, latency, geolocation, failover and others) and is held back by resolver location and cache TTLs, while anycast announces one address from many places and lets the network pick the nearest, which fails over fast and is risky for long connections when routes change
 - Health checks from several places decide when a region is out, and surviving regions need spare capacity to take the load
 - <u>The routing layer can fail too</u>: Meta's 2021 outage came from DNS servers withdrawing their own routes, so keep a way to fix things that doesn't depend on the system being fixed
 - Stay in one region and use a CDN until a second region is clearly worth its cost

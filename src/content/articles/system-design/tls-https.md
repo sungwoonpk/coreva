@@ -118,9 +118,8 @@ TLS protects data on the move. Data sitting on a disk is a separate problem, cov
 
 ## Key Points
 
-- TLS gives privacy, integrity and identity, and HTTPS is HTTP inside TLS
+- TLS gives privacy, integrity and identity, and HTTPS is HTTP inside TLS, which hides the contents but not who you connect to or when
 - The handshake makes a fresh shared key in one round trip with TLS 1.3, and a stolen server key later can't unlock old recordings
 - A certificate chain lets the client check who the server is, using authorities it already trusts
 - <u>Certificates expire</u>, so renew them automatically and alert before the date
 - Decide where TLS ends: at the load balancer is simpler, and all the way is more protected but costs more
-- HTTPS hides contents, but not who you connect to or when

@@ -95,7 +95,6 @@ The calls between your own services are a two way door: you control both sides, 
 
 - REST, gRPC and GraphQL each fit a different caller, and most systems combine them
 - REST suits public APIs, since it is easy to try, cache and debug
-- GraphQL suits front ends with many screens, since the client picks the fields
-- gRPC suits calls between your own services, with strict contracts and streaming
+- GraphQL suits front ends with many screens, since the client picks the fields, and gRPC suits calls between your own services, with strict contracts and streaming
 - <u>Choose by who is calling</u>, not by benchmark speed, since the encoding is rarely the slowest part
 - With no strong signal, start with REST and JSON, and treat the public edge as the choice that is hardest to undo

@@ -41,7 +41,8 @@ npm run dev      # http://localhost:4321
 | Write a topic's article | Add `src/content/articles/<subject>/<slug>.md` and follow [docs/writing.md](docs/writing.md). |
 | Add, rename or move a topic | Edit the subject's file in `src/data/` (`system-design.ts`, `algorithms.ts` or `data-ai.ts`). Numbers follow the order. |
 | Change colors or fonts | Edit the tokens at the top of `src/styles/global.css`. |
-| Check everything | `npm run check` (type check plus a full build). |
+| Check everything | `npm run check` (article rules, type check and a full build). |
+| Check the article rules | `npm run check:articles` (add a path to narrow it, such as `-- data-ai/`). `npm test` runs the tests of the checks themselves. |
 | Check that pages fit every width | `npm run build && npm run check:layout` (needs Google Chrome; set `CHROME_PATH` if Chrome is not in the usual macOS place). |
 
 ## Docs

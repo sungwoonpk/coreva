@@ -122,8 +122,7 @@ A hash map has no sense of order or nearness. It can't tell you the smallest key
 ## Key Points
 
 - A hash map stores key-value pairs and a hash set stores keys, each with O(1) average lookup, insert and delete
-- Keys must be hashable, which means immutable in practice, and a key that changes after insertion can't be found again
-- Equal keys are one key, so `1`, `1.0` and `True` collide in Python
+- Keys must be hashable, which means immutable in practice, and a key that changes after insertion can't be found again, and equal keys are one key, so `1`, `1.0` and `True` collide in Python
 - Sets handle membership and duplicates, and dictionaries handle counting, grouping and looking up a partner
 - Python dictionaries keep insertion order by storing entries in an array behind a small index table
 - Hash tables don't support order queries, so use an ordered map or a heap when you need the smallest or the nearest key

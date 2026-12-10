@@ -130,6 +130,5 @@ When all four hold, the recipe is: bound the range, write the check, confirm it 
 - Binary search on the answer searches over candidate values, using a check that is no for small values and yes from some point on
 - Bound the range, write a check that asks "is it enough", and find the first value where it holds
 - The cost is about log₂ of the range times the cost of one check, so a million items took 28 passes
-- Maximizing works by finding the last yes, one step before the first no
-- For real numbers, run a fixed number of halvings, and 50 or so reaches the limit of floating point accuracy
+- Maximizing works by finding the last yes, one step before the first no, and for real numbers a fixed number of halvings, 50 or so, reaches the limit of floating point accuracy
 - Look for "minimize the maximum", "maximize the minimum" and "smallest x such that" in the problem

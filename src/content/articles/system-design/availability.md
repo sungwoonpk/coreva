@@ -91,6 +91,5 @@ Three nines suits many services, and the higher levels tend to be reserved for i
 - Availability is the share of time, or of requests, that a system works, and it is quoted in nines
 - Each nine cuts the allowed downtime to a tenth: 99.9% is about 8.8 hours a year, and 99.999% about 5 minutes
 - Counting successful requests fits a global service better than counting minutes, and peak hours matter more than the monthly average
-- <u>A chain multiplies its weaknesses</u>, and copies help only if they fail independently and failover works
-- Faster repair is often as valuable as fewer failures, and cheaper
+- <u>A chain multiplies its weaknesses</u>, copies help only if they fail independently and failover works, and faster repair is often as valuable as fewer failures, and cheaper
 - Choose the number of nines by what an hour of downtime costs, not by how good the number sounds

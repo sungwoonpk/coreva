@@ -105,6 +105,5 @@ A failover plan that has never run is a guess. Teams practice it on purpose, wit
 - A single point of failure is a part with no spare, so walk the request path and find each one, including the thing that does the failing over
 - Active-passive keeps a standby waiting, and active-active spreads the work over every copy
 - <u>Plan for the load after a failure</u>: three servers at 70% leave the survivors at 105%
-- A failover takes time to detect, decide and switch, and asynchronous copies can lose the last writes
-- Split brain, two primaries at once, is the dangerous case, and quorum and fencing guard against it
+- A failover takes time to detect, decide and switch, asynchronous copies can lose the last writes, and split brain, two primaries at once, is the dangerous case that quorum and fencing guard against
 - Practice failovers, because an untested plan often fails when it is needed

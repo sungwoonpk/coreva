@@ -147,8 +147,7 @@ Most systems mix styles. The textbook app's main API might run in containers, wi
 
 ## Key Points
 
-- Serverless runs functions on demand, scaling and billing by use, and you manage no servers
-- Functions are stateless and event triggered, and state lives in databases and storage
+- Serverless runs functions on demand, scaling and billing by use, and you manage no servers, and the functions are stateless and event triggered, so state lives in databases and storage
 - Platforms scale by concurrency, which is requests per second times duration, within limits on concurrency, scaling speed, run time and size
 - Cold starts delay the first request on a new environment, and provisioned concurrency, snapshots or minimum instances reduce them
 - <u>Billing by use favors spiky work</u>, while a steady heavy load can cost more than servers that are always running

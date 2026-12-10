@@ -214,8 +214,7 @@ At the simplest end, [Serverless Computing](/system-design/serverless) goes furt
 
 ## Key Points
 
-- A container is an isolated process with its own files, sharing the host's kernel, which makes it lighter than a VM and less strongly isolated
-- Namespaces give a container its own view of the system, and cgroups limit what it can use
+- A container is an isolated process with its own files, sharing the host's kernel, which makes it lighter than a VM and less strongly isolated, and namespaces give it its own view of the system while cgroups limit what it can use
 - An image is an immutable, layered package built from a Dockerfile, and containers are disposable copies, so state lives outside them
 - An orchestrator places, restarts, scales and updates containers, and Kubernetes does it by <u>comparing desired state with reality</u> and closing the gap
 - Rolling updates replace pods gradually and need readiness checks, and a Service gives changing pods a stable name

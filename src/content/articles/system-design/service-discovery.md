@@ -143,7 +143,6 @@ The last row leads into the next topics. [API Gateways](/system-design/api-gatew
 
 - Instances move constantly, so callers look up a name instead of using a fixed address
 - A service registry maps names to healthy instances, filled by registration, leases or health checks
-- With client-side discovery the caller picks an instance, and with server-side discovery a router does
-- DNS is the simplest registry, though caching and missing health information limit it
+- With client-side discovery the caller picks an instance and with server-side discovery a router does, and DNS is the simplest registry, though caching and missing health information limit it
 - <u>Treat the registry as best effort</u>: combine it with health checks and let health win when they disagree
 - The registry is a critical dependency, so keep it highly available and let clients cache the list

@@ -152,8 +152,7 @@ One more habit helps: if you add a `deleted_at` column instead of deleting rows,
 
 ## Key Points
 
-- Start from the requirements: nouns become entities, verbs become relationships, and the model should answer the real questions
-- Ask which thing each row is about, as with a book and a listing, so each fact lives in one place
+- Start from the requirements: nouns become entities, verbs become relationships, and the model should answer the real questions, with each row about one thing so that each fact lives in one place
 - Put foreign keys on the many side, give many to many links a join table, and index the columns that hold keys
 - Use a surrogate key with a unique natural one, and choose between sequences and UUIDs by size, guessability and order
 - <u>Use real columns for what you query</u>, and keep `jsonb` for flexible extras

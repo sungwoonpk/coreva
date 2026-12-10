@@ -146,7 +146,7 @@ Stripe ran its reads against both tables this way and watched for mismatches bef
 - **Timeouts**: a slow candidate isn't stopped for you, so run it on a small share of traffic
 - **False alarms**: a value that changes between the two runs shows up as a mismatch
 
-How many compared reads are enough? A mismatch that appears in a fraction r of reads is seen at least once, with confidence c, after ln(1 - c) divided by ln(1 - r) reads:
+How many compared reads are enough? A mismatch that appears in a fraction r of reads is seen at least once, with confidence c, after ln(1 − c) divided by ln(1 − r) reads:
 
 | Mismatch Rate | Reads for 90% | Reads for 99% |
 | --- | --- | --- |

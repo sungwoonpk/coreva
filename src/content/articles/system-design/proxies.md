@@ -165,6 +165,5 @@ Many named parts in this phase are reverse proxies with a particular specialty. 
 - A proxy sits between clients and servers, a forward proxy for the clients and a reverse proxy for the servers
 - Forward proxies filter, cache and hide clients, and CONNECT lets HTTPS pass through them as a tunnel
 - A reverse proxy is the public front door: it ends TLS, spreads load, routes by path, caches, compresses and protects
-- Behind a proxy, the server needs `X-Forwarded-For`, `X-Forwarded-Proto` and `Forwarded` to learn who the client was
-- <u>Trust only the entries your own proxies added</u>, counting from the right
+- Behind a proxy, the server needs `X-Forwarded-For`, `X-Forwarded-Proto` and `Forwarded` to learn who the client was, so <u>trust only the entries your own proxies added</u>, counting from the right
 - A proxy adds a hop and a point of failure, and its timeouts and buffering have to agree with the rest

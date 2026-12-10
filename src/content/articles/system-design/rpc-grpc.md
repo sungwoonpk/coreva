@@ -146,7 +146,6 @@ So many systems use both: REST and JSON at the edge for browsers and partners, a
 
 - RPC calls a function on another machine as if it were local, using generated stubs that pack, send and unpack
 - A remote call isn't a local one: it is slower, can fail halfway, copies its data and meets different versions
-- gRPC defines the contract in a .proto file, uses Protocol Buffers over HTTP/2, and supports unary and streaming calls
+- gRPC defines the contract in a .proto file, uses Protocol Buffers over HTTP/2 and supports unary and streaming calls, and its long lived connections need a balancer that looks at individual calls
 - <u>Set a deadline on each call</u> and pass the remaining time down the chain
-- Long lived HTTP/2 connections need a balancer that looks at individual calls
 - Use gRPC between your own services and REST and JSON at the edge for browsers and partners
