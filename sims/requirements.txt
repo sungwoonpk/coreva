@@ -1,0 +1,11 @@
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+pandas==2.3.3
+statsmodels==0.15.0
+lifelines==0.30.3
+fairlearn==0.15.0
+# needed by dp-accounting, which is installed separately (see README.md)
+absl-py==2.5.1
+attrs==26.1.0
+mpmath==1.4.1

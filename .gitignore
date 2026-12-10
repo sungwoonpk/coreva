@@ -7,3 +7,8 @@ dist/
 # iCloud duplicates
 * 2
 * 2.*
+
+# Python, and files the simulations write
+.venv/
+__pycache__/
+sims/**/*.npy
