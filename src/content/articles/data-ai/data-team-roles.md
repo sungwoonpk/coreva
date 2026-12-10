@@ -36,7 +36,7 @@ Handoffs are where projects slow down. A scientist's notebook that works on a la
 
 ## Who Leads Each Stage
 
-Here is one common split of the seven stages. A filled circle marks who leads a stage, and an open circle marks who helps.
+Here is one common split of the seven stages, numbered as in the lifecycle: goal, data, preparation, modeling, evaluation, deployment and monitoring. A filled circle marks who leads a stage, and an open circle marks who helps.
 
 | Role | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Here is one common split of the seven stages. A filled circle marks who leads a 
 | ML Engineer |  |  | ○ | ○ |  | ● | ● |
 | Software Engineer |  |  |  |  |  | ○ | ○ |
 
-The stage numbers follow the lifecycle: goal, data, preparation, modeling, evaluation, deployment and monitoring. No row has circles in every column, and no column goes without a lead, which is the reason for having a team.
+No row has circles in every column, and no column goes without a lead, which is the reason for having a team.
 
 ## Wearing Several Hats
 

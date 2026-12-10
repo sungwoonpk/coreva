@@ -34,7 +34,7 @@ The model runs when a seller opens the listing form, so the inputs are whatever 
 
 ## Choose the Measure
 
-A measure that sounds right can hide a useless model. Suppose the second feature warns sellers whose asking price is too high. In a simulation of 5,000 listings, 491 of them, about 10%, fail to sell within two weeks. The program flags a listing when its asking price is above some multiple of the model's suggestion.
+A measure that sounds right can hide a useless model. Suppose we build the second framing, a warning for sellers whose asking price is too high. In a simulation of 5,000 listings, 491 of them, about 10%, fail to sell within two weeks. The program flags a listing when its asking price is above some multiple of the model's suggestion.
 
 | Rule | Listings Flagged | Overpriced Caught of 491 | False Alarms | Accuracy |
 | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ The result fits in a short table. A team that can't fill in every row isn't read
 ## Key Points
 
 - Check whether machine learning is needed at all, because exact rules and queries are often the better tool
-- The target must match the decision and be known in time, and different targets make different products
+- Different targets make different products, so pick the one that matches the decision, and use only inputs known when the model runs
 - A measure like accuracy can reward a useless model, so choose one that reflects the costs of each kind of mistake
 - A number needs a baseline and a bar to launch, both set before training
 - <u>If the frame can't be written in one short table, the project isn't ready for a model</u>
