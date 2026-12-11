@@ -8,7 +8,7 @@ Center the data and look at its covariance matrix, from [Expectation, Variance a
 
 The first points along the direction of greatest variance, the second along the greatest variance at right angles to the first, and so on. Each eigenvalue is the variance along its component. The new coordinates, the **scores**, are projections of the data onto these directions, and dropping the weak components gives a lower-dimensional approximation.
 
-The same result comes from the [Singular Value Decomposition](/data-ai/svd) of the centered data, which is how libraries compute it. Stanford’s CS229 notes derive it as the projection that keeps the most variance.
+The same result comes from the [Singular Value Decomposition](/data-ai/svd) of the centered data, which is how libraries compute it. Another way to describe it: PCA is the linear projection that keeps the most variance.
 
 ## An Example With Redundant Columns
 
@@ -23,7 +23,7 @@ We simulated 3,000 listings with eight standardized features: list price, pages,
 | 5 | 1.9% | 99.6% |
 | 6 to 8 | 0.4% | 100% |
 
-The five size features collapsed into one component: its loadings were 0.43 to 0.45 on all five, and about zero on age, condition and edition, so it means "size". Components 2 to 4 are each about 12 percent, since the three independent features each need a direction of their own, and one of them mixes age, condition and new edition.
+The five size features collapsed into one component: its loadings were 0.43 to 0.45 on all five, and about zero on age, condition and edition, so it means "size". Components 2 to 4 are each about 12 percent, since the three independent features need three directions between them. Because their variances are nearly equal, each of those components can be a mix of age, condition and new edition.
 
 After four components, 97.8 percent of the variance remains. This is the signature of redundancy: eight columns carry about four columns of information.
 
@@ -43,7 +43,7 @@ How many to keep is a choice: enough for a chosen share of variance, 90 or 95 pe
 
 ## PCA Is Unsupervised
 
-PCA keeps variance, not relevance to a label. A direction with huge variance may say nothing about the target, and a small-variance direction may be the only one that matters. We fitted a linear price model on the principal components and on the original features, in a setup where the model is a plain linear fit (error in dollars on 1,000 listings):
+PCA keeps variance, not relevance to a label. A direction with huge variance may say nothing about the target, and a small-variance direction may be the only one that matters. We fitted a plain linear price model on the principal components and on the original features, and measured its error on 1,000 listings:
 
 | Features Used | Test MAE |
 | --- | --- |
@@ -82,5 +82,5 @@ On the raw listing features, the first component took 99.4 percent of the varian
 - PCA finds orthogonal directions of maximum variance, the eigenvectors of the covariance matrix
 - Five size-related features collapsed into one component, and 4 of 8 components held 97.8 percent of the variance
 - Variance is not relevance: 4 components cost $1.67 of error in a price model, and 6 matched all 8 features
-- Unscaled, the page count took 99.4 percent of the first component
+- Unscaled, the first component held 99.4 percent of the variance and was almost entirely the page count
 - <u>Standardize first, and choose the number of components by the downstream task</u>

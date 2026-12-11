@@ -8,13 +8,13 @@ A model with 200 features lives in a space nobody can see. A two-dimensional pic
 | --- | --- | --- | --- |
 | PCA | Directions of greatest variance, global layout, relative distances along them | Local neighbors in other directions | Linear, deterministic, fast |
 | t-SNE | Each point's local neighborhood | Global distances, cluster sizes and densities | Nonlinear, random start, slow, one key setting called perplexity |
-| UMAP | Local neighborhoods, and more of the global arrangement, it is claimed | Exact distances | Nonlinear, faster than t-SNE, with neighbor count and min-distance settings |
+| UMAP | Local neighborhoods, and often more of the global arrangement than t-SNE | Exact distances | Nonlinear, faster than t-SNE, with neighbor count and min-distance settings |
 
-t-SNE, introduced by van der Maaten and Hinton in 2008, converts distances to probabilities of being neighbors and arranges the 2D points so that those probabilities match, penalizing a mismatch with a KL divergence, as in [Cross-Entropy and KL Divergence](/data-ai/cross-entropy-kl). UMAP, by McInnes and colleagues, builds a graph of neighbors and lays it out, and its authors report it is faster and keeps more global structure. Both are visualization tools, not feature extractors for models.
+t-SNE converts distances to probabilities of being neighbors and arranges the 2D points so that those probabilities match, penalizing a mismatch with a KL divergence, as in [Cross-Entropy and KL Divergence](/data-ai/cross-entropy-kl). UMAP builds a graph of neighbors and lays it out. It is usually faster and tends to keep more of the global structure. Both are visualization tools, not feature extractors for models.
 
 ## A Test With Known Answers
 
-We generated 300 points in 10 dimensions from three groups, with true spreads of 0.5, 1 and 2, so the third group is four times as wide, and true centers 4, 8 and 8.9 units apart. We projected it three ways, and measured **neighbor preservation**, the share of each point's 10 nearest neighbors in 10 dimensions that are still among its 10 nearest in the 2D picture:
+We generated 300 points in 10 dimensions from three groups, with true spreads of 0.5, 1 and 2, so the third group is four times as wide as the first, and true centers 4, 8 and 8.9 units apart. We projected them with PCA and with t-SNE at three settings, and measured **neighbor preservation**, the share of each point's 10 nearest neighbors in 10 dimensions that are still among its 10 nearest in the 2D picture:
 
 | Method | Neighbor Preservation | Spread of the Three Groups in the Picture | Distances Between Group Centers |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Read it carefully:
 - **Distances between clusters**: the true centers were 4, 8 and 8.9 apart, a ratio of 1 to 2 to 2.2. PCA gave 1 to 2.1 to 2.3. t-SNE at perplexity 5 gave 25, 27 and 26, nearly equal, and at 30 gave 12.5, 16.3 and 17.0. The gaps are not reliable either
 - **Perplexity changes the picture**: it roughly sets how many neighbors each point attends to. Very low values break up groups, and very high ones merge them and damage local accuracy, which fell to 35 percent at 100 here
 
-This matches the guidance of Wattenberg, Viégas and Johnson in their Distill article "How to Use t-SNE Effectively", whose lessons include that the settings matter, that cluster sizes and distances between clusters in a t-SNE plot may mean nothing and that you should run it to convergence and try several settings.
+So the settings matter, and the sizes of clusters and the distances between them in a t-SNE plot may mean nothing. Run it until the picture stops changing, and try several settings.
 
 ## How to Use Them Well
 
