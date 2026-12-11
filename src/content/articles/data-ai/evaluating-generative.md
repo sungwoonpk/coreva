@@ -10,7 +10,7 @@ A classifier has accuracy. A generator can fail in three different ways, and one
 | Do they cover the variety? | Recall: share of real data near some sample |
 | Are they new? | Distance to the nearest training example |
 
-A **Fréchet distance** compares the mean and covariance of two sets of points. The widely used FID, from Heusel and colleagues, applies it to features of an image network.
+A **Fréchet distance** compares the mean and covariance of two sets of points. The widely used FID applies it to features of an image network.
 
 ## Eight Models Under One Roof
 
@@ -29,7 +29,7 @@ We scored generators of the 8-cluster data. Fréchet distance here is computed o
 
 Read the surprises. A single blob with the right mean and covariance, which looks nothing like eight clusters, scores the **best** Fréchet distance, better than fresh real data. Its precision of 0.07 exposes it. Copying the training set scores almost perfectly and only the distance of 0 shows it is not new. Missing half the clusters keeps precision high and recall falls to 0.48.
 
-Differences of a few units among the best scores, such as 3.5 against 10.1, are sampling noise of a 2,000-point estimate, and the table shows why more than one measure is needed. Feature-based FID is far better than raw numbers for images and still summarizes with a mean and covariance.
+Differences below about 10 among these scores, such as 3.5 against 10.1, come down to sampling noise in a 2,000-point estimate, and the table shows why more than one measure is needed. Feature-based FID is far better than raw numbers for images and still summarizes with a mean and covariance.
 
 ## For Images and Text
 
