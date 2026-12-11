@@ -12,7 +12,7 @@ Donald Rubin's 1976 classification names three ways a value can go missing:
 | Missing at random (MAR) | Missingness depends on other recorded columns, not on the missing value itself | Prices of old editions are often left blank, and age is recorded |
 | Missing not at random (MNAR) | Missingness depends on the missing value | Sellers hide low prices |
 
-"At random" is a technical term, and MAR is a little misleading: the missing values are not random, they are explainable from what was observed. The three cases can't be told apart from the data alone, since the evidence for MNAR is by definition in the missing values. The choice rests on knowledge of how the data was produced.
+"At random" is a technical term, and MAR is a little misleading: the missing values are not random, they are explainable from what was observed. The data alone can't tell MAR from MNAR, since the evidence for MNAR is by definition in the missing values. The choice rests on knowledge of how the data was produced.
 
 ## What Dropping and Filling Do
 
@@ -47,7 +47,7 @@ Fit imputation values on the training data only and apply them to the test data,
 
 ## Key Points
 
-- Values can be missing completely at random, at random given other columns, or not at random, and the data alone can't tell which
+- Values can be missing completely at random, at random given other columns, or not at random, and the data alone can't settle which
 - Dropping rows biased the mean to $61.24 under MAR and $64.60 under MNAR, against a truth of $56.74
 - Filling with the average leaves the mean alone and shrinks the spread by about a sixth
 - Imputing from a model recovered the truth under MAR, and a missing indicator keeps the information that a value was absent

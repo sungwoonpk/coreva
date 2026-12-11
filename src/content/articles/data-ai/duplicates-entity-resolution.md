@@ -20,7 +20,7 @@ Comparing raw strings misses most duplicates. Normalizing reduces the noise: low
 | Word overlap at least 0.7 | 357 | 100% | 85.2% |
 | Word overlap at least 0.5 | 559 | 75% | 100% |
 
-Raw matching found 14 percent of the duplicates. Normalizing found 81 percent with no wrong merges. The **Jaccard similarity** of two titles, the number of words they share divided by the number of distinct words in both, can be loosened to catch more, and the table shows the cost: at 0.5 every duplicate was found and a quarter of the declared pairs were wrong, since dropped letters made different books look alike.
+Raw matching found 14 percent of the duplicates. Normalizing found 81 percent with no wrong merges. The **Jaccard similarity** of two titles, the number of words they share divided by the number of distinct words in both, can be loosened to catch more, and the table shows the cost: at 0.5 every duplicate was found and a quarter of the declared pairs were wrong, since different books can share half the words in their titles.
 
 ## Choosing the Threshold
 
