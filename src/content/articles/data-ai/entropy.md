@@ -6,7 +6,7 @@ Probability so far counted how often things happen. Information theory asks what
 
 An event with probability p carries a surprise of −log₂ p bits. A certain event, p = 1, carries none. A fair coin flip, p = ½, carries 1 bit. An event of probability ¼ carries 2 bits, and a rarer one carries more. Surprise adds for independent events, since probabilities multiply and logarithms turn products into sums, which is the reason for using a logarithm at all.
 
-**Entropy** is the expected surprise: H(p) = Σ pᵢ × (−log₂ pᵢ). Shannon's 1948 paper chose the logarithm base freely and noted that base 2 gives units he named binary digits, or bits. A natural logarithm gives **nats**, and machine learning libraries usually work in nats. The two differ by a constant factor.
+**Entropy** is the expected surprise: H(p) = Σ pᵢ × (−log₂ pᵢ). Shannon's 1948 paper left the base of the logarithm open and noted that with base 2 the units may be called binary digits, or bits, a word he credited to John Tukey. A natural logarithm gives **nats**, and machine learning libraries usually work in nats. The two differ by a constant factor.
 
 | Distribution | Entropy in Bits |
 | --- | --- |

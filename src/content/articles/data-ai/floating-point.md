@@ -63,7 +63,7 @@ The stable method, Welford's, updates the mean and the sum of squared deviations
 ## Key Points
 
 - Floats keep a fixed number of significant bits: 53 in double precision and 24 in single, with epsilons of 2.22 × 10⁻¹⁶ and 1.19 × 10⁻⁷
-- Most decimals aren't exact, so 0.1 + 0.2 isn't 0.3, and compare with a tolerance
+- Most decimals aren't exact, so 0.1 + 0.2 isn't 0.3, and floats should be compared with a tolerance
 - Errors accumulate in long sums: a single precision sum of a million 0.1s was off by nearly 1 percent
 - Overflow and underflow break the naive softmax at scores of ±1,000, and subtracting the maximum fixes it with the same answer
 - <u>Cancellation of nearly equal numbers destroys accuracy</u>: the naive variance gave 128 for data with true variance 1, and a restructured formula gave 1.000
