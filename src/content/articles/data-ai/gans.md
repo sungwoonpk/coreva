@@ -1,6 +1,6 @@
 > A **generative adversarial network** trains two networks against each other: a **generator** makes samples from random noise, and a **discriminator** tries to tell them from real data. The generator improves by fooling it. GANs can produce sharp samples, and they are known to be unstable and to drop parts of the data, called **mode collapse**.
 
-Goodfellow and colleagues proposed the idea in 2014. No reconstruction target is needed: the discriminator supplies the training signal.
+The idea dates from 2014. No reconstruction target is needed: the discriminator supplies the training signal.
 
 ## The Game
 
@@ -9,7 +9,7 @@ Goodfellow and colleagues proposed the idea in 2014. No reconstruction target is
 | Generator G | Random noise | Produce samples the discriminator accepts |
 | Discriminator D | Real and generated samples | Output high scores for real, low for fake |
 
-The two update in turns. In the original paper's analysis, the ideal end is a generator whose distribution matches the data and a discriminator that can only guess. In practice, the generator is usually trained to maximize log D(G(z)) because it gives stronger gradients early on.
+The two update in turns. In theory, the ideal end is a generator whose distribution matches the data and a discriminator that can only guess. In practice, the generator is usually trained to maximize log D(G(z)) because it gives stronger gradients early on.
 
 ## Eight Clusters
 

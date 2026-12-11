@@ -1,10 +1,10 @@
 > A **residual connection** adds a block's input to its output, so the block only has to learn a correction to what it received. This makes very deep networks trainable: without it, adding layers can make even the training error worse. Skip connections are now in nearly every deep architecture, including transformers.
 
-More layers should never hurt. A deeper network could copy the shallower one and leave the extra layers doing nothing. In practice, plain deep networks fail to find that solution.
+More layers should not hurt. A deeper network could copy the shallower one and leave the extra layers doing nothing. In practice, plain deep networks fail to find that solution.
 
 ## The Degradation Problem
 
-He and colleagues observed that a 56-layer plain network had higher training error than a 20-layer one on an image dataset. This is not overfitting, since the error on the training data itself is worse. They called it **degradation**. Their networks used batch normalization, and the authors argue that vanishing gradients were unlikely to be the cause.
+A 56-layer plain network can have higher training error than a 20-layer one on an image dataset, a result first reported with ResNet. This is not overfitting, since the error on the training data itself is worse. It is called **degradation**. Batch normalization was in use, so vanishing gradients are an unlikely cause.
 
 ## The Fix
 
@@ -37,7 +37,7 @@ We trained networks of width 32 on the three-arm spiral, with and without skip c
 
 At 6 layers there is no difference. At 42 layers the plain network learned nothing, with a loss at chance level, while the residual one reached 96.7 percent. At 2 layers the plain network was better: skips help depth and do nothing for shallow models. In the residual version we also scaled the initial weights down by the square root of the depth, so the sum of many corrections stays moderate.
 
-The plain 42-layer network's first-layer gradient at the start was about half the size of the last layer's, so it had not vanished at initialization. That matches the paper's argument that the trouble is one of optimization.
+The plain 42-layer network's first-layer gradient at the start was about half the size of the last layer's, so it had not vanished at initialization. That fits the view that the trouble is one of optimization.
 
 ## Where Skips Go
 

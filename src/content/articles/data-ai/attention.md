@@ -11,7 +11,7 @@ At decoder step t:
 3. Take the weighted average of the encoder states: the **context**
 4. Use the context, with the decoder state, to predict the next item
 
-Bahdanau, Cho and Bengio computed scores with a small network and called the result a soft alignment. Luong and colleagues and later work use dot products, which are cheaper. The whole thing is differentiable, so it trains with the rest of the model.
+Scores can come from a small network, which gives a soft alignment, or from a dot product, which is cheaper. The whole thing is differentiable, so it trains with the rest of the model.
 
 ## Before and After
 
@@ -56,7 +56,7 @@ A useful way to name the parts: the decoder state is a **query**, each encoder s
 
 ## Why It Changed Things
 
-Attention took the bottleneck out of sequence models, and then, in 2017, authors showed that attention alone, with no recurrence, can make a strong translator. That was the Transformer, and [The Transformer Architecture](/data-ai/transformer-architecture) describes it.
+Attention took the bottleneck out of sequence models, and then, in 2017, it was shown that attention alone, with no recurrence, can make a strong translator. That was the Transformer, and [The Transformer Architecture](/data-ai/transformer-architecture) describes it.
 
 ## Key Points
 

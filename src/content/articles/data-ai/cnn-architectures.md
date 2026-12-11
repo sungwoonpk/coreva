@@ -29,7 +29,7 @@ A frequent rule: each time the map halves in width and height, double the channe
 | GoogLeNet | 2014 | Parallel filter sizes and 1×1 convolutions save computation |
 | ResNet | 2015 | Skip connections make 152 layers trainable |
 
-AlexNet's paper reports 60 million parameters and a top-5 error of 15.3 percent in the 2012 ImageNet competition, against 26.2 percent for the runner-up. That gap turned the field toward deep learning. ResNet's authors report 3.57 percent top-5 error with an ensemble.
+In the 2012 ImageNet competition, AlexNet, with 60 million parameters, reached a top-5 error of 15.3 percent against 26.2 percent for the runner-up. That gap turned the field toward deep learning. By 2015 an ensemble of ResNets reached 3.57 percent.
 
 ## Small Filters, Stacked
 
@@ -63,7 +63,7 @@ Other efficient designs, such as MobileNet, split a convolution into a per-chann
 ## Key Points
 
 - Convolutional networks shrink spatial size and grow channels, then classify
-- AlexNet's 15.3 percent top-5 error against 26.2 percent in 2012 started the deep learning wave
+- AlexNet's 15.3 percent top-5 error against 26.2 percent in 2012 helped start the deep learning wave
 - Stacked 3×3 filters see as far as larger ones with fewer parameters
 - In VGG-16, 89 percent of 138 million parameters sit in the dense layers, which later designs replaced with pooling
 - <u>Reuse a pretrained architecture and judge it on accuracy, speed and memory together</u>

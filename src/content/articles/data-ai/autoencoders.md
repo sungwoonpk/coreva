@@ -33,7 +33,7 @@ We used 16×16 images of four shapes at random positions, 256 pixels each, and m
 
 The linear autoencoder matches [Principal Component Analysis](/data-ai/pca) almost exactly, as theory says: both find the best linear subspace. A shape moving around an image traces a curved surface in pixel space that no flat subspace can follow, and the nonlinear model with a code of 8 had less than a quarter of PCA's error.
 
-Training matters. An earlier version of this experiment with ReLU units left the small-code models stuck predicting the average image, and a smoother activation fixed it.
+Training matters. With ReLU units the small-code models got stuck predicting the average image, and a smoother activation fixed it.
 
 ## Denoising
 

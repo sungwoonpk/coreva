@@ -31,7 +31,7 @@ Each unit sums n inputs, so the variance of its output grows with n times the va
 | Xavier, from Glorot and Bengio, 2010 | 2 / (inputs + outputs) | Tanh and sigmoid-like units |
 | He, from He and colleagues, 2015 | 2 / inputs | ReLU and its variants |
 
-The factor 2 in He's rule makes up for ReLU zeroing half of its inputs, which is why Xavier, which assumes no such zeroing, still fades in a deep ReLU stack. He and colleagues report that their rule lets very deep rectifier networks train from scratch.
+The factor 2 in He's rule makes up for ReLU zeroing half of its inputs, which is why Xavier, which assumes no such zeroing, still fades in a deep ReLU stack. With it, very deep ReLU networks can train from scratch.
 
 ## It Decides Whether Training Works
 
@@ -64,6 +64,6 @@ Libraries apply sensible defaults. They are worth checking when you build unusua
 
 - Equal starting weights keep units identical, so weights start random
 - The variance of the signal scales with width times weight variance, and errors compound layer by layer
-- Xavier suits tanh-like units and He suits ReLU, which kept the signal near 0.65 after 20 layers
-- A weight spread of 0.01 or 1 left a 20-layer ReLU network learning nothing or worse
+- Xavier suits tanh-like units and He suits ReLU: after 20 layers the signal was 0.65 with He and 0.00064 with Xavier
+- A weight spread of 0.01 left a 20-layer ReLU network at chance, and a spread of 1 reached only 49.6 percent
 - <u>Match the initialization to the activation, and print activation and gradient sizes when a deep network won't learn</u>

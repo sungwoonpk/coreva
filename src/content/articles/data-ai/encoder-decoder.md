@@ -21,7 +21,7 @@ Translating a sentence, summarizing a page or turning speech into text maps one 
 
 The **encoder** reads the input and leaves its final state. The **decoder** starts from that state and generates one item at a time, each time reading the item it just produced, until it emits an end marker.
 
-Sutskever, Vinyals and Le built a translation system this way with LSTMs in 2014. They found it learned much better when the source sentence was reversed, which brings the first words of the input close to the first words of the output.
+Early translation systems built this way with LSTMs, around 2014, learned much better when the source sentence was reversed, which brings the first words of the input close to the first words of the output.
 
 ## Training and Generating
 
@@ -47,7 +47,7 @@ Whole-sequence accuracy falls faster than symbol accuracy, since every symbol mu
 
 ## The Way Out
 
-Bahdanau, Cho and Bengio argued that squeezing a sentence into one fixed vector is what limits such translators, and let the decoder look back at all the encoder's states instead. That is [Attention](/data-ai/attention).
+Squeezing a sentence into one fixed vector is what limits such translators, so the fix is to let the decoder look back at all the encoder's states instead. That is [Attention](/data-ai/attention).
 
 ## Where the Pattern Lives On
 

@@ -26,7 +26,7 @@ We trained networks with eight hidden layers of 32 units on a three-arm spiral, 
 | Leaky ReLU | 96.8% | 98.4% | 0.47 |
 | GELU | 98.6% | 99.0% | 0.53 |
 
-With sigmoid, the first layer's gradient was about 150,000 times smaller than the last, and the network barely got past guessing one of three classes. Tanh, centered on zero, kept the gradients healthy at the start and still learned far more slowly than the ReLU family. Glorot and Bengio's 2010 study found the sigmoid unsuited to deep networks with random initialization, because its outputs aren't centered at zero and the top layers saturate.
+With sigmoid, the first layer's gradient was about 150,000 times smaller than the last, and the network barely got past guessing one of three classes. Tanh, centered on zero, kept the gradients healthy at the start and still learned far more slowly than the ReLU family. Part of the reason is that the sigmoid's outputs aren't centered at zero, so with random initialization the top layers tend to saturate, which makes deep sigmoid networks hard to train.
 
 ## Dead ReLUs
 
@@ -43,7 +43,7 @@ A rate that is too large knocked the units into the dead zone in a few steps, an
 ## Choosing
 
 - **Hidden layers**: ReLU as the default. GELU is common in transformers, covered in [The Transformer Architecture](/data-ai/transformer-architecture)
-- **Output layer**: set by the task, not by taste. None for regression, sigmoid for yes or no, [Multiclass Classification and Softmax](/data-ai/softmax) for one of many
+- **Output layer**: set by the task, not by taste. No activation for regression, sigmoid for yes or no, [Multiclass Classification and Softmax](/data-ai/softmax) for one of many
 - **Sigmoid and tanh** inside a network: mainly as gates in [Long Short-Term Memory and GRUs](/data-ai/lstm-gru), where a value between 0 and 1 is the point
 - **Initialization** must match the activation, as in [Initialization and Vanishing Gradients](/data-ai/initialization)
 

@@ -8,11 +8,11 @@ Take a data point x₀. After t steps, the noisy version is a mix:
 
 x_t = √ᾱ_t · x₀ + √(1 − ᾱ_t) · noise
 
-where ᾱ_t falls from 1 toward 0 as t grows. At step 0 the point is untouched, and at the end it is nearly pure noise. In our 100-step schedule the factor on the signal, √ᾱ_t, was 1.00 at step 0, 0.88 at 25, 0.59 at 50, 0.31 at 75 and 0.13 at 99. The paper of Ho and colleagues, DDPM, used 1,000 steps.
+where ᾱ_t falls from 1 toward 0 as t grows. At step 0 the point is untouched, and at the end it is nearly pure noise. In our 100-step schedule the factor on the signal, √ᾱ_t, was 1.00 at step 0, 0.88 at 25, 0.59 at 50, 0.31 at 75 and 0.13 at 99. The original DDPM method used 1,000 steps.
 
 ## Training
 
-For each training example: pick a random step t, make x_t, and train a network to predict the noise that was added, given x_t and t. This is the denoising task of [Autoencoders](/data-ai/autoencoders) at many noise levels, trained with a squared error. Ho and colleagues found that this simple objective works well.
+For each training example: pick a random step t, make x_t, and train a network to predict the noise that was added, given x_t and t. This is the denoising task of [Autoencoders](/data-ai/autoencoders) at many noise levels, trained with a squared error. This simple objective works well.
 
 ## Generating
 
@@ -54,6 +54,6 @@ Generators can reproduce training examples and imitate styles, which raises priv
 
 - A diffusion model learns to predict noise added at random levels, then removes noise step by step
 - The simple noise-prediction loss makes training stable
-- Our three small models covered all 8 clusters with about 95 percent of samples near one
+- Our three small models covered all 8 clusters, with 94 to 95 percent of samples near one
 - Sampling is slow because of the many steps, and latent diffusion and faster samplers reduce it
 - <u>Expect coverage and stability from diffusion, and budget for sampling cost</u>

@@ -4,7 +4,7 @@
 
 ## Patches as Tokens
 
-Dosovitskiy and colleagues split an image into patches of 16×16 pixels, flatten each, and project it to a vector. With positions added, the sequence goes into a standard transformer encoder.
+The original vision transformer splits an image into patches of 16×16 pixels, flattens each, and projects it to a vector. With positions added, the sequence goes into a standard transformer encoder.
 
 For a 224×224 color image:
 
@@ -18,7 +18,7 @@ A learned **class token** or an average over patches produces the image label.
 
 ## Fewer Built-In Assumptions
 
-A convolution assumes that neighboring pixels matter together and that a pattern means the same anywhere. A transformer assumes neither: from the start, every patch can attend to every other, and it must learn from data which neighbors matter. Vision Transformers therefore lack some of the **inductive biases** of convolutional networks. They do worse when trained on insufficient data, and training on large datasets trumps this bias.
+A convolution assumes that neighboring pixels matter together and that a pattern means the same anywhere. A transformer assumes neither: from the start, every patch can attend to every other, and it must learn from data which neighbors matter. Vision Transformers therefore lack some of the **inductive biases** of convolutional networks. They do worse when trained on too little data, and large datasets can make up for the missing bias.
 
 ## Our Small Test
 
@@ -57,6 +57,6 @@ Doubling the side quadruples the tokens and increases pairs sixteenfold. Variant
 
 - Vision transformers turn image patches into tokens and use a standard transformer
 - They lack the locality and translation assumptions of convolutions, so need more data
-- Our tiny transformer scored 42 percent against 98 for a CNN with 100 images, and 95 against 100 with 6,400
+- Our tiny transformer scored 42 percent against 98 for a CNN with 100 images, and 95 against 99.8 with 6,400
 - Attention cost grows with the square of the token count
 - <u>Use a pretrained vision transformer or a CNN when labeled data is small</u>

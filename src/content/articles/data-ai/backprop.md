@@ -1,4 +1,4 @@
-> **Backpropagation** computes the gradient of the loss with respect to every weight in a network, in about the time of one extra forward pass. It applies the chain rule from the output backward, reusing the values saved on the way forward. It is the reason networks with millions of weights can be trained at all.
+> **Backpropagation** computes the gradient of the loss with respect to every weight in a network, in about the time of one extra forward pass. It applies the chain rule from the output backward, reusing the values saved on the way forward. It is a main reason networks with millions of weights can be trained at all.
 
 [Gradient Descent](/data-ai/gradient-descent) needs the slope of the loss for each weight. A network has many weights buried under layers of functions. Computing each slope separately would be hopeless.
 
@@ -68,7 +68,7 @@ Rumelhart, Hinton and Williams made it widely known for neural networks in 1986.
 ## Key Points
 
 - Backpropagation applies the chain rule backward through the computation, reusing forward values
-- One backward pass gives every gradient for about two to three times the cost of a forward pass
+- One backward pass gives every gradient, and forward plus backward cost 2.3 to 2.9 times a forward pass alone
 - A worked example gave gradients of 0.1794 and 0.1084, confirmed numerically to nine decimals
 - It stores intermediate values, so memory grows with depth and batch size
 - <u>Check any hand-written gradient against a numeric one before trusting it</u>

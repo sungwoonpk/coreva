@@ -4,7 +4,7 @@ How big should a network be, and should it grow wider or deeper? The question ha
 
 ## Universal Approximation
 
-Results from around 1989, by Cybenko and by Hornik and colleagues, show that a network with a single hidden layer and a suitable nonlinearity can approximate any continuous function on a bounded region as closely as we like, given enough units. It is a reassuring result and a limited one. It says nothing about how many units are needed, whether training will find the weights, or whether the network will generalize.
+Results from around 1989 show that a network with a single hidden layer and a suitable nonlinearity can approximate any continuous function on a bounded region as closely as we like, given enough units. It is a reassuring result and a limited one. It says nothing about how many units are needed, whether training will find the weights, or whether the network will generalize.
 
 We approximated a smooth wavy curve with one hidden layer of ReLU units, three random starts each:
 
@@ -30,7 +30,7 @@ Consider the "tent" function that goes from 0 up to 1 and back to 0 on the inter
 | 5 | 32 | 10 | 31 |
 | 6 | 64 | 12 | 63 |
 
-The deep network grows by 2 units for each doubling, and the shallow one must double. At 20 compositions that is 40 units against more than a million. Telgarsky's 2016 paper proves a result of this kind: some functions computed by deep networks can't be approximated by much shallower ones unless they are exponentially large.
+The deep network grows by 2 units for each doubling, and the shallow one must double. At 20 compositions that is 40 units against more than a million. Theory proves results of this kind: some functions computed by deep networks can't be approximated by much shallower ones unless those are exponentially large.
 
 ## Representable Is Not Learnable
 
