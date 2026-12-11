@@ -33,7 +33,7 @@ We simulated 300 students and recorded the share of their views in four categori
 | 2 | 100 | 10% | 15% | 20% | 55% |
 | 3 | 80 | 10% | 10% | 66% | 14% |
 
-The groups matched the three hidden kinds exactly, and the labels in the table are our reading, not the program's. A person looks at each group's profile and names it: "math and CS", "humanities", "biology". The program has no name for what it found. [k-Means Clustering](/data-ai/kmeans) shows how the grouping works.
+The groups matched the three hidden kinds exactly, but the program only numbered them. A person looks at each group's profile and names it: "math and CS", "humanities", "biology". [k-Means Clustering](/data-ai/kmeans) shows how the grouping works.
 
 Two cautions come with this. We chose three groups, and a different choice would give different groups. And we built the data with clean types, so the answer was easy. Real browsing is messier, and [Evaluating Clusterings](/data-ai/evaluating-clusters) is about telling a useful grouping from an accident. Unsupervised learning also compresses data with [Principal Component Analysis](/data-ai/pca) and spots odd cases with [Anomaly Detection](/data-ai/anomaly-detection).
 
@@ -47,17 +47,17 @@ We gave the three layouts click rates of 4%, 7% and 5%, which the program does n
 
 <figure class="chart">
 <div class="hbars">
-<div class="hbar"><span>Pick what looks best so far</span><span class="track"><span class="fill" style="--w: 59.8%"></span></span><span class="value">209</span></div>
 <div class="hbar"><span>Pick at random</span><span class="track"><span class="fill" style="--w: 76.3%"></span></span><span class="value">267</span></div>
-<div class="hbar peak"><span>Best so far, with 10% tries</span><span class="track"><span class="fill" style="--w: 89.7%"></span></span><span class="value">314</span></div>
+<div class="hbar"><span>Pick what looks best so far</span><span class="track"><span class="fill" style="--w: 78.9%"></span></span><span class="value">276</span></div>
+<div class="hbar peak"><span>Best so far, with 10% tries</span><span class="track"><span class="fill" style="--w: 91.1%"></span></span><span class="value">319</span></div>
 <div class="hbar"><span>Knowing the best layout</span><span class="track"><span class="fill" style="--w: 100%"></span></span><span class="value">350</span></div>
 </div>
 <figcaption>Clicks in 5,000 visits, averaged over 200 simulated runs, higher is better</figcaption>
 </figure>
 
-Picking whatever looks best so far did worse than random. It tried each layout once, and whichever one happened to get an early click kept winning. In 96% of the runs it settled on a layout other than the best one.
+Picking whatever looks best so far did barely better than random. The first layout to get a click looked best, so it was shown again and again, and the others never got the chance to catch up. In 58% of the runs it settled on a layout other than the best one.
 
-Spending one visit in ten on a random layout cost a little in the short run and gave the best layout 70% of the visits, so it earned 314 clicks, about 90% of what knowing the answer would earn.
+Spending one visit in ten on a random layout cost a little in the short run and gave the best layout 74% of the visits, so it earned 319 clicks, about 91% of what knowing the answer would earn.
 
 This three layout problem is the simplest case, a **bandit**. Real reinforcement learning adds a sequence, where each choice also changes the situation the next choice faces, as in a game or a robot. [Adaptive Experiments and Bandits](/data-ai/bandits) covers the simple case and [Markov Decision Processes](/data-ai/mdps) starts the full one.
 

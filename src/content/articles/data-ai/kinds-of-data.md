@@ -13,13 +13,13 @@ The count in the last column already says a lot. A row is tiny and always the sa
 
 ## Tables
 
-A **table** holds one example in each row and one measurement in each column, the way a spreadsheet or a database table does. Each column is a feature, and one more column can hold the label. Rows are independent, so shuffling them changes nothing the model can learn. Most business data lives in tables, and models such as [k-Nearest Neighbors](/data-ai/knn) and [Decision Trees](/data-ai/decision-trees) were built for them.
+A **table** holds one example in each row and one measurement in each column, the way a spreadsheet or a database table does. Each column is a feature, and one more column can hold the label. Each row is usually treated as independent of the others, so their order carries no information. Most business data lives in tables, and models such as [k-Nearest Neighbors](/data-ai/knn) and [Decision Trees](/data-ai/decision-trees) were built for them.
 
-A table is the standard example of **structured data**, which means data with a predefined data model: the columns and their types are fixed before any row arrives. Columns still need care. A number such as the age can be used as it is, and a category such as the course subject must be turned into numbers first, as [Encoding Categorical Features](/data-ai/encoding) shows.
+A table is the standard example of **structured data**, which means data whose layout is fixed in advance: the columns and their types are decided before any row arrives. Columns still need care. A number such as the age can be used as it is, and a category such as the course subject must be turned into numbers first, as [Encoding Categorical Features](/data-ai/encoding) shows.
 
 ## Text
 
-The seller's note has no columns. It is **unstructured data**, which means it has no predefined data model, even though it has structure of its own, such as grammar and word order. A model needs numbers, so the text is first split into pieces called **tokens**, usually words or parts of words, and each piece is turned into a number. [Tokenization](/data-ai/tokenization) shows how.
+The seller's note has no columns. It is **unstructured data**, which means no layout was fixed in advance, even though it has structure of its own, such as grammar and word order. A model needs numbers, so the text is first split into pieces called **tokens**, usually words or parts of words, and each piece is turned into a number. [Tokenization](/data-ai/tokenization) shows how.
 
 The simplest version counts how often each word appears. It loses order, and order can matter completely. Take two notes: "no pages missing, some highlighting" and "some pages missing, no highlighting". Both use exactly the same words, and a buyer would pick very different books. [Bag of Words and TF-IDF](/data-ai/bag-of-words) builds the counting method, and [Language Modeling and Perplexity](/data-ai/language-modeling) starts the models that read order.
 
@@ -39,7 +39,7 @@ An **image** is a grid of pixels, and a pixel is a number for brightness. Here i
 
 A cover photo at 224 by 224 pixels is 224 × 224 × 3 = 150,528 numbers. A 12 megapixel phone photo has 36 million. Feeding that into a table model as one long row would throw away what makes a picture a picture.
 
-Pixels next to each other belong together, and the same cover shifted a few pixels to the left changes many of the values at each position. Models for images are built around those neighbors, and [Convolutions and Feature Maps](/data-ai/convolutions) shows how.
+Pixels next to each other belong together. Shift the cover a few pixels to the left and it is still the same picture, yet many positions in that long row now hold different numbers. Models for images are built around neighboring pixels, and [Convolutions and Feature Maps](/data-ai/convolutions) shows how.
 
 ## Sequences
 
@@ -51,7 +51,7 @@ The fourth shape is values that arrive in order, such as sales per week, a listi
 <path class="area" d="M0.0 8.0 L2.1 16.1 L4.3 23.1 L6.4 28.4 L8.5 31.7 L10.6 30.2 L12.8 29.6 L14.9 23.9 L17.0 31.5 L19.1 31.7 L21.3 29.4 L23.4 29.6 L25.5 28.4 L27.7 29.0 L29.8 24.5 L31.9 30.6 L34.0 3.7 L36.2 16.8 L38.3 25.3 L40.4 29.2 L42.6 30.0 L44.7 30.0 L46.8 30.6 L48.9 25.3 L51.1 29.8 L53.2 29.4 L55.3 28.8 L57.4 30.0 L59.6 32.3 L61.7 29.4 L63.8 26.0 L66.0 30.4 L68.1 8.4 L70.2 16.4 L72.3 25.3 L74.5 27.6 L76.6 26.2 L78.7 30.2 L80.9 29.2 L83.0 26.8 L85.1 30.6 L87.2 29.4 L89.4 30.4 L91.5 29.8 L93.6 30.0 L95.7 31.3 L97.9 23.7 L100.0 31.1 L100 40 L0 40 Z"></path>
 <path class="stroke" d="M0.0 8.0 L2.1 16.1 L4.3 23.1 L6.4 28.4 L8.5 31.7 L10.6 30.2 L12.8 29.6 L14.9 23.9 L17.0 31.5 L19.1 31.7 L21.3 29.4 L23.4 29.6 L25.5 28.4 L27.7 29.0 L29.8 24.5 L31.9 30.6 L34.0 3.7 L36.2 16.8 L38.3 25.3 L40.4 29.2 L42.6 30.0 L44.7 30.0 L46.8 30.6 L48.9 25.3 L51.1 29.8 L53.2 29.4 L55.3 28.8 L57.4 30.0 L59.6 32.3 L61.7 29.4 L63.8 26.0 L66.0 30.4 L68.1 8.4 L70.2 16.4 L72.3 25.3 L74.5 27.6 L76.6 26.2 L78.7 30.2 L80.9 29.2 L83.0 26.8 L85.1 30.6 L87.2 29.4 L89.4 30.4 L91.5 29.8 L93.6 30.0 L95.7 31.3 L97.9 23.7 L100.0 31.1"></path>
 </svg>
-<div class="axis"><span>Fall, week 1</span><span>Spring, week 16</span></div>
+<div class="axis"><span>Semester 1, week 1</span><span>Semester 3, week 16</span></div>
 <figcaption>Weekly sales over 48 weeks (simulated numbers)</figcaption>
 </figure>
 

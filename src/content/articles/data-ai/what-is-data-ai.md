@@ -10,7 +10,7 @@ Picture the team behind a used textbook app in one busy week. The founders ask h
 | Suggest a price | A program that learns from past sales | Machine learning |
 | Answer questions in chat | A system that writes answers by itself | Artificial intelligence |
 
-The rest of this page takes the rows one at a time, from the oldest and most down to earth to the widest word.
+The rest of this page takes the rows one at a time, from the most down to earth to the widest word.
 
 ## Data Science: Answers from Data
 
@@ -23,7 +23,7 @@ The rest of this page takes the rows one at a time, from the oldest and most dow
 | Computing with data | Run the same analysis over four years of listings |
 | Modeling | Describe how the price depends on a book's condition |
 | Visualizing and presenting | Show the founders sales by week of the semester |
-| Studying the practice itself | Check whether the findings hold on a different semester |
+| Studying the practice itself | Compare two ways of cleaning prices to see which one gives findings that last |
 
 Modeling is one row of six. The September question needs no model at all: a query, a cleaning step and a chart answer it. That's still data science, and it's often where a project should start.
 

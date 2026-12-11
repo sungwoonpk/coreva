@@ -7,7 +7,7 @@ Many articles quote numbers from small simulations we wrote ourselves. This fold
 | Part | State |
 |---|---|
 | Data & AI, Phases 9 to 14 | 103 scripts: 94 run, 4 not checked because they are slow, 5 no longer run because a module was lost |
-| Data & AI, Phases 1 to 8 | Scripts lost. The numbers in those articles cannot be reproduced from this repo |
+| Data & AI, Phases 1 to 8 | Original scripts lost. A number is reproducible only where a script was rewritten under `data-ai/` |
 | System Design and Algorithms | Scripts lost, same as above |
 
 These are working scripts kept as they were written: short names, little commentary. "Runs" means the script finished without an error. It does not mean every number in an article was compared with its output.
@@ -22,6 +22,12 @@ cd sims/data-ai/phase-12 && python s1.py
 ```
 
 Checked with Python 3.15. Run a script from inside its own folder.
+
+## Rewritten during review
+
+| Script | Article |
+|---|---|
+| [bandit.py](data-ai/phase-1/bandit.py) | [kinds-of-learning](../src/content/articles/data-ai/kinds-of-learning.md) |
 
 ## Which script belongs to which article
 

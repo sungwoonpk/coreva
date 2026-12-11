@@ -24,7 +24,7 @@
 <figcaption>Seven stages, with modeling as one of them</figcaption>
 </figure>
 
-A well known process called CRISP-DM, written down in 2000 by a group of companies, names the first six, under slightly different names. Monitoring is the stage that models running in production added. The stages run in order only on paper.
+A well known process called CRISP-DM, written down in 2000 by a group of companies, has the first six under slightly different names. We count monitoring as a seventh, because a model running in production needs watching for as long as it runs. The stages run in order only on paper.
 
 ## 1. Goal
 

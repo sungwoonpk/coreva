@@ -79,7 +79,7 @@ Each answer moved a job from a person's head to the machine. The last rows depen
 
 ## Key Points
 
-- The name AI comes from a 1955 proposal for a 1956 summer study, built on a bet that intelligence can be described exactly enough for a machine to copy
+- The name AI comes from a 1955 proposal for a summer study, built on a bet that intelligence can be described exactly enough for a machine to copy
 - Search hit a combinatorial explosion, and hand written expert rules hit the cost of writing and updating them
 - Learning from examples moved the knowledge from a programmer's head into data, and deep learning also moved the choice of inputs
 - Data, graphics processors and the Transformer design made one large model useful for many tasks
