@@ -52,7 +52,7 @@ The costs are storage, which is cheap, and the discipline of treating bronze as 
 
 ## Don't Overbuild
 
-Three layers are a convention, not a law. A small dataset needs two. A large organization may add layers, for example a conformed layer shared across domains, or data products owned by teams. More layers add latency, cost and places for logic to hide. Add one only when a clear job calls for it.
+Three layers are a convention, not a law. A small dataset may need only two. A large organization may add layers, for example a conformed layer shared across domains, or data products owned by teams. More layers add latency, cost and places for logic to hide. Add one only when a clear job calls for it.
 
 ## Key Points
 
