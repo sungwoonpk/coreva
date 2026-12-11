@@ -6,9 +6,7 @@
 
 For a boundary w·x + b = 0 and a training point with label y of +1 or −1, the **functional margin** is y·(w·x + b), positive if the point is correctly classified and larger when it is more confident. The **geometric margin** divides by the length of w, and it is the actual distance from the point to the boundary.
 
-The SVM picks w and b to make the smallest margin over all points as large as possible.
-
-Stanford’s CS229 notes derive the equivalent problem: minimize the length of w subject to every point having a functional margin of at least 1.
+The SVM picks w and b to make the smallest geometric margin over all points as large as possible. That is the same as a simpler problem: minimize the length of w, with every point required to have a functional margin of at least 1.
 
 Intuitively, a boundary with a wide margin is less sensitive to small changes in the points, so it should generalize better, a link to the bounds of [Why Learning Generalizes](/data-ai/learning-theory), where margin plays the role of complexity.
 
@@ -36,7 +34,7 @@ A large λ, or equivalently a small C in the usual form with C = 1 over λn, giv
 
 Logistic regression scored an AUC of 0.766 and an accuracy of 80.0 percent on the same data. The SVM matched it at a strong penalty and was a hair lower for weak ones.
 
-Two lessons: on noisy, overlapping data the SVM does about what logistic regression does, and a large share of the training points sit inside the margin, 49 to 97 percent, so most of the data are support vectors and the sparsity advantage is gone. The sparse picture holds for well-separated classes.
+Two lessons: on noisy, overlapping data the SVM does about what logistic regression does, and a large share of the training points sit inside the margin, 49 to 97 percent, so about half or more of the data are support vectors and the sparsity advantage is gone. The sparse picture holds for well-separated classes.
 
 ## SVM Versus Logistic Regression
 
@@ -53,7 +51,7 @@ If probabilities matter, use logistic regression, or calibrate the SVM scores wi
 
 The SVM's solution can be written in terms of dot products between training points, which opens the door to curved boundaries without ever building the features, the subject of [The Kernel Trick](/data-ai/kernels).
 
-That, with its theory, made SVMs the leading general method of the 1990s and 2000s. For large datasets the training cost grows quickly with the number of examples for kernel SVMs, and tree ensembles and neural networks have taken most of the ground. Linear SVMs remain a fast, strong choice for sparse, high-dimensional data like text.
+That, with strong theory, made SVMs a leading general method around the 2000s. The training cost of a kernel SVM grows quickly with the number of examples, and on large datasets tree ensembles and neural networks have taken most of the ground. Linear SVMs remain a fast, strong choice for sparse, high-dimensional data like text.
 
 ## Key Points
 

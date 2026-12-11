@@ -17,11 +17,11 @@ It helps to separate **outlier detection**, where the training data may contain 
 
 ## Isolation Forest
 
-Liu, Ting and Zhou's 2008 isolation forest rests on an observation: anomalies are few and different, so a random split tends to separate them from the rest in a few steps. Build many random trees by picking a random feature and a random split value at each node. The number of splits needed to isolate a point, its **path length**, is short for anomalies and long for normal points.
+The **isolation forest** rests on an observation: anomalies are few and different, so a random split tends to separate them from the rest in a few steps. Build many random trees by picking a random feature and a random split value at each node. The number of splits needed to isolate a point, its **path length**, is short for anomalies and long for normal points.
 
 Averaged over trees and normalized, the anomaly score is s = 2 raised to the power of minus the average path length over c(n), where c(n) is the average path length for n points.
 
-A score near 1 means anomalous, and near 0.5 or below means normal. The paper's defaults are 100 trees and a subsample of 256 points per tree, and subsampling reduces the masking effects of too much normal data.
+A score near 1 marks an anomaly, and a score well below 0.5 a normal point. Common defaults are 100 trees and a subsample of 256 points per tree, and the small subsample keeps dense normal data from hiding the anomalies.
 
 ## A Test on Listings
 
@@ -36,11 +36,11 @@ We simulated 6,000 listings, 2.8 percent of them scams, described by six feature
 
 The simplest method won. The anomalies here are extreme in a couple of known features, which a per-feature z-score catches directly, while the isolation forest chooses features at random, and three of the six features, list price, age and condition, say nothing about scams, so many of its splits are wasted.
 
-In a different test where the scams were more extreme and tightly grouped, all methods improved and the ordering held: the z-score reached AUC 0.996, Mahalanobis and nearest-neighbor distance 0.98 and the isolation forest 0.938. Fancy methods aren't always better than a simple baseline, so always compare with one, the lesson of [Comparing Models Fairly](/data-ai/comparing-models).
+In a different test where the scams were more extreme and tightly grouped, all methods improved, with the z-score still first and the isolation forest still last: the z-score reached AUC 0.996, Mahalanobis and nearest-neighbor distance 0.98 and the isolation forest 0.938. Fancy methods aren't always better than a simple baseline, so always compare with one, the lesson of [Comparing Models Fairly](/data-ai/comparing-models).
 
 ## How Settings Matter
 
-Isolation forest on the scattered data, by number of trees and subsample size:
+The isolation forest on the listings of the first test, by number of trees and subsample size:
 
 | Trees | Subsample Size | AUC |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Isolation forest on the scattered data, by number of trees and subsample size:
 | 100 | 32 | 0.826 |
 | 100 | 2,048 | 0.827 |
 
-A few dozen trees are enough, consistent with the paper's remark that path lengths usually converge well before 100 trees, and the subsample size barely mattered here.
+A few dozen trees were enough, since average path lengths settle quickly, and the subsample size barely mattered here.
 
 ## When the Anomalies Aren't Rare
 

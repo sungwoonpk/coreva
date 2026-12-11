@@ -42,7 +42,7 @@ We simulated listings of 20 words from a vocabulary of 200, in which 30 words we
 | Naive Bayes | 93.2% | 0.961 | 0.183 |
 | Logistic regression on word counts | 92.6% | 0.957 | 0.195 |
 
-Naive Bayes was as good as logistic regression and trained in one counting pass. The independence assumption held here, since the simulated words are drawn independently, and real text is less kind. Even then, naive Bayes tends to do well on ranking.
+Naive Bayes was as good as logistic regression and trained in one counting pass. The independence assumption held here, since the simulated words are drawn independently, and real text is less kind. Even so, naive Bayes often ranks real text well.
 
 ## Overconfidence From Correlated Features
 
@@ -55,7 +55,7 @@ When features are copies of each other, naive Bayes counts the same evidence rep
 | 5 | 91.6% | 0.961 | 0.570 | 98.5% |
 | 10 | 91.0% | 0.961 | 0.988 | 99.2% |
 
-The ranking, AUC 0.961, does not change at all, since duplicating a feature scales every score the same way. The model's confidence climbs to 99.2 percent while its accuracy falls to 91 percent. The decisions are fine and the probabilities are not, which is why naive Bayes scores are usually passed through [Calibrating Probabilities](/data-ai/calibration) before anyone uses them as probabilities.
+The ranking, AUC 0.961, does not change at all, since duplicating a feature scales every score the same way. The model's confidence climbs to 99.2 percent while its accuracy falls to 91 percent. The decisions are fine and the probabilities are not, which is why naive Bayes scores need the repair of [Calibrating Probabilities](/data-ai/calibration) before anyone uses them as probabilities.
 
 ## Where It Fits
 
@@ -69,7 +69,7 @@ Naive Bayes is the classic generative model of [Generative and Discriminative Mo
 ## Key Points
 
 - Naive Bayes multiplies the class prior by one likelihood per feature, assuming independence within a class
-- A word that is 8 times likelier in scams multiplies the odds by 8, and by hand the posterior of 0.25 prior odds became 2
+- A word that is 8 times likelier in scams multiplies the odds by 8, which took our prior odds of 0.25 to 2
 - Laplace smoothing is essential: the log loss on a small sample fell from 3.19 to 0.59
 - Duplicating features left the AUC at 0.961 and pushed average confidence to 99.2 percent while accuracy fell to 91.0 percent
 - <u>Trust the ranking, and calibrate the probabilities before using them</u>

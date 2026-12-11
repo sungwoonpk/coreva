@@ -13,13 +13,13 @@ Two ways to build a spam filter show the split. One looks at labeled examples an
 | Handles missing features | Awkwardly | Naturally, by summing them out |
 | Assumes | Little about how x looks | A form for p(x given y), which may be wrong |
 
-Bayes’ rule is from [Conditional Probability and Bayes’ Rule](/data-ai/conditional-bayes). Stanford’s CS229 notes introduce the contrast through Gaussian discriminant analysis, which models each class's features as a Gaussian with a shared covariance, and show that its posterior takes exactly the form of logistic regression.
+Bayes’ rule is from [Conditional Probability and Bayes’ Rule](/data-ai/conditional-bayes). **Gaussian discriminant analysis** shows how close the two can be. It models each class's features as a Gaussian with a shared covariance, and its p(y given x) turns out to have exactly the form of logistic regression.
 
 So the two families can land on the same kind of decision boundary by different routes. The generative route makes a stronger assumption, and if it is right it extracts more from the same data.
 
 ## Which Wins With Little Data
 
-In 2001, Ng and Jordan compared logistic regression with naive Bayes, a generative model, and reported that the generative model tends to reach its best error with fewer examples, while the discriminative model has the lower error given plenty of data. We tested the claim ourselves on two simulated problems.
+A well-known claim is that a generative model reaches its best error with fewer examples, while a discriminative one has the lower error given plenty of data. We tested it with naive Bayes, a generative model, and logistic regression on two simulated problems.
 
 First, 40 weak features, each shifted slightly by the class and independent of each other given the class, which is exactly the assumption naive Bayes makes. Test AUC by training size:
 
@@ -34,7 +34,7 @@ First, 40 weak features, each shifted slightly by the class and independent of e
 
 Against logistic regression with no penalty, the generative model was far ahead at 100 examples, 0.825 against 0.762, because the unpenalized model must estimate 41 free weights from little data. By 300 examples the three are equal.
 
-But a lightly regularized logistic regression was as good or better at every size, so the claim holds against a weak discriminative baseline and mostly vanishes against a regularized one. Regularization, from [Regularization with L1 and L2](/data-ai/regularization), does for the discriminative model what the strong assumption does for the generative one: it limits what the model can fit.
+But a lightly regularized logistic regression closed most of that gap. It was ahead at 20 and 40 examples, only 0.015 behind at 100 and level from 300 on. So the claim holds against a weak discriminative baseline and mostly vanishes against a regularized one. Regularization, from [Regularization with L1 and L2](/data-ai/regularization), does for the discriminative model what the strong assumption does for the generative one: it limits what the model can fit.
 
 Second, the 14-day sales data, whose features aren't independent or Gaussian given the class:
 
@@ -45,7 +45,7 @@ Second, the 14-day sales data, whose features aren't independent or Gaussian giv
 | 1,000 | 0.744 | 0.751 |
 | 5,000 | 0.749 | 0.754 |
 
-Logistic regression led at every size, by about five points at 10 examples and half a point at 5,000, and both flattened toward similar ceilings. Here the generative assumptions were wrong, and the model paid for it from the start.
+Logistic regression led at every size, by almost six points at 10 examples and half a point at 5,000, and both flattened toward similar ceilings. Here the generative assumptions were wrong, and the model paid for it from the start.
 
 ## Strengths of Generative Models
 
@@ -70,6 +70,6 @@ Use a discriminative model by default for prediction with labeled data. Reach fo
 
 - Discriminative models learn p(y given x), and generative models learn p(x given y) and p(y), then apply Bayes’ rule
 - Gaussian discriminant analysis gives a logistic regression form of posterior, so the two can share a boundary
-- With 40 independent weak features, naive Bayes beat unpenalized logistic regression at 100 examples, 0.825 to 0.762, and a penalized logistic regression matched or beat it at every size
+- With 40 independent weak features, naive Bayes beat unpenalized logistic regression at 100 examples, 0.825 to 0.762, but a penalized one was ahead on very small samples and nearly level after that
 - On our sales data, with dependent features, logistic regression led at every size
 - <u>Default to discriminative models, and use generative ones for scarce labels, missing features or generation</u>

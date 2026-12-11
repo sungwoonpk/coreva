@@ -29,7 +29,7 @@ We grew trees of increasing depth on 3,000 simulated listings to predict a sale 
 | 8 | 0.859 | 0.687 | 83.0% | 77.0% |
 | 12 | 0.912 | 0.649 | 85.1% | 74.5% |
 
-Training AUC climbs steadily to 0.91, and test AUC peaks at depth 4 with 0.727, then falls to 0.649, worse than a stump with two leaves. The deep tree has memorized training listings: its leaves hold a handful of examples each. This is the overfitting of [Overfitting and Underfitting](/data-ai/overfitting), and the cure is to limit depth, require a minimum number of examples per leaf, or **prune** the tree after growing it.
+Training AUC climbs steadily to 0.91, and test AUC peaks at depth 4 with 0.727, then falls to 0.649, hardly better than the 0.642 of a stump with two leaves. The deep tree has memorized training listings: its leaves hold a handful of examples each. This is the overfitting of [Overfitting and Underfitting](/data-ai/overfitting), and the cure is to limit depth, require a minimum number of examples per leaf, or **prune** the tree after growing it.
 
 Even the best tree here, at 0.727, is below logistic regression's 0.766. The listing data has a smooth relationship, in which the log of the price ratio shifts the odds steadily, and a tree can only approximate a slope with steps.
 
@@ -37,9 +37,9 @@ Even the best tree here, at 0.727, is below logistic regression's 0.766. The lis
 
 A shallow tree can be read like a flowchart, which makes it popular for explanations and for checking a model against domain knowledge. A depth-3 tree on these data splits first on the asking price relative to the fair price, at about 3 percent below fair, then splits on price again, then on age or condition.
 
-Its leaves run from a 71 percent chance of selling, for a young book priced about a third below fair, down to 5 percent, for an older book asked at more than 20 percent above. The same ordering of reasons came out of the logistic model's coefficients.
+Its leaves run from a 71 percent chance of selling, for a young book priced about a third below fair, down to 5 percent, for an older book asked at more than 20 percent above. The same ordering of reasons came out of the logistic model's coefficients. [Inherently Interpretable Models](/data-ai/interpretable-models) takes this further.
 
-[Inherently Interpretable Models](/data-ai/interpretable-models) takes this further. Features can be numeric, ordinal or categorical without scaling, since only the order of values matters. Splits can capture interactions, because a question below another question applies only in that branch.
+Trees are also undemanding about their inputs. Features can be numeric, ordinal or categorical without scaling, since only the order of values matters. Splits can capture interactions, because a question below another question applies only in that branch.
 
 ## Weaknesses
 
@@ -50,12 +50,12 @@ Its leaves run from a 71 percent chance of selling, for a young book priced abou
 
 ## Why They Matter Anyway
 
-A single tree is rarely the final model. Averaging many randomized trees stabilizes them, which is [Bagging and Random Forests](/data-ai/random-forests), and adding small trees one at a time to fix remaining errors gives [Boosting and Gradient Boosting](/data-ai/boosting). Those ensembles are the strongest general methods for tables of mixed features.
+A single tree is rarely the final model. Averaging many randomized trees stabilizes them, which is [Bagging and Random Forests](/data-ai/random-forests), and adding small trees one at a time to fix remaining errors gives [Boosting and Gradient Boosting](/data-ai/boosting). Those ensembles are among the strongest general methods for tables of mixed features.
 
 ## Key Points
 
 - A tree asks yes or no questions chosen greedily to reduce impurity, and the leaves hold predictions
 - Training AUC rose to 0.91 with depth while test AUC peaked at 0.727 at depth 4 and fell to 0.649 at depth 12
-- Limit depth, leaf size or prune to control overfitting
+- Control overfitting by limiting depth or leaf size, or by pruning
 - Trees are unstable and piecewise constant: the prediction on one listing had a standard deviation of 0.30 across retrainings
 - <u>Use a single shallow tree to explain, and an ensemble of trees to predict</u>

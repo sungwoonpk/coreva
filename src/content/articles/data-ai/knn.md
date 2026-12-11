@@ -1,4 +1,4 @@
-> **k-nearest neighbors** predicts for a new case by finding the k most similar training cases and averaging their labels, or taking a vote. There is no training step: the data is the model. It is a clear way to see the idea of similarity, and its quality depends entirely on the distance used, on k and on how many features dilute the distance.
+> **k-nearest neighbors** predicts for a new case by finding the k most similar training cases and averaging their labels, or taking a vote. There is no training step: the data is the model. It is a clear way to see the idea of similarity, and its quality depends heavily on the distance used, on k and on how many features dilute the distance.
 
 Most models compress the training data into weights. k-nearest neighbors keeps all of it. To predict whether a listing will sell within 14 days, it finds the past listings most like this one and reports how many of them sold.
 
@@ -52,7 +52,7 @@ In two dimensions the closest point is much closer than the most distant one. In
 | 20 | 0.617 |
 | 50 | 0.622 |
 
-Twenty useless columns cost eight points of AUC, since the noise now decides which listings count as similar. Methods that learn which features matter, such as trees and penalized linear models, avoid this. For nearest neighbors, select features first, or reduce dimension with [Principal Component Analysis](/data-ai/pca).
+Twenty useless columns cost eight points of AUC, since the noise now decides which listings count as similar. Methods that learn which features matter, such as trees and penalized linear models, suffer much less from this. For nearest neighbors, select features first, or reduce dimension with [Principal Component Analysis](/data-ai/pca).
 
 ## Where It Fits
 

@@ -40,7 +40,7 @@ All the signals point at four, because the data really has four groups. With rea
 
 Poor starting centers can leave a bad local minimum, such as two centers inside one group and one center shared by two groups. **k-means++** starts by choosing one center at random and then each next center with probability proportional to the squared distance from the nearest center chosen so far, which spreads the starts out.
 
-Arthur and Vassilvitskii, who proposed it in 2007, proved that it yields a result within a factor of order log k of the best possible in expectation, a guarantee random starts lack.
+In expectation, its inertia is within a factor of order log k of the best possible, a guarantee that random starts lack.
 
 Running several restarts and keeping the lowest inertia is standard.
 
@@ -70,7 +70,7 @@ k-means uses Euclidean distance, so features in large units dominate. With the r
 
 - Customer or seller segmentation, as long as the segments are checked for meaning and stability
 - **Vector quantization**: replacing vectors by their center, as in compression and some retrieval systems
-- A first look at data, or initialization for other models, including the mixtures of the next chapter
+- A first look at data, or a starting point for other models, such as [Gaussian Mixtures and the EM Algorithm](/data-ai/gmm-em)
 
 A cluster is a description that someone has to interpret. Look at each group's averages and examples, and ask whether the segments are useful for a decision.
 

@@ -14,7 +14,13 @@ The model is a sum of trees, F(x) = F₀ + η·tree₁(x) + η·tree₂(x) + …
 
 ## XGBoost and Its Relatives
 
-Chen and Guestrin's 2016 paper on XGBoost describes what made gradient boosting practical at scale: a regularized objective that penalizes the number of leaves and the size of leaf weights, a second-order approximation of the loss for choosing splits, shrinkage and column subsampling borrowed from earlier work and forests, a sparsity-aware algorithm for missing and zero values, and an engineered system for speed.
+**XGBoost** is a library that did much to make gradient boosting practical at scale. It combines:
+
+- A penalty on the number of leaves and the size of leaf weights
+- A second-order approximation of the loss for choosing splits
+- Shrinkage, and column subsampling as in random forests
+- Special handling of missing and zero values
+- Careful engineering for speed
 
 LightGBM and CatBoost make related choices. These libraries are the usual first tool for competitions and production models on tables.
 
@@ -31,7 +37,7 @@ We boosted trees of depth 3 on the 3,000 simulated listings and tracked log loss
 | 400 | 0.383 | 0.473 | 0.742 |
 | 600 | 0.370 | 0.484 | 0.735 |
 
-Training loss falls forever, and test loss bottoms out at 0.450 near 50 rounds, then rises as the trees fit noise. The number of rounds is a hyperparameter, chosen by validation loss with **early stopping**: stop when the validation loss hasn't improved for some rounds.
+Training loss keeps falling, but test loss bottoms out at 0.450 near 50 rounds, then rises as the trees fit noise. The number of rounds is a hyperparameter, chosen by validation loss with **early stopping**: stop when the validation loss hasn't improved for some rounds.
 
 ## Learning Rate and Tree Size
 
@@ -74,5 +80,5 @@ Neither beats a well-specified simple model on data where the simple model is ri
 - Boosting adds small trees one at a time, each fit to the gradient of the loss at the current predictions
 - Training loss kept falling while test log loss bottomed out at 0.450 near 50 rounds and rose to 0.484 by 600
 - Smaller learning rates and shallower trees overfit more slowly, and depth-1 stumps matched logistic regression on additive data
-- Chen and Guestrin's XGBoost added regularization, second-order splits and sparsity handling
+- Libraries such as XGBoost add regularization, second-order splits and handling of missing values
 - <u>Choose the number of rounds by early stopping, and keep trees only as deep as the interactions require</u>

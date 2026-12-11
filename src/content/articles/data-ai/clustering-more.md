@@ -19,7 +19,7 @@ The method needs the distances between all pairs of points, so memory grows with
 
 ## DBSCAN
 
-Ester and colleagues’ DBSCAN, from 1996, defines clusters through density. Two settings: a radius **eps** and a count **minimum points**. A point with at least that many neighbors within eps is a **core point**. Core points within eps of each other join the same cluster, and points near a core point attach to it. A point that is neither core nor near a core is labeled **noise**.
+DBSCAN defines clusters through density. It has two settings: a radius **eps** and a count **minimum points**. A point with at least that many neighbors within eps is a **core point**. Core points within eps of each other join the same cluster, and points near a core point attach to it. A point that is neither core nor near a core is labeled **noise**.
 
 There is no k to choose, the clusters can take any shape and outliers are named. The costs are two settings, and a single density: groups of very different density can't all be captured with one eps.
 
