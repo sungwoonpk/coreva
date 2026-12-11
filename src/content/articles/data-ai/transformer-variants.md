@@ -12,7 +12,7 @@
 
 ## Encoder Only
 
-BERT, from Devlin and colleagues, trains on **masked** words: hide some words and ask the model to guess them from both sides. Because it reads in both directions, its representations are rich for classification, tagging and extracting answers. It can't generate text left to right, since it was never trained to.
+BERT trains on **masked** words: hide some words and ask the model to guess them from both sides. Because it reads in both directions, its representations are rich for classification, tagging and extracting answers. It can't generate text left to right, since it was never trained to.
 
 ## Decoder Only
 
@@ -20,7 +20,7 @@ A causal model predicts each token from the earlier ones, so it can generate by 
 
 ## Encoder-Decoder
 
-The T5 paper, by Raffel and colleagues, casts every task as **text to text**: translation, classification and summarization all become "read this text, write that text". The encoder reads the input once and the decoder generates against it. It suits tasks with a clear input and output.
+T5 casts every task as **text to text**: translation, classification and summarization all become "read this text, write that text". The encoder reads the input once and the decoder generates against it. It suits tasks with a clear input and output.
 
 ## Choosing
 
