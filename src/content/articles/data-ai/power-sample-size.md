@@ -34,7 +34,7 @@ For comparing two proportions, the number needed for each group to reach 80 perc
 | 2 points, 20% to 22% | 6,510 |
 | 1 point, 20% to 21% | 25,583 |
 
-The required size grows with the inverse square of the effect: half the effect needs four times the data. Detecting 1 point takes about 26 times as many listings per group as detecting 5 points. The formula agrees with the simulation, where 2,943 per group is the sample for 3 points and our run showed 65 percent power at 2,000 and 91 percent at 4,000.
+The required size grows with the inverse square of the effect: half the effect needs four times the data. Detecting 1 point takes about 23 times as many listings per group as detecting 5 points. The formula agrees with the simulation, where 2,943 per group is the sample for 3 points and our run showed 65 percent power at 2,000 and 91 percent at 4,000.
 
 For a mean, the sample size depends on the standard deviation too: it grows with the variance and shrinks with the square of the difference. A noisy metric needs more data than a quiet one, which is why teams look for lower variance metrics, a topic of [Controlled Experiments and A/B Tests](/data-ai/ab-testing).
 
@@ -56,12 +56,12 @@ If the sample needed is more than can be had, choices remain: aim for a larger e
 
 ## After the Fact
 
-Computing power after seeing a non-significant result, from the observed effect, adds nothing: it is a function of the p-value. The useful after the fact tool is the confidence interval, which shows which effect sizes the data rules out. An interval from −$12 to +$19 says that large effects in either direction remain possible.
+Computing power after seeing a non-significant result, from the observed effect, adds nothing: it is a function of the p-value. The useful after the fact tool is the confidence interval, which shows which effect sizes the data rules out. For our price comparison, a gap of $3.41 with a standard error of $4.39, the 95 percent interval runs from about −$5 to +$12. No difference fits, and so does the true gap of about $8.
 
 ## Key Points
 
 - Power is the chance of detecting a real effect, and it depends on the effect size, the noise, the level and the sample size
 - A 3 point lift in a 20 percent rate was found 22 percent of the time with 500 in each group and 91 percent with 4,000
-- Half the effect needs four times the data: detecting 1 point took about 26 times as many listings as detecting 5
+- Half the effect needs about four times the data: detecting 1 point took about 23 times as many listings as detecting 5
 - Underpowered studies miss real effects and exaggerate the ones they find
 - <u>Pick the smallest effect that matters, compute the sample size first</u>, and fix the stopping rule in advance

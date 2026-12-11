@@ -41,7 +41,7 @@ The significance level α is the rate of Type I errors we are willing to accept 
 
 The American Statistical Association published a statement on p-values in 2016, because they are so often misread. Its main points, in plain words:
 
-- A p-value says how incompatible the data are with a specified model, and nothing more
+- A p-value can show how badly the data fit a specified model
 - It is not the probability that the hypothesis is true, nor the probability that the data came from chance alone
 - A decision should not rest only on whether a p-value crosses a threshold such as 0.05
 - Proper inference needs full reporting: every analysis tried, not only the ones that worked
