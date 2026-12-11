@@ -79,5 +79,5 @@ For AI systems, governance carries on into [Model Cards and Datasheets](/data-ai
 - Governance is accountability: every dataset has a named owner, and the rules for access, quality, retention and use are explicit
 - Classifying data by sensitivity lets one rule protect many columns, and a new column tagged personal is protected at once
 - A deletion request has to reach every copy: in our lineage graph a user table fed five datasets, plus backups and extracts
-- Automate controls in the catalog, pipelines and access system, since policy that exists only in documents isn't followed
+- Automate controls in the catalog, pipelines and access system, since policy that exists only in documents tends not to be followed
 - <u>Name an owner for every dataset, classify its columns and delete by lineage</u>

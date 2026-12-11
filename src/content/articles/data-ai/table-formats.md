@@ -7,7 +7,7 @@
 The Delta Lake paper (Armbrust and colleagues, VLDB 2020) lists what goes wrong when a table is "just a bunch of files" in a cloud object store:
 
 - **No atomicity across files**: a job that writes ten files can be seen at five. If it fails, the partial files stay
-- **Eventual consistency**: a listing may not show a file that was just written, so readers can see some updates and not others
+- **Eventual consistency**: in some stores a listing may not show a file that was just written, so readers can see some updates and not others. Amazon S3 itself has been strongly consistent since December 2020, which removes this problem there but not the others
 - **Poor performance**: finding the relevant files means listing objects, which is slow at scale
 - **No history**: overwriting a file destroys the previous version
 - **No safe schema or layout change**: renaming a column or changing the partitioning means rewriting data

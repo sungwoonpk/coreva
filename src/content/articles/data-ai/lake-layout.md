@@ -8,8 +8,6 @@ Analytical data is stored in **columnar** formats such as Apache Parquet. A Parq
 
 A query that needs two columns reads only those chunks, and a statistic such as the minimum and maximum lets it skip a chunk altogether. [OLTP, OLAP and Data Warehouses](/system-design/oltp-olap) gave the case for columns, and the same idea carries into files.
 
-
-
 Parquet favors large row groups, in the range of 512 MB to 1 GB, so reads are long and sequential, at the cost of more buffering when writing. In practice, aim for files of tens to hundreds of megabytes.
 
 ## Partitioning

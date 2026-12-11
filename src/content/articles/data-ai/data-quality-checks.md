@@ -17,7 +17,7 @@ The same pattern appears in other tools:
 | Deequ | Constraints compiled to aggregations on Spark | On each batch or growing dataset |
 | Open Data Contract Standard | Quality rules inside a contract, covering nulls, missing values, invalid values and duplicates | Wherever the contract is enforced |
 
-Whatever the tool, a check is a stated expectation, an automatic run and a clear outcome. For mixed expectations, Deequ also lets you add custom code.
+Whatever the tool, a check is a stated expectation, an automatic run and a clear outcome. For rules that the built in constraints can't express, Deequ also lets you add your own code.
 
 ## Where to Check
 
@@ -66,7 +66,7 @@ The simplest detector often fails on seasonality. We simulated 140 days of daily
 
 The first detector missed the Monday drop. At 55 percent, it looked like an ordinary weekend, so mixing weekdays and weekends in one baseline made the spread large and hid the incident.
 
-Comparing like with like fixed that, and then created false alarms. All of them came from the incidents themselves: an incident stays in the four-week window and ruins the baseline for the same weekday over the next four weeks. Using the median of the window ignores one bad week, and gave all three catches with no false alarms.
+Comparing like with like fixed that, and then created false alarms. At the 20 percent setting, all of them came from the incidents themselves: an incident stays in the four-week window and ruins the baseline for the same weekday over the next four weeks. Using the median of the window ignores one bad week, and gave all three catches with no false alarms.
 
 The lessons carry beyond this toy: model the seasonality, use a baseline that isn't poisoned by the last incident, and tune on history to balance catches against noise.
 
