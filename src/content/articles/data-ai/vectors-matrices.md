@@ -1,6 +1,6 @@
 > A **vector** is an ordered list of numbers, and a **matrix** is a table of them. Machine learning turns each example into a vector of features, a dataset into a matrix with one row for each example, and a model's prediction into arithmetic on them, most often a **dot product**.
 
-[From Writing Rules to Learning from Data](/data-ai/rules-to-learning) fit a price model with four weights and four inputs, and the code used lists and loops. This phase gives that arithmetic its proper names, because every later topic, from regression to transformers, is written in them. The reader has met all of this in a linear algebra course, so each page stays on what machine learning does with it.
+[From Writing Rules to Learning from Data](/data-ai/rules-to-learning) fit a price model with four weights and four inputs, and the code used lists and loops. This phase gives that arithmetic its proper names, because every later topic, from regression to transformers, is written in them. You have met most of it in a linear algebra course, so each page stays on what machine learning does with it.
 
 ## A Listing as a Vector
 
@@ -28,7 +28,7 @@ w · x = w₁x₁ + w₂x₂ + w₃x₃ + w₄x₄
 | B | 0.599×80 − 0.069×80 + 0.050×320 − 0.177×0 | $58.40 |
 | C | 0.599×150 − 0.069×750 + 0.050×300 − 0.177×150 | $26.55 |
 
-Listing C is a new edition of a five year old book, which is why the dot product pulls its price down.
+Listing C is a five year old book that a newer edition has replaced, so two negative weights pull its price down.
 
 The geometric reading is that w · x equals the length of w times the length of x times the cosine of the angle between them, so a dot product is large when the two vectors point the same way. A model is a direction in feature space, and a prediction measures how far an example lies along it.
 
@@ -38,7 +38,7 @@ Stack the vectors, one for each listing, and the dataset is a **matrix** X with 
 
 Reading the shape first saves time later. A matrix with 3 million rows and 4 columns is a tall table. Its **transpose** Xᵀ swaps rows and columns and has 4 rows and 3 million columns. The entry in row i and column j is written Xᵢⱼ, and a single row or column is a vector.
 
-Size matters on a real machine. The textbook app's 3 million listings with 4 features take 3,000,000 × 4 × 8 = 96 MB as 64 bit numbers, and 48 MB as 32 bit numbers. That is our arithmetic, and it is small. The same count with 1,024 features would take 24 GB, which is why [Embeddings](/data-ai/embeddings) and their storage decisions come up in the system design phases.
+Size matters on a real machine. The textbook app's 3 million listings with 4 features take 3,000,000 × 4 × 8 = 96 MB as 64 bit numbers, and 48 MB as 32 bit numbers. That is our arithmetic, and it is small. The same count with 1,024 features would take 24 GB, which is why storing long vectors such as [Embeddings](/data-ai/embeddings) takes planning.
 
 ## Matrices With a Name
 
@@ -48,7 +48,7 @@ A few special matrices appear again and again:
 - **Diagonal**: nonzero only on the diagonal, which scales each feature on its own
 - **Symmetric**: equal to its own transpose, the shape of a covariance matrix in [Eigenvalues and Eigenvectors](/data-ai/eigen)
 
-A dataset matrix is rarely symmetric, and XᵀX always is, which is the reason it shows up when a model is fit. The next topic, [Matrix Multiplication and Linear Maps](/data-ai/matrix-multiplication), uses the matrix to compute every prediction at once.
+A dataset matrix is rarely symmetric, but XᵀX always is, and that product shows up when a model is fit. The next topic, [Matrix Multiplication and Linear Maps](/data-ai/matrix-multiplication), uses the matrix to compute every prediction at once.
 
 ## Key Points
 
