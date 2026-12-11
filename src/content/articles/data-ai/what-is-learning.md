@@ -1,6 +1,6 @@
 > **Learning** is choosing, from a family of candidate functions, the one that best maps inputs to outputs on examples we have. A learning problem has an unknown rule that links features to a label, a family of functions we allow ourselves to search, a measure of error and a method for searching. Everything else in machine learning is a choice of one of these four.
 
-[From Writing Rules to Learning from Data](/data-ai/rules-to-learning) built a price suggester by letting a program find the weights. This chapter takes the same example apart. Here is the idea underneath: a model is a guess at a function, and learning is the search for a good guess.
+[From Writing Rules to Learning from Data](/data-ai/rules-to-learning) built a price suggester by letting a program find the weights. This page takes the same example apart. Here is the idea underneath: a model is a guess at a function, and learning is the search for a good guess.
 
 ## The Four Pieces
 

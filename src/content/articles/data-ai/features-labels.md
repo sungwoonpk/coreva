@@ -26,7 +26,7 @@ A model can only use what it is given, and what it is given sets a ceiling. We t
 | Without the new-edition effect | $7.81 |
 | Without the condition effect | $6.41 |
 
-Every feature we removed hurt, and the price of losing the age effect was ten dollars, nearly four times the error of the full model. A column that real sellers and buyers use is likely to matter to a model, and one that nobody uses is unlikely to. This kind of ablation is a basic tool for finding what carries the signal.
+Every feature we removed hurt. Losing the age effect added about ten dollars of error, leaving it nearly four times that of the full model. A column that real sellers and buyers use is likely to matter to a model, and one that nobody uses is unlikely to. This kind of ablation is a basic tool for finding what carries the signal.
 
 ## Features Must Exist When You Predict
 
