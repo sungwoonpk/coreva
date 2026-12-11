@@ -44,7 +44,7 @@ Untidy data tends to follow a few recurring patterns, and each has a fix:
 - **Several kinds of units in one table**: a row that repeats the seller's name and email for each of the seller's books
 - **One kind of unit across several tables**: a separate file for each semester, fixed by stacking them with a column for the semester
 
-The fourth pattern is the database idea of normalization. A table of listings that repeats each seller's details wastes space and invites inconsistency, since a changed email must be changed in many rows. Splitting it into a table of listings and a table of sellers, joined by a seller id, is the structure discussed in [Choosing Between Normalization and Denormalization](/system-design/normalization). The analysis then joins them back as needed, which [Grouping and Window Functions in SQL](/data-ai/sql-analysis) shows has a trap of its own.
+The fourth pattern is the database idea of normalization. A table of listings that repeats each seller's details wastes space and invites inconsistency, since a changed email must be changed in many rows. Splitting it into a table of listings and a table of sellers, joined by a seller id, is the structure discussed in [Choosing Between Normalization and Denormalization](/system-design/normalization). The analysis then joins them back as needed, and joining has a trap of its own, shown in [Grouping and Window Functions in SQL](/data-ai/sql-analysis).
 
 ## Why Tidy Helps a Model
 
