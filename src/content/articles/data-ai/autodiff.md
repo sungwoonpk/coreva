@@ -10,7 +10,7 @@
 | Symbolic | Manipulate the formula into a derivative formula | Expressions can grow very large, and needs a closed form |
 | Automatic | Apply the chain rule to the operations actually executed | Exact up to rounding, cost near that of the program |
 
-Baydin and colleagues' survey of automatic differentiation in machine learning makes the same distinctions, and stresses that it applies to ordinary code with loops and branches.
+Automatic differentiation works on ordinary code, with loops and branches, and not only on closed-form formulas.
 
 ## Forward and Reverse Mode
 
