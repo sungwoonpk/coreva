@@ -66,7 +66,7 @@ The line is different: more data gives it no relief, both its errors settle near
 - **Duplicates and near-duplicates** across training and test
 - **Training too long**, for iterative models, which is why validation loss decides when to stop
 
-Modern very large models complicate the old story: test error can fall again once a model is big enough to fit the training data exactly, called double descent, which Stanford's CS229 notes discuss. The practical checks remain the same, with held-out data as the judge.
+Modern very large models complicate the old story: test error can fall again once a model is big enough to fit the training data exactly, called double descent. The practical checks remain the same, with held-out data as the judge.
 
 ## Key Points
 

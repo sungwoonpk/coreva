@@ -32,6 +32,9 @@ Checked with Python 3.15. Run a script from inside its own folder.
 | [eda.py](data-ai/phase-3/eda.py) | [eda](../src/content/articles/data-ai/eda.md) |
 | [peeking.py](data-ai/phase-3/peeking.py) | [experiment-pitfalls](../src/content/articles/data-ai/experiment-pitfalls.md) |
 | [bandits.py](data-ai/phase-3/bandits.py) | [bandits](../src/content/articles/data-ai/bandits.md) |
+| [hashing.py](data-ai/phase-5/hashing.py) | [crosses-hashing](../src/content/articles/data-ai/crosses-hashing.md) |
+| [regularization.py](data-ai/phase-5/regularization.py) | [regularization](../src/content/articles/data-ai/regularization.md) |
+| [fold_tests.py](data-ai/phase-5/fold_tests.py) | [comparing-models](../src/content/articles/data-ai/comparing-models.md) |
 
 ## Which script belongs to which article
 

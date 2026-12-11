@@ -30,11 +30,11 @@ We tested the 14-day sales model of the logistic regression article on 10,000 un
 | 0.2 | 1,683 | 2,902 | 527 | 4,888 | 65.7% | 36.7% | 76.2% | 0.495 |
 | 0.1 | 2,063 | 5,134 | 147 | 2,656 | 47.2% | 28.7% | 93.3% | 0.439 |
 
-As the threshold falls, the model flags more listings. Recall climbs from 26 to 93 percent, while precision falls from 60 to 29 percent and accuracy falls below the do-nothing baseline. The threshold with the best accuracy, 0.5, has the lowest recall and a poor F1. The F1 peaks near 0.3 and 0.2. **No single threshold is the right one**: it is a choice about costs.
+As the threshold falls, the model flags more listings. Recall climbs from 26 to 93 percent, while precision falls from 60 to 29 percent and accuracy falls below the do-nothing baseline. The threshold with the best accuracy, 0.5, has the lowest recall and a poor F1. The F1 is highest around 0.2 to 0.3. **No single threshold is the right one**: it is a choice about costs.
 
 ## Choosing the Threshold
 
-Suppose the app flags listings likely to sell slowly, to offer the seller a price cut. A false alarm costs a needless nudge to a seller, and a miss costs a slow sale. If a miss is three times as costly as a false alarm, the right threshold favors recall, around 0.2 to 0.3 in our table. If the nudge irritates sellers, precision matters more and 0.5 or higher fits.
+Suppose the app alerts waiting buyers about listings likely to sell within 14 days. A false alarm is a wasted alert, and a miss is a likely sale that no buyer heard about. If a miss costs three times as much as a false alarm, the threshold should favor recall, around 0.2 to 0.3 in our table. If wasted alerts irritate buyers, precision matters more and 0.5 or higher fits.
 
 A way to decide is to give each of the four cells a cost or benefit and pick the threshold with the best total, instead of an arbitrary 0.5. [Thresholds, ROC and Precision-Recall Curves](/data-ai/roc-pr) shows all thresholds at once.
 
@@ -47,7 +47,7 @@ A way to decide is to give each of the four cells a cost or benefit and pick the
 ## Common Mistakes
 
 - Reporting accuracy alone when classes are unbalanced
-- Comparing the precision of two models at different thresholds, or different recalls, which is not a comparison
+- Comparing the precision of two models at different recalls, which says little about which is better
 - Choosing the threshold on the test set. Choose it on validation data
 - Forgetting that precision depends on how common the positive class is: the same model has lower precision where positives are rarer, as [Imbalanced Data](/data-ai/imbalanced-data) shows
 

@@ -14,7 +14,7 @@ Training minimizes the sum of squared errors, which follows from the squared los
 
 SSE(w) = Σ (yᵢ − w·xᵢ)²
 
-The residual yᵢ − ŷᵢ is the vertical gap between a point and the fitted line. Squaring makes the loss smooth and convex, as in [Convexity and Local Minima](/data-ai/convexity), so there is one global minimum, and no hill to get stuck on.
+The residual yᵢ − ŷᵢ is the vertical gap between a point and the fitted line. Squaring makes the loss smooth and convex, as in [Convexity and Local Minima](/data-ai/convexity), so any minimum we reach is as good as any other, with no false valley to get stuck in.
 
 ## A Fit by Hand
 

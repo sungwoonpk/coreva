@@ -1,4 +1,4 @@
-> When one class is rare, a model can score high accuracy by ignoring it. The usual fixes, class weights and resampling, change the default threshold and distort the probabilities, and they don't improve how well the model ranks cases. The real work is to measure with precision and recall, choose the threshold from costs and correct the probabilities if they are used.
+> When one class is rare, a model can score high accuracy by ignoring it. The usual fixes, class weights and resampling, change the default threshold and distort the probabilities, and often they don't improve how well the model ranks cases. The real work is to measure with precision and recall, choose the threshold from costs and correct the probabilities if they are used.
 
 Rare outcomes are common: fraud, a scam listing, a defect, a disease. In the textbook app, suppose 3 percent of listings are scams. A model that calls every listing honest is 97 percent accurate and useless.
 
@@ -42,13 +42,13 @@ Oversampling by duplicating rare rows, or by creating synthetic neighbors, as th
 
 - **Cost-sensitive learning**: put costs of errors into the loss
 - **Anomaly detection** when the rare class is too rare or too varied to have labeled examples, as in [Anomaly Detection](/data-ai/anomaly-detection)
-- **Better features and more rare labels**, which are usually worth more than any rebalancing trick
+- **Better features and more rare labels**, which are often worth more than a rebalancing trick
 - **Two-stage systems**: a cheap filter followed by human or heavier model review
 
 ## Key Points
 
-- Accuracy rewards ignoring a rare class, and we measured precision, recall and average precision instead
+- Accuracy rewards ignoring a rare class, so measure precision, recall and average precision instead
 - Class weights and undersampling left our scam detector's AUC at 0.85 and best F1 at 0.26, and only moved the threshold behavior
 - They inflated the average predicted probability to 0.32 against a true 0.03, and a prior correction restored it
 - Choose the threshold from review capacity and costs, and keep the test set at the natural rate
-- <u>Treat rebalancing as a way to change the cutoff, not as a way to improve the model</u>
+- <u>Expect rebalancing to move the cutoff, and check that it improves the ranking before counting on that</u>

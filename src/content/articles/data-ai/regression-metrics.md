@@ -32,7 +32,7 @@ A is the clear winner on all of them.
 
 B versus C is more interesting. By MAE and MAPE, C beats B by a wide margin, and by RMSE it is nearly equal (18.87 against 20.80), since C's few huge errors on expensive books weigh heavily in a root-mean-square. The R² of C is only 0.56.
 
-Which model is better depends on the product: if a $60 error on an expensive book is a disaster, RMSE's view is right, and if most sellers list cheaper books, MAE's is.
+How much better C is depends on the product. If a $60 error on an expensive book is a disaster, RMSE is right that the two are about as bad. If what matters is the typical seller with a cheaper book, MAE is right that C is far better.
 
 ## Outliers and RMSE
 

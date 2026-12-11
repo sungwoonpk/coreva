@@ -14,7 +14,7 @@ We fitted a logistic regression on 3,000 simulated listings to predict a sale wi
 
 | Feature | Weight | Odds Ratio | Reading |
 | --- | --- | --- | --- |
-| Log of asking price over fair price | −3.263 per unit, which is 10% higher asking price | 0.73 | A 10% higher asking price lowers the odds of selling by 27% |
+| Log of asking price over fair price | −3.263 | 0.73 for a 10% higher price | A 10% higher asking price lowers the odds of selling by 27% |
 | Condition, per step up | 0.341 | 1.41 | Odds rise by 41% |
 | Age, per year | −0.237 | 0.79 | Odds fall by 21% |
 | New edition exists | −0.525 | 0.59 | Odds fall by 41% |
@@ -67,7 +67,7 @@ The model is a linear classifier in disguise: predicting yes when p > 0.5 is the
 ## Key Points
 
 - Logistic regression passes a weighted sum through the sigmoid, so it is linear in the log-odds and always outputs a probability
-- It minimizes log loss, which is convex, so training finds the one best weights
+- It minimizes log loss, which is convex, so training doesn't depend on where it starts
 - Exponentiated weights are odds ratios: a 10 percent higher asking price multiplied the odds of selling by 0.73
 - On unseen data it scored a log loss of 0.443 against 0.525 for the base rate, and an AUC of 0.766
 - <u>Judge it by its probabilities and ranking, and choose the threshold from the cost of each kind of error</u>

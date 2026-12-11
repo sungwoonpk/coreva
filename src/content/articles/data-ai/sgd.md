@@ -1,4 +1,4 @@
-> **Stochastic gradient descent** estimates the gradient from one example, or a small minibatch, instead of the whole dataset. Each step is far cheaper and a little noisy. On large data it reaches a good solution after seeing the data only a fraction of a time, which is why every large model is trained this way.
+> **Stochastic gradient descent** estimates the gradient from one example, or a small minibatch, instead of the whole dataset. Each step is far cheaper and a little noisy. On large data it reaches a good solution after seeing the data only a fraction of a time, which is why large models are trained this way.
 
 [Gradient Descent](/data-ai/gradient-descent) computes the loss's gradient over all examples at every step. With millions of examples, one step could take minutes, and many steps are needed. SGD makes a bet that a rough direction, cheaply, beats an exact one, slowly.
 

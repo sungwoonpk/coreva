@@ -36,23 +36,24 @@ Crosses multiply columns. With 300 courses and 4 conditions there are 1,200 cell
 
 Some features have enormous or open-ended vocabularies: user IDs, search words, product codes. A one-hot column for every value is too large, and new values appear daily. The **hashing trick** applies a hash function to the value and uses the result modulo m as the column index. Memory is fixed at m columns, no dictionary is stored, and a new value just hashes somewhere.
 
-The price is **collisions**: different values land in the same column and share a weight. We tested it with 1,000 keys, 100 of which have a real effect on price, in 20,000 sales:
+The price is **collisions**: different values land in the same column and share a weight. We tested it with 1,000 keys, 100 of which raise or lower the price by $11, training on 20,000 sales and averaging 20 runs:
 
 | Hash Buckets | Average Keys per Bucket | Important Keys Sharing a Bucket | Error on Unseen Sales |
 | --- | --- | --- | --- |
-| No key feature | | | $5.28 |
-| 1,000 | 1.0 | 79 of 100 | $4.86 |
-| 300 | 3.3 | 97 of 100 | $5.22 |
-| 100 | 10 | 100 of 100 | $5.41 |
-| 30 | 33 | 100 of 100 | $5.32 |
-| 10 | 100 | 100 of 100 | $5.29 |
+| No key feature | | | $5.29 |
+| A column for every key, no hashing | 1 | None | $4.10 |
+| 1,000 | 1.0 | 64 of 100 | $4.59 |
+| 300 | 3.3 | 96 of 100 | $4.99 |
+| 100 | 10 | 100 of 100 | $5.19 |
+| 30 | 33 | 100 of 100 | $5.26 |
+| 10 | 100 | 100 of 100 | $5.27 |
 
-Even with as many buckets as keys, 79 of the 100 important keys shared a bucket with another key, since random assignment collides often, as the birthday problem predicts. The benefit shrank as buckets did. At 300 buckets almost all the gain was gone, and at 100 the effects of important keys with opposite signs were mixed with noise from the other 900 keys, and the model was worse than ignoring keys.
+Even with as many buckets as keys, 64 of the 100 important keys shared a bucket with another key, since random assignment collides often, as the birthday problem predicts. The benefit shrank quickly with the buckets. A column for every key cut the error by $1.19, 1,000 buckets kept $0.70 of that gain and 300 buckets kept $0.30. At 100 buckets almost nothing was left, because each weight averaged about 10 keys and washed out the one important key among them.
 
 Collisions matter more when:
 
-- Few values carry most of the signal, and rare noise values share their buckets
-- Buckets are far fewer than the values, with sizes at least several times the number of important values
+- Few values carry the signal, and the many that don't share their buckets
+- There are fewer buckets than distinct values
 
 Common remedies are more buckets, using two hash functions, and hashing only the rare tail while giving frequent values their own columns.
 
@@ -72,5 +73,5 @@ Hashing and crosses together power large sparse models for advertising and searc
 - A cross is a feature that fires only for a combination, and it lets a linear model express an interaction
 - One cross cut the error from $5.79 to $3.52 on our data, and the additive model's errors cancelled overall but reached $11.91 in single groups
 - Hashing fixes memory by mapping values to m columns, at the price of collisions
-- With 1,000 keys and 1,000 buckets, 79 of 100 important keys still collided, and with 100 buckets hashing was worse than no key feature
-- <u>Find crosses by studying residuals, and size hash tables well above the number of values that matter</u>
+- With 1,000 keys and 1,000 buckets, 64 of 100 important keys still collided, and with 100 buckets nearly all the benefit was gone
+- <u>Find crosses by studying residuals, and measure what collisions cost before choosing the number of buckets</u>

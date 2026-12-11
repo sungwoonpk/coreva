@@ -10,7 +10,7 @@ w ← w − η · ∇L(w)
 
 where ∇L is the gradient of the loss, defined in [Derivatives and Gradients](/data-ai/derivatives-gradients), and η is the **learning rate**. The gradient points uphill, so we step the other way. For squared error on a linear model, the gradient is the average over examples of the error times the input features, so each step nudges every weight to reduce the errors it contributed to.
 
-For a convex loss such as this one, [Convexity and Local Minima](/data-ai/convexity) guarantees that it finds the global minimum, if the learning rate is small enough. For nonconvex losses, as in neural networks, it finds a good valley and no guarantee.
+For a convex loss such as this one, [Convexity and Local Minima](/data-ai/convexity) guarantees that it finds the global minimum, if the learning rate is small enough. For nonconvex losses, as in neural networks, it often finds a good valley, with no guarantee.
 
 ## Learning Rate
 
@@ -50,7 +50,7 @@ With scaled features the safe range of learning rates is wide and centered near 
 
 ## What the Loss Surface Looks Like
 
-For linear regression the loss is a bowl, and steepest descent always reaches the bottom. Logistic regression's loss is also convex. Neural networks have loss surfaces with many valleys, saddle points and flat regions, yet gradient descent works well on them in practice, a fact that is still partly understood.
+For linear regression the loss is a bowl, and with a small enough step, descent reaches the bottom. Logistic regression's loss is also convex. Neural networks have loss surfaces with many valleys, saddle points and flat regions, yet gradient descent works well on them in practice, a fact that is still partly understood.
 
 ## Why Not Always the Closed Form
 

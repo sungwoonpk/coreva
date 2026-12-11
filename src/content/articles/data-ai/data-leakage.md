@@ -1,6 +1,6 @@
-> **Data leakage** is when information that wouldn't exist at prediction time gets into training, so the model scores well in evaluation and fails in use. It comes from features recorded after the outcome, from duplicates across splits, from preprocessing fitted on all the data and from time. It is the most common reason a great offline result turns out wrong.
+> **Data leakage** is when information that wouldn't exist at prediction time gets into training, so the model scores well in evaluation and fails in use. It comes from features recorded after the outcome, from duplicates across splits, from preprocessing fitted on all the data and from time. It is a very common reason a great offline result turns out wrong.
 
-Several earlier articles brushed against leakage: [Training, Validation and Test Sets](/data-ai/train-val-test), [Selecting Features](/data-ai/feature-selection) and [Serving Data to Analysts, Models and Applications](/data-ai/serving-data). Here is the full list of ways it happens, with measurements, and the habits that prevent it. The scikit-learn guide to common pitfalls defines it the same way: information that would not be available at prediction time influencing the model.
+Several earlier articles brushed against leakage: [Training, Validation and Test Sets](/data-ai/train-val-test), [Selecting Features](/data-ai/feature-selection) and [Serving Data to Analysts, Models and Applications](/data-ai/serving-data). Here is the full list of ways it happens, with measurements, and the habits that prevent it.
 
 ## 1. Features From the Future
 
@@ -61,7 +61,7 @@ When the model will predict the future, a random split lets it learn from rows t
 
 ## Key Points
 
-- Leakage is training on information unavailable at prediction time, and it makes offline scores meaningless
+- Leakage is training on information unavailable at prediction time, and it makes offline scores misleading
 - A feature recorded after the outcome lifted our AUC from 0.766 to 0.861 and vanished in production at 0.764
 - A memorizing lookup table beat the baseline when 1,000 duplicates crossed into the test set
 - Selection, scaling, encoding and resampling must be fitted inside the training folds, and time needs chronological splits

@@ -18,7 +18,7 @@ We trained a deliberately overfit model for the 14-day sale: 400 training listin
 
 The model is overconfident at both ends: it said 1.8 percent where 6 percent happened, and 66 percent where 46.5 happened. Predictions above 0.8 came true 63 percent of the time, and predictions below 0.05 came true 6.9 percent of the time. The log loss was 0.498 and the ECE 0.076. This is the typical shape of an overfit model, which learned noise as signal and so pushes its scores to extremes.
 
-Guo and colleagues, in a 2017 paper on modern neural networks, found the same overconfidence in deep networks, with a fix as simple as one scaling parameter, **temperature scaling**.
+Modern deep networks often show the same overconfidence, and there a fix with a single parameter, **temperature scaling**, often works well.
 
 ## Repairing It
 
@@ -53,7 +53,7 @@ How they work:
 2. Check calibration within important groups, since a model can be calibrated overall and off for a group
 3. Calibration drifts when the data distribution does, so monitor it
 4. A model can be perfectly calibrated and useless: always predicting the base rate is calibrated and has no ranking power, so calibration is never the only measure
-5. Few ECE bins and small samples give noisy numbers, and ties need care
+5. ECE depends on how the bins are drawn, and on a small sample it is noisy
 
 [Prediction Intervals and Uncertainty](/data-ai/prediction-intervals) takes the same concern about honest uncertainty to numeric predictions.
 
