@@ -34,11 +34,11 @@ The **false discovery rate** (FDR) is the expected share of rejected hypotheses 
 
 It allows more discoveries than Bonferroni and accepts that a known small share of them will be false. We compared the three approaches on a realistic mix: 20 comparisons, of which 4 had a real effect of 0.8 standard deviations and 16 had none, repeated 800 times, with 30 observations in each group.
 
-| Method | Real Effects Found, of 4 | False Alarms for Each Run |
+| Method | Real Effects Found, of 4 | False Alarms |
 | --- | --- | --- |
-| No correction, p < 0.05 | 3.49 | 0.85 |
-| Bonferroni, p < 0.0025 | 2.15 | 0.05 |
-| Benjamini–Hochberg, FDR 10% | 3.05 | Share of findings that were false: 9.1% |
+| No correction, p < 0.05 | 3.49 | 0.85 in each run |
+| Bonferroni, p < 0.0025 | 2.15 | 0.05 in each run |
+| Benjamini–Hochberg, FDR 10% | 3.05 | 9.1% of its findings |
 
 Without correction, nearly every real effect was found and almost one false claim came with them in each run. Bonferroni removed the false claims and lost almost half the real effects. The FDR procedure found 3.05 of the 4 and kept the share of false findings at 9.1 percent, close to the 10 percent it promised. For screening many features, FDR is usually the better trade.
 
