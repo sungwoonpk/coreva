@@ -24,7 +24,7 @@ We simulated 300 courses with realistic uneven popularity: the ten most popular 
 | Target encoding, no smoothing | $6.49 | $7.57 |
 | Target encoding, smoothed | $6.68 | $7.43 |
 
-The integer code did nothing at all, since the order of course codes means nothing. One-hot encoding helped, and its error on unseen data was $1.23 above the error on its training data: the weights for rare courses were fitted to noise. Target encoding with smoothing had the smallest gap and the best score.
+The integer code did nothing at all, since the order of course codes means nothing. One-hot encoding helped, and its error on unseen data was $1.23 above the error on its training data: the weights for rare courses were fitted to noise. Target encoding with smoothing had the best score on unseen sales, with a smaller gap than the other two ways of using the course.
 
 ## Target Encoding
 
