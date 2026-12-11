@@ -28,18 +28,18 @@ The first listings flagged are the model's surest and are mostly right. Precisio
 
 The ROC curve doesn't change when the mix of classes changes, because recall and the false positive rate are each computed within one class. Precision does change, because it mixes the classes. We kept all the positive listings and resampled the negatives to set the share of positives, then scored the same model:
 
-| Share of Positives | ROC AUC | Average Precision | Precision at 50% Recall |
-| --- | --- | --- | --- |
-| 50% | 0.769 | 0.759 | not computed |
-| 22% | 0.772 | 0.501 | 0.496 |
-| 5% | 0.769 | 0.181 | not computed |
-| 2% | 0.769 | 0.087 | 0.066 |
+| Share of Positives | ROC AUC | Average Precision |
+| --- | --- | --- |
+| 50% | 0.769 | 0.759 |
+| 22% | 0.772 | 0.501 |
+| 5% | 0.769 | 0.181 |
+| 2% | 0.769 | 0.087 |
 
 The ranking quality didn't change at all: the AUC stays at 0.77 across the whole range.
 
-The average precision fell from 0.76 to 0.09, and the precision at 50 percent recall from 0.50 to 0.07. At 2 percent positives, a model that catches half the real cases is wrong about 93 percent of what it flags, and the ROC curve gives no hint of it.
+The average precision fell from 0.76 to 0.09. Between 22 and 2 percent positives, the precision at 50 percent recall fell from 0.50 to 0.07. At 2 percent positives, a model that catches half the real cases is wrong about 93 percent of what it flags, and the ROC curve gives no hint of it.
 
-This is why Saito and Rehmsmeier, in a 2015 study in PLOS ONE, argued that precision-recall plots are more informative than ROC plots on imbalanced data. The negatives in the rarer cases were resampled with repeats from our test set, so the figures are indicative.
+That is why precision-recall plots are more informative than ROC plots on imbalanced data. The negatives in the rarer cases were resampled with repeats from our test set, so the figures are indicative.
 
 ## Choosing Between Them
 
