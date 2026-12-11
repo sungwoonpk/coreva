@@ -40,7 +40,7 @@ From zero, course B is 1.02 times course A. From 97, B looks three times as long
 - **Cherry picked windows**: a trend line from the best week to the worst, or a time range that begins at a peak
 - **Aggregates that hide groups**: an average over everyone can reverse inside each group, the topic of [Confounding and Simpson’s Paradox](/data-ai/confounding)
 - **No uncertainty**: a difference between two bars means little without an interval, which [Estimation and Confidence Intervals](/data-ai/confidence-intervals) supplies
-- **Color without a reason**: more than 7 colors can't be told apart, and red and green fail for color blind readers
+- **Color without a reason**: more than about 7 colors are hard to tell apart, and many color blind readers can't separate red from green
 
 ## Small Habits
 
@@ -52,6 +52,6 @@ For a small set of numbers, a table is often the better chart. A reader who need
 
 - Choose the chart from the question: bars to compare, lines for time, histograms for distribution, scatter plots for relationships
 - The eye reads position and length best, so use them for what matters and avoid angle, area and color for precise comparison
-- A bar chart must start at zero: two prices 2 percent apart looked three times as different when the bars started at $97
+- A bar chart must start at zero: with bars starting at $97, one of two prices 2 percent apart looked three times as large as the other
 - Watch for too many categories, dual axes, hidden groups and missing uncertainty
 - <u>Put the message in the title, and use a table when exact values matter</u>

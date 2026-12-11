@@ -20,7 +20,7 @@ The mean is 17 percent above the median because the expensive tail pulls it up. 
 
 ## Spread
 
-The **standard deviation** is the typical distance from the mean, in the units of the data, and the **variance** is its square. The **interquartile range** (IQR) is the distance between the 25th and 75th percentiles, so it covers the middle half of the values. A **percentile** is the value below which a given share of the data falls, and percentiles are a good way to describe skewed data and tails: a price of $112.67 is the 95th percentile, so one listing in twenty is dearer. Latency numbers are reported the same way, as in [Logs, Metrics and Traces](/system-design/observability).
+The **standard deviation** is the typical distance from the mean, in the units of the data, and the **variance** is its square. The **interquartile range** (IQR) is the distance between the 25th and 75th percentiles, so it covers the middle half of the values. A **percentile** is the value below which a given share of the data falls, and percentiles are a good way to describe skewed data and tails: a price of $112.67 is the 95th percentile, so one listing in twenty costs more. Latency numbers are reported the same way, as in [Logs, Metrics and Traces](/system-design/observability).
 
 ## What One Value Does
 
