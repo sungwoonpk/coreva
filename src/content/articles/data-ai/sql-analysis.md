@@ -24,7 +24,7 @@ Grouping by two columns gives a row for each pair, so `GROUP BY course, cond` sp
 
 ## WHERE and HAVING
 
-`WHERE` filters rows before they are grouped, and `HAVING` filters groups after they are aggregated. Courses averaging over $55 need `HAVING AVG(price) > 55`, since the average doesn't exist until the grouping happens. Our run returned one course, MATH201. Using `WHERE` for a condition on an aggregate is an error, and using `HAVING` for a plain column condition works but filters late and wastes effort.
+`WHERE` filters rows before they are grouped, and `HAVING` filters groups after they are aggregated. Courses averaging over $55 need `HAVING AVG(price) > 55`, since the average doesn't exist until the grouping happens. Our run returned one course, MATH201. Using `WHERE` for a condition on an aggregate is an error. A condition on a column you grouped by can go in `HAVING`, but it belongs in `WHERE`, which drops the rows before any work is done on them.
 
 ## Window Functions
 
@@ -65,7 +65,7 @@ A join can silently multiply rows. Each sale can have several tags, such as sign
 | Sum over the 300 sales | $15,494.38 |
 | Sum after joining to tags | $30,882.26 |
 
-The total doubled, since a sale with three tags appeared three times. This **fan out** is the most common wrong answer in analytical SQL, and it raises no error. The checks are cheap: count the rows before and after a join, and aggregate each table down to the grain you need before joining, so that each side has one row for each key. Whether a number is a count of sales or a count of sale and tag pairs is a question to ask of every join, and the grain is the answer.
+The total doubled, since a sale with three tags appeared three times. This **fan out** is one of the most common wrong answers in analytical SQL, and it raises no error. The checks are cheap: count the rows before and after a join, and aggregate each table down to the grain you need before joining, so that each side has one row for each key. Whether a number is a count of sales or a count of sale and tag pairs is a question to ask of every join, and the grain is the answer.
 
 ## Habits That Prevent Mistakes
 

@@ -6,17 +6,17 @@ The arithmetic of [Controlled Experiments and A/B Tests](/data-ai/ab-testing) as
 
 A fixed-sample test fixes its false positive rate at 5 percent only if you look once, at the end. Looking each day and stopping at the first p below 0.05 gives many chances.
 
-We simulated tests with no real difference and about 4,200 units per group in total, changing only how often we looked:
+We simulated 40,000 tests with no real difference and 4,200 units in each group, changing only how often we looked:
 
 | Number of Looks | False Positive Rate |
 | --- | --- |
-| 1, at the end | 3.5% to 4.7% across runs |
-| 2 | 9.1% |
-| 5 | 14% |
-| 14, daily for two weeks | 22% |
-| 30 | 30.1% |
+| 1, at the end | 4.8% |
+| 2 | 8.3% |
+| 5 | 14.5% |
+| 14, daily for two weeks | 21.9% |
+| 30 | 27.9% |
 
-The sample size didn't change. A rule that says "stop as soon as it looks significant" turns a 5 percent error rate into 22 percent after two weeks of daily checks, and above 30 percent with 30 looks. Repeated looks are multiple comparisons in time.
+The sample size didn't change. A rule that says "stop as soon as it looks significant" turns a 5 percent error rate into 22 percent after two weeks of daily checks, and to about 28 percent with 30 looks. Repeated looks are multiple comparisons in time.
 
 Remedies: fix the duration and don't decide before it ends, or use a **sequential test** designed for continuous monitoring, which spends the error budget across looks, or a Bayesian analysis with a decision rule fixed beforehand and checked by simulation.
 
@@ -32,7 +32,7 @@ Remedies: randomize clusters, such as whole campuses, so interference stays insi
 
 ## Assignment and Measurement Problems
 
-- **Sample ratio mismatch**: unequal arms against the plan, covered in the previous article, and the most common sign of a bug
+- **Sample ratio mismatch**: unequal arms against the plan, covered in the previous article, and a common sign of a bug
 - **Bots and heavy users**: a few accounts can dominate a mean. Filter bots and consider capping or using a trimmed metric
 - **Triggered analysis**: if only users who see the change are analyzed, the filter must be applied identically in both arms. Otherwise a treatment that changes who qualifies biases the comparison
 - **Different exposure**: treated users who never saw the feature dilute the effect, so analyze everyone assigned, as assigned, an approach called intention to treat
@@ -47,7 +47,7 @@ A metric is a proxy, and optimizing a proxy can hurt the real goal:
 - **Ratio metrics**: a rate such as sold per view changes if views change, so check the numerator and the denominator separately
 - **Too many metrics**: with 20 outcomes, one will be significant by chance in most tests
 
-Use one primary metric, several guardrails, and an overall evaluation criterion, which Kohavi's group suggests combining the main objectives in.
+Use one primary metric and several guardrails. When several goals matter at once, agree beforehand on a single score that combines them, often called an overall evaluation criterion.
 
 ## A Checklist
 
@@ -63,7 +63,7 @@ Honest experimentation is mostly discipline of this kind. When an experiment can
 
 ## Key Points
 
-- Peeking and stopping at the first p below 0.05 gave a 22 percent false positive rate after 14 looks and 30 percent after 30, with the sample size unchanged
+- Peeking and stopping at the first p below 0.05 gave a 22 percent false positive rate after 14 looks and 28 percent after 30, with the sample size unchanged
 - Short tests catch novelty and primacy effects, so run full weekly cycles and plot the effect by day
 - In a marketplace, treated units can take outcomes from control units, which breaks the independence the test assumes
 - Sample ratio mismatch, bots, uneven exposure and shifting splits corrupt the comparison before any statistic is computed

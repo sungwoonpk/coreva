@@ -8,7 +8,7 @@ Comparing users who saw the suggestion with users who didn't is only fair if the
 
 With enough units, the groups match on everything, including factors nobody thought to record, and any later difference is due to the treatment or to chance, which the test quantifies.
 
-This is why, in [Confounding and Simpson’s Paradox](/data-ai/confounding), observational data misleads and an experiment doesn't.
+This is why an experiment avoids the traps that mislead observational data, shown in [Confounding and Simpson’s Paradox](/data-ai/confounding).
 
 ## The Ingredients
 
@@ -42,10 +42,10 @@ Experiments have failure modes where the number looks fine and means nothing, so
 
 Sample ratio mismatch is the cheapest and most telling check. With a 50-50 plan:
 
-| Observed Control vs Treatment | Chi-Square | p | Verdict |
+| Observed Control and Treatment | Chi-Square | p | Verdict |
 | --- | --- | --- | --- |
-| 50,252 vs 49,748 | 2.54 | about 0.11 | Fine, ordinary chance |
-| 49,400 vs 50,600 | 14.4 | 0.00015 | Broken, discard the result |
+| 50,252 and 49,748 | 2.54 | about 0.11 | Fine, ordinary chance |
+| 49,400 and 50,600 | 14.4 | 0.00015 | Broken, discard the result |
 
 A 1.2 percent gap sounds small, but at 100,000 units it is far beyond chance, and it means something in the pipeline, such as a crash in one version or a bot filter that treats the arms differently, dropped users unevenly. The metric comparison is then biased in ways that can't be repaired.
 

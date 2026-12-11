@@ -41,7 +41,7 @@ An estimate should travel with its interval, written plainly, such as "average s
 
 ## Key Points
 
-- A 95 percent interval is a procedure that catches the true value in about 95 percent of repeated samples
+- A 95 percent interval comes from a procedure that catches the true value in about 95 percent of repeated samples
 - The standard interval is the estimate plus or minus about two standard errors, and it narrows with the square root of the sample size
 - In simulation, coverage was 94.0 percent at 30 listings and 94.7 percent at 100, and fell to 91.0 percent at 5 for skewed data
 - It is not the chance that the truth is in this interval, not a range for individual values and not a guard against bias

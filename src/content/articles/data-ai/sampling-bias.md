@@ -17,7 +17,7 @@ Take 20,000 sellers, each with a satisfaction score from 1 to 5. The true averag
 | 10,000 | 3.56 | 4.12 |
 | True average | 3.56 | 3.56 |
 
-The random sample drifts toward the truth as it grows. The volunteer sample settles at 4.1, more than half a point too high, and adding more volunteers only makes the wrong answer more precise. The ten thousand responses are a far bigger sample than the hundred, and exactly as wrong. This is the central lesson: a big sample does not repair a biased design.
+The random sample drifts toward the truth as it grows. The volunteer sample settles at 4.1, more than half a point too high, and adding more volunteers only makes the wrong answer more precise. The ten thousand responses are a far bigger sample than the hundred, and just as wrong. This is the central lesson: a big sample does not repair a biased design.
 
 ## Common Sources of Bias
 
@@ -32,7 +32,7 @@ Survivorship bias deserves its own warning for the textbook app. The price model
 
 ## Fixing the Design, Not the Data
 
-The cure is mostly at collection time. Random sampling gives every unit a known chance of selection, and the right comparison then holds. When the population has important groups, **stratified sampling** draws from each group on purpose so that none is missed. When non-response is unavoidable, follow up with a random subset of non-responders and give their answers extra weight.
+The cure is mostly at collection time. Random sampling gives every unit a known chance of selection, so the sample differs from the population mainly by luck. When the population has important groups, **stratified sampling** draws from each group on purpose so that none is missed. When non-response is unavoidable, follow up with a random subset of non-responders and give their answers extra weight.
 
 After the fact, the options are weaker. If the probability of selection can be estimated, **weighting** each response by the inverse of its chance of being collected makes the sample resemble the population. Weighting the volunteer survey by the answer probabilities we set would recover 3.56, and in practice those probabilities are unknown and are only guessed from a few measured variables. It works when the cause of selection has been measured, and fails when the cause is the very thing being asked about.
 

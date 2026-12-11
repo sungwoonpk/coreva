@@ -13,7 +13,7 @@ Stanley Stevens proposed the four scales in 1946, and they remain the standard w
 | Interval | Differences | A date, a temperature in degrees Celsius | Mean, standard deviation |
 | Ratio | Ratios, a true zero | Price, age in years, days to sell | All of these, plus ratios |
 
-The test for a ratio scale is whether "twice as much" means something. A $40 book costs twice a $20 book, and a 5 year old edition is twice as old as a 2.5 year old one. Noon is not twice as late as 6 AM in any useful sense, since the zero of a clock is a convention, which makes time of day an interval variable. Data that only comes in categories, such as the course, cannot even be ordered, and treating it as a number is the most common mistake in this area.
+The test for a ratio scale is whether "twice as much" means something. A $40 book costs twice a $20 book, and a 5 year old edition is twice as old as a 2.5 year old one. Noon is not twice as late as 6 AM in any useful sense, since the zero of a clock is a convention, which makes time of day an interval variable. Data that only comes in categories, such as the course, cannot even be ordered, and treating it as a number is a common mistake.
 
 ## Codes Are Not Quantities
 
@@ -42,7 +42,7 @@ The target has a scale too, and it picks the problem. A nominal target is classi
 
 ## Beyond the Four
 
-The four scales are a useful starting point, and real columns add more questions. Is the variable **discrete**, counting separate things, or **continuous**? Is it a measurement or an identifier? A seller id is a nominal variable even though it is an integer, and averaging ids is meaningless. A column such as price is a ratio variable that is also bounded below by zero, and dates carry a time zone. Writing down, for each column, its scale, unit and allowed range is the first entry in what [Model Cards and Datasheets](/data-ai/documentation) call documentation of data.
+The four scales are a useful starting point, and real columns add more questions. Is the variable **discrete**, counting separate things, or **continuous**? Is it a measurement or an identifier? A seller id is a nominal variable even though it is an integer, and averaging ids is meaningless. A column such as price is a ratio variable that is also bounded below by zero, and dates carry a time zone. Writing down each column's scale, unit and allowed range is a good start on the documentation that [Model Cards and Datasheets](/data-ai/documentation) describes.
 
 ## Key Points
 

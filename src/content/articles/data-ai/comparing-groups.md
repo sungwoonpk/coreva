@@ -53,7 +53,7 @@ A very large sample makes a trivial difference significant, and a small sample m
 | Chi-square | Independent rows, expected counts of at least about 5 in each cell | Combine categories or use an exact test |
 | Any of them | One planned comparison | Correct for several, as in [Multiple Comparisons](/data-ai/multiple-comparisons) |
 
-Independence is the assumption that fails most in practice: many listings from one seller, many sessions from one student, many reviews of one book. Treating them as independent shrinks the standard error and manufactures significance.
+Independence is an assumption that often fails in practice: many listings from one seller, many sessions from one student, many reviews of one book. Treating them as independent shrinks the standard error and manufactures significance.
 
 ## Which One When
 

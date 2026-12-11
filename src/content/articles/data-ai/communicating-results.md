@@ -12,7 +12,7 @@ The most common mistake is to tell the story in the order it was discovered. The
 4. **How sure we are**, with the main caveat
 5. **What to do**, or what decision it informs
 
-For the textbook app: "Should we show a suggested price? Yes. In a simulation on historical sales, the learned suggestion landed within $5 of the final price for 75 percent of listings, against 50 percent for the old rules. A real gain is likely to be smaller until it is tested live. We recommend an experiment on 10 percent of new listings."
+For the textbook app: "Should we show a suggested price? Yes. In a simulation on historical sales, the learned suggestion landed within $5 of the final price for 75 percent of listings, against 50 percent for the old rules. The real gain may be smaller, and only a live test will tell. We recommend an experiment on 10 percent of new listings."
 
 Details, methods and the many other charts go in an appendix. They support trust and don't belong in the main line.
 
@@ -54,7 +54,7 @@ Each chart should make one point, and the title should state it, as [Choosing a 
 
 ## Reproducibility and Honesty
 
-A finding should be reproducible: the data version, the code and the settings are recorded, as [Experiment Tracking and Reproducibility](/data-ai/experiment-tracking) describes. Report the analyses that failed as well as those that worked, since only reporting the successes is a form of the multiple comparisons problem. If the analysis changed the answer after seeing results, say so. The reader is trusting the process as much as the number.
+A finding should be reproducible: the data version, the code and the settings are recorded, as [Experiment Tracking and Reproducibility](/data-ai/experiment-tracking) describes. Report the analyses that failed as well as those that worked, since only reporting the successes is a form of the multiple comparisons problem. If you changed the plan after seeing the results, say so. The reader is trusting the process as much as the number.
 
 ## Key Points
 

@@ -1,21 +1,21 @@
-> **Exploratory data analysis** is the first look at a dataset before modeling: its size and types, its missing and duplicate values, the distribution of each column, the relationships between columns, and anything that looks wrong. John Tukey named it in the 1970s, and its purpose is to find the questions, and the problems, that a model would otherwise inherit.
+> **Exploratory data analysis** is the first look at a dataset before modeling: its size and types, its missing and duplicate values, the distribution of each column, the relationships between columns, and anything that looks wrong. John Tukey made the name popular in the 1970s, and its purpose is to find the questions, and the problems, that a model would otherwise inherit.
 
 A model trained on a table trusts the table. A zero where a price should be, a negative age, a column that is secretly the answer, all become part of what it learns. EDA is the habit of reading the data before relying on it, and it is cheaper than every later stage. This page walks one pass over a simulated table with problems planted in it.
 
 ## The First Look
 
-A table of 5,000 listings was combined with some mistakes that real tables contain: 150 prices blank, 40 prices of 0, 5 prices typed 100 times too large, 60 ages of −1 and 120 rows copied twice. We ran the checks in the order a careful analyst would:
+We took a table of 5,000 listings and planted mistakes that real tables contain: 150 prices blank, 40 prices of 0, 5 prices typed 100 times too large, 60 ages of −1 and 120 rows that appear twice. We ran the checks in the order a careful analyst would:
 
 | Check | What We Found |
 | --- | --- |
 | Shape | 5,120 rows, 7 columns, 120 more rows than expected |
-| Missing values | 149 prices blank, 2.91 percent |
-| Impossible values | 61 ages below 0, 40 prices equal to 0 |
+| Missing values | 154 prices blank, 3.01 percent |
+| Impossible values | 60 ages below 0, 41 prices equal to 0 |
 | Implausible values | 5 prices above 1.5 times the list price |
 | Duplicates | 120 ids appear twice |
-| Usable rows after cleaning | 4,751 unique listings |
+| Usable rows after cleaning | 4,745 unique listings |
 
-The row count already pointed to a problem, since 5,000 listings were expected. Every one of these checks is a line of code or a query, and together they take minutes. They are the same questions as [Missing Data](/data-ai/missing-data), [Outliers and Noise](/data-ai/outliers) and [Duplicates and Entity Resolution](/data-ai/duplicates-entity-resolution), asked first.
+The row count already pointed to a problem, since 5,000 listings were expected. Some counts are a little higher than what we planted, because a copied row carries its mistake with it. Every one of these checks is a line of code or a query, and together they take minutes. They are the same questions as [Missing Data](/data-ai/missing-data), [Outliers and Noise](/data-ai/outliers) and [Duplicates and Entity Resolution](/data-ai/duplicates-entity-resolution), asked first.
 
 ## A Checklist
 
@@ -36,10 +36,10 @@ After removing the bad rows, we looked at how long listings took to sell for eac
 
 | Condition | Listings | Average Days to Sell |
 | --- | --- | --- |
-| 1 | 1,231 | 19.3 |
-| 2 | 1,232 | 16.5 |
-| 3 | 1,219 | 13.6 |
-| 4 | 1,186 | 10.9 |
+| 1 | 1,204 | 19.4 |
+| 2 | 1,169 | 16.4 |
+| 3 | 1,174 | 13.7 |
+| 4 | 1,198 | 10.9 |
 
 A clean monotone trend of this kind is a candidate feature. The days to sell is the sort of column that deserves a second look as well: it is known only after the sale, so using it to predict the price would be leakage, and EDA is the point at which such a column is flagged.
 
@@ -59,7 +59,7 @@ For data that arrives every day, the manual pass becomes a set of tests that run
 ## Key Points
 
 - EDA is reading the data before relying on it, and it is cheaper than every later stage
-- A pass over a table with planted problems found 120 extra rows, 149 blank prices, 61 impossible ages, 40 zero prices and 5 absurd ones, leaving 4,751 usable listings
+- A pass over a table with planted problems found 120 extra rows, 154 blank prices, 60 impossible ages, 41 zero prices and 5 absurd ones, leaving 4,745 usable listings
 - The checklist covers size, types, missing values, duplicates, ranges, distributions, relationships, time, leakage and the target
-- Days to sell fell from 19.3 to 10.9 as condition rose, and the column also flagged a leakage risk
+- Days to sell fell from 19.4 to 10.9 as condition rose, and the column also flagged a leakage risk
 - <u>Record what you found and why you changed it</u>, and turn the checks into tests for new data

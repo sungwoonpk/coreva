@@ -44,7 +44,7 @@ Coverage was close to 95 percent throughout, from a sample of only 20. With 400 
 - **Model evaluation**: resample the test set to put an interval on accuracy, or to compare two models on the same resamples, as in [Comparing Models Fairly](/data-ai/comparing-models)
 - **Bagging**: training many models on bootstrap samples and averaging them, the idea of [Bagging and Random Forests](/data-ai/random-forests)
 - **Hypothesis tests**: resample under the null, as the permutation test of [Hypothesis Testing and p-Values](/data-ai/hypothesis-testing) did by shuffling labels
-- **Cross validation** is a close relative that splits instead of resampling, as in [Hyperparameters and Cross-Validation](/data-ai/hyperparameters-cv)
+- **Cross validation** is a close relative that splits the data into parts instead of drawing with replacement, as in [Hyperparameters and Cross-Validation](/data-ai/hyperparameters-cv)
 
 ## When It Fails
 

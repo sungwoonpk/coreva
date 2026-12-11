@@ -29,6 +29,9 @@ Checked with Python 3.15. Run a script from inside its own folder.
 |---|---|
 | [bandit.py](data-ai/phase-1/bandit.py) | [kinds-of-learning](../src/content/articles/data-ai/kinds-of-learning.md) |
 | [array_speed.py](data-ai/phase-2/array_speed.py) | [tensors](../src/content/articles/data-ai/tensors.md) |
+| [eda.py](data-ai/phase-3/eda.py) | [eda](../src/content/articles/data-ai/eda.md) |
+| [peeking.py](data-ai/phase-3/peeking.py) | [experiment-pitfalls](../src/content/articles/data-ai/experiment-pitfalls.md) |
+| [bandits.py](data-ai/phase-3/bandits.py) | [bandits](../src/content/articles/data-ai/bandits.md) |
 
 ## Which script belongs to which article
 
