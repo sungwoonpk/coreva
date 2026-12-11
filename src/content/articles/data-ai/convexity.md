@@ -12,7 +12,7 @@ For smooth functions there are two practical tests. In one dimension, f is conve
 
 If f is convex, any point where the gradient is zero is a global minimum, and any local minimum is global. Textbooks on convex optimization state it as the central fact: a locally optimal point of a convex problem is globally optimal. Descent has nowhere to get stuck.
 
-We checked it on the price model. We started gradient descent from six random points far apart, with weights between −20 and 20 and a two feature model, and ran it to convergence. All six ended at the same weights, [6.551, −0.714], with the same loss, 0.1487. Convexity is the reason the answer didn't depend on where we began, and it is why linear and logistic regression are called reliable.
+We checked it on a two feature version of the price model. We started gradient descent from six random points far apart, with weights between −20 and 20, and ran it to convergence. All six ended at the same weights, [6.551, −0.714], with the same loss, 0.1487. Convexity is the reason the answer didn't depend on where we began, and it is why linear and logistic regression are called reliable.
 
 ## When the Surface Is Not Convex
 
@@ -45,7 +45,7 @@ None of this is a guarantee, and two runs from different starts can end with dif
 
 Knowing which part of a pipeline is convex is a design tool:
 
-- **Linear and logistic regression, and support vector machines**: convex, so the solution is unique and doesn't depend on a start
+- **Linear and logistic regression, and support vector machines**: convex, so the start doesn't decide how good the final answer is
 - **Regularization added to a convex loss**: the L1 and L2 penalties are convex, so the sum stays convex, as in [Regularization with L1 and L2](/data-ai/regularization)
 - **k-means and neural networks**: not convex, so results depend on the start, and the standard remedy is several restarts
 - **A convex relaxation**: replacing a hard, non convex problem with a close convex one that can be solved reliably, a common move in theory

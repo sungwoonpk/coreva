@@ -1,6 +1,6 @@
 > A **random variable** is a quantity whose value comes from a chance process, such as the price a book sells for or the number of copies sold today. Its **distribution** says how likely each value is: a probability mass function for counts, a probability density for measurements, and a cumulative distribution function for either.
 
-The first four phases of the roadmap treated a sold price as a number. In truth it is one draw from a spread of possible prices, and a model that predicts a single number is summarizing that spread. This page gives the vocabulary for talking about the spread, and later pages build the rest of probability on it.
+So far this roadmap has treated a sold price as a single number. In truth it is one draw from a spread of possible prices, and a model that predicts a single number is summarizing that spread. This page gives the vocabulary for talking about the spread, and later pages build the rest of probability on it.
 
 ## Discrete and Continuous
 
