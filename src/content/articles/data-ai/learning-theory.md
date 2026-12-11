@@ -4,17 +4,17 @@
 
 ## One Model: Hoeffding
 
-Take a single model fixed before seeing the data, and measure its error on n independent examples. The Hoeffding inequality, a tail bound for averages of independent bounded values, says that the measured error is within ε of the true error except with probability 2·exp(−2nε²). More data makes the measured number tighter around the truth. 
+Take a single model fixed before seeing the data, and measure its error on n independent examples. The Hoeffding inequality, a tail bound for averages of independent bounded values, says that the measured error is within ε of the true error except with probability at most 2·exp(−2nε²). More data makes the measured number tighter around the truth. 
 
-This is why a held-out set gives an honest estimate: the model never saw it, so for the model it is one fixed draw.
+This is why a held-out set gives an honest estimate: the model was fixed without seeing it, so the bound applies.
 
 ## Many Models: The Union Bound
 
-Training chooses among many candidates, the best on the training data. The measured error of the winner is no longer an honest estimate, because we picked the lucky one. With K candidates, the **union bound** makes all K measured errors within ε of their truth at once, except with probability 2K·exp(−2nε²). Setting this equal to a failure probability δ, the gap for every candidate, the winner included, is at most
+Training chooses among many candidates, the best on the training data. The measured error of the winner is no longer an honest estimate, because we picked the lucky one. With K candidates, the **union bound** makes all K measured errors within ε of their truth at once, except with probability at most 2K·exp(−2nε²). Setting this equal to a failure probability δ, the gap for every candidate, the winner included, is at most
 
 ε = √( ln(2K/δ) / (2n) )
 
-Stanford's CS229 notes derive this for finite hypothesis classes. The gap grows only with ln K, so doubling the number of candidates costs a tiny amount, and shrinks with the square root of n.
+The gap grows only with ln K, so doubling the number of candidates costs a tiny amount, and shrinks with the square root of n.
 
 ## Watching the Bound Work
 
@@ -41,15 +41,15 @@ Solving the bound for n gives the sample size needed so that every candidate's t
 | 1 million | 3,501 |
 | 2¹⁰⁰, a class set by 100 yes or no choices | 14,601 |
 
-A million times more candidates needs only about twice the data, since only the logarithm counts. A class with 2¹⁰⁰ members, which is huge, needs about 14,600. The need grows linearly with the number of parameters, when each is a bit, and that matches the rule of thumb that you want many more examples than parameters.
+Ten thousand times more candidates, from 100 to a million, need only about twice the data, since only the logarithm counts. A class with 2¹⁰⁰ members, which is huge, needs about 14,600. The need grows linearly with the number of parameters, when each is a bit, and that matches the rule of thumb that you want many more examples than parameters.
 
 ## Infinite Classes: VC Dimension
 
 Models with real-valued weights have infinitely many candidates, so K is useless.
 
-The **VC dimension** replaces ln K. It is the size of the largest set of points that the class can label in every possible way, as Stanford's CS229 notes define it. A line in the plane can separate three points in any labeling, but not every labeling of four, so its VC dimension is 3. For linear classifiers in d dimensions it is d + 1.
+The **VC dimension** replaces ln K. It is the size of the largest set of points that the class can label in every possible way. A straight line can do that for three points that are not in a row, but for no set of four points, so its VC dimension in the plane is 3. For linear classifiers in d dimensions it is d + 1.
 
- If a class has VC dimension D, the gap between training and true error is controlled by roughly the square root of D divided by n, up to logarithmic factors.
+If a class has VC dimension D, the gap between training and true error is controlled by roughly the square root of D divided by n, up to logarithmic factors.
 
 The picture matches the finite case: the cost of richness grows with a measure of flexibility and shrinks with data.
 
@@ -57,7 +57,7 @@ The picture matches the finite case: the cost of richness grows with a measure o
 
 - **Right in direction**: richer classes need more data, held-out data is honest and bigger searches inflate the winner's score
 - **Loose in size**: bounds are worst-case and conservative, and real models often generalize far better than they promise
-- **Silent about big networks**: deep networks have enormous capacity, yet they generalize, and very large models show the double descent of the CS229 notes, which classical bounds don't explain. This is an active research area, taken up again in the deep learning chapters
+- **Silent about big networks**: deep networks have enormous capacity, yet they generalize, and very large models show double descent, which classical bounds don't explain. This is an active research area, taken up again in the deep learning chapters
 - **Assumes the same distribution**: if the future differs, as in [Data Distribution Shifts](/data-ai/distribution-shift), none of this applies
 
 ## Key Points
