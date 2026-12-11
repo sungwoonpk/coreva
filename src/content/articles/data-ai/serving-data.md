@@ -31,13 +31,13 @@ We simulated it in the textbook app. 3,000 sellers, 10 listings each, in time or
 | Point in time | Sales from the seller's earlier listings only | 0.595 |
 | Latest value | All the seller's sales to date, including this listing | 0.786 |
 
-The leaky version looks 0.19 better, since it includes the label itself in the feature. A team that built the training table with a plain join to the latest seller statistics would see 0.786 offline and about 0.595 after deployment, where the future isn't available. This is the story of [Data Leakage](/data-ai/data-leakage), and the cause is almost always serving: a join that took the current row.
+The leaky version looks 0.19 better, since it includes the label itself in the feature. A team that built the training table with a plain join to the latest seller statistics would see 0.786 offline and about 0.595 after deployment, where the future isn't available. This is the story of [Data Leakage](/data-ai/data-leakage), and here the cause is in how the data was served: a join that took the current row.
 
 The fix is a **point-in-time join**: for each example at time t, take the feature value that was valid at t. That needs history, which is why [Slowly Changing Dimensions](/data-ai/slowly-changing-dimensions) kept validity dates, and why feature tables are stored with timestamps. [Feature Stores and Training-Serving Skew](/data-ai/feature-stores) automates this and also guards the second risk: computing features one way for training and another way at serving.
 
 ## Serving Applications and Online Models
 
-An application asks for one seller's or one listing's data and needs the answer in milliseconds. The warehouse is too slow for that, so the data is copied, or **reverse ETL**'d, into a store built for point lookups, such as a key-value store ([Key-Value Stores](/system-design/key-value-stores)), often with a cache in front. Questions to settle:
+An application asks for one seller's or one listing's data and needs the answer in milliseconds. The warehouse is too slow for that, so the data is copied into a store built for point lookups, a step often called **reverse ETL**. The store can be one of the [Key-Value Stores](/system-design/key-value-stores), often with a cache in front. Questions to settle:
 
 - **Freshness**: how stale a value can the application accept, an hour or a second?
 - **Consistency with training**: the online value must be computed by the same logic as the offline one

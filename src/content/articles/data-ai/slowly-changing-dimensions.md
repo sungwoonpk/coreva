@@ -76,6 +76,6 @@ The same problem appears when building a training set. A seller's attributes at 
 
 - A slowly changing dimension is descriptive data that changes, and the design decides whether history is reported as it was or as it is
 - Type 1 overwrites, type 2 adds a row with validity dates and a surrogate key, and type 3 keeps one prior value
-- In our simulation, 24.9 percent of the oldest quarter's revenue sat under a campus the seller later left, though campus totals moved by only 0.5 percent
+- In our simulation, 24.9 percent of the oldest quarter's revenue sat under a campus the seller later left, though no campus total moved by more than 1.4 percent
 - Join facts to the dimension row valid on the fact date, and set the effective date to the real change date
 - <u>Use type 2 when a model or report needs to know what was true at the time</u>
