@@ -6,9 +6,9 @@
 
 **Bagging**, short for bootstrap aggregating, trains each model on a resample of the training rows, drawn with replacement as in [Bootstrap and Resampling](/data-ai/bootstrap), and averages the predictions. Each tree sees about 63 percent of the distinct rows, and the rest, the **out-of-bag** rows, make a free test set for that tree.
 
-Leo Breiman's 2001 paper on random forests adds the second ingredient: at each split, consider only a random subset of the features. His analysis shows that the generalization error of a forest depends on two things, the **strength** of the individual trees and the **correlation** between them. Lower correlation means more cancellation of errors when averaging. 
+A **random forest** adds a second ingredient: at each split, consider only a random subset of the features. The error of a forest on new data depends on two things, the **strength** of the individual trees and the **correlation** between them. Lower correlation means more cancellation of errors when averaging.
 
-Random feature selection lowers the correlation, at a small cost in strength, and he reports error rates that compare favorably with AdaBoost and are more robust to noise. The error also converges as the number of trees grows, so adding trees doesn't cause overfitting.
+Random feature selection lowers the correlation, at a small cost in strength. The error also levels off as the number of trees grows, so adding trees doesn't cause overfitting.
 
 ## Variance Falls
 
@@ -19,7 +19,7 @@ For one test listing, we retrained 20 times on different bootstrap samples and r
 | One deep tree | 0.297 |
 | Forest of 25 trees | 0.055 |
 
-The forest's prediction moved less than a fifth as much. That is the whole mechanism: each tree is noisy and unbiased enough, and the average is steady.
+The forest's prediction moved less than a fifth as much. That is the whole mechanism: each tree is noisy but not far off on average, so the average of many is steady.
 
 ## How Many Trees, How Many Features
 
@@ -34,7 +34,7 @@ On the 14-day sales task with 3,000 training listings and 5,000 test listings:
 | 200 | 6 | 0.737 | 79.1% | 0.725 |
 | 200 | 1 | 0.754 | 78.9% | 0.748 |
 
-A single tree scores 0.639, ten trees 0.724, and 50 trees 0.743, after which gains are tiny, the diminishing returns Breiman describes.
+A single tree scores 0.639, ten trees 0.724, and 50 trees 0.743, after which gains are tiny.
 
 Considering fewer features at each split did better here: trying just one random feature gave 0.754. The trees became less alike, and with only six features, a full search at every split makes all trees pick the same strong feature first. With 50 or more trees, the out-of-bag AUC tracks the test AUC within about 0.01 to 0.02, so it works as a free estimate without a separate validation set.
 
@@ -61,12 +61,12 @@ The price ratio dominates, and the order of the others is the same as in the log
 - **No scaling needed**, little tuning and few ways to overfit make it a strong first model for tables
 - **Costs**: the model is large, predictions are slower than a linear model and the result is harder to explain than one tree
 - **Extra Trees** pick split thresholds at random, adding more randomness
-- **Limits**: forests can't extrapolate beyond the training range, and they average over the whole training set, so a shifted distribution hurts them like any model
+- **Limits**: forests can't extrapolate beyond the training range, and like any model they suffer when the data distribution shifts
 
 ## Key Points
 
 - A random forest averages many deep trees trained on bootstrap samples with random feature subsets
-- Breiman showed that error depends on tree strength and the correlation between trees, and that adding trees doesn't overfit
+- A forest's error depends on tree strength and the correlation between trees, and adding trees doesn't overfit
 - The spread of one listing's prediction fell from 0.297 for a tree to 0.055 for a forest of 25
-- On our data a forest reached an AUC of 0.745, below logistic regression's 0.766, since the relationship was smooth
+- On our data the best forest reached an AUC of 0.754, below logistic regression's 0.766, since the relationship was smooth
 - <u>Use out-of-bag scores for a free estimate and permutation importance for a trustworthy ranking of features</u>
