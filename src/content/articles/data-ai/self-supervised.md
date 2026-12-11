@@ -15,7 +15,7 @@ Language models are the biggest success of the first: predicting the next token 
 
 For each item in a batch, make two altered views, such as crops or color changes. The encoder maps each to a vector. The loss asks each view to pick out its partner among all the others, with a softmax over similarities. This is a classification where the data supplies the classes.
 
-Chen and colleagues' SimCLR paper found that the **choice of augmentations** matters greatly, that a small extra network between the encoder and the loss helps, and that large batches provide more negatives.
+In SimCLR-style training, the **choice of augmentations** matters greatly, a small extra network between the encoder and the loss helps, and large batches provide more negatives.
 
 The augmentations decide what the model learns to ignore. If you crop and shift, the representation becomes insensitive to position.
 

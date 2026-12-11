@@ -9,7 +9,7 @@ The encoder outputs a mean and a variance for each code dimension. We sample a c
 - a **reconstruction** term: how badly the decoder reproduces the input
 - a **KL** term: how far the encoder's distribution is from a standard Gaussian, from [Cross-Entropy and KL Divergence](/data-ai/cross-entropy-kl)
 
-Kingma and Welling showed how to optimize this lower bound on the data's likelihood. The trick that makes sampling trainable, called **reparameterization**, writes the sample as mean plus spread times fixed noise, so gradients pass through the mean and spread.
+Together they form a lower bound on the data's likelihood. The trick that makes sampling trainable, called **reparameterization**, writes the sample as mean plus spread times fixed noise, so gradients pass through the mean and spread.
 
 ## The Balance
 
