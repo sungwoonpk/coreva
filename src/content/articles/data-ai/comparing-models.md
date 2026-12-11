@@ -30,20 +30,20 @@ On a test set of 500, a gain under two points can't be told from luck, and many 
 
 ## Comparing With Cross-Validation
 
-With scarce data, we compare models by k-fold cross-validation. The tempting analysis is a paired t-test on the k fold differences. The folds' training sets overlap heavily, so the fold scores are not independent, and the test treats ten correlated numbers as ten independent ones, understating the variance. Dietterich's 1998 paper on statistical tests for comparing classifiers is the classic study of this, and recommends McNemar's test or his 5×2 cross-validation t-test for single-train-test setups.
+With scarce data, we compare models by k-fold cross-validation, or by many random splits into training and test rows. The tempting analysis is a paired t-test on the differences. The training sets overlap heavily, so the scores are not independent, and the test treats correlated numbers as independent ones, understating the variance.
 
-Nadeau and Bengio proposed a corrected resampled t-test that inflates the variance to account for the overlap.
+A **corrected resampled t-test** inflates the variance to account for the overlap. Other common choices are McNemar's test, when each model can be trained only once, and the **5×2 cross-validation** t-test, when it can be trained ten times.
 
-We checked how the plain and corrected tests behave when there is nothing to find: two models differing only in a penalty setting of 1 against 2, which have nearly the same accuracy. In repeated trials with 10-fold cross-validation:
+We checked how the plain and corrected tests behave when there is nothing to find: two models that each see a different but equally noisy reading of the same signal, so neither is the better method. Every "different" is then a false alarm, and at the usual 5 percent level we expect about 5 in 100. Over 1,000 trials:
 
-| Data Size | Plain Paired t-Test Calls the Models Different | Corrected t-Test Calls Them Different |
-| --- | --- | --- |
-| 200 listings, 200 trials | 2% | 0% |
-| 1,000 listings, 100 trials | 8% | 0% |
+| How the Scores Were Made | Listings | False Alarms, Plain t-Test | False Alarms, Corrected t-Test |
+| --- | --- | --- | --- |
+| 10-fold cross-validation | 200 | 6% | 1% |
+| 10-fold cross-validation | 1,000 | 6% | 1% |
+| 30 random splits, 90% training | 200 | 29% | 3% |
+| 30 random splits, 90% training | 1,000 | 34% | 5% |
 
-At the nominal 5 percent rate we expect about 5 false alarms in 100.
-
-The plain test gave 8 at 1,000 listings, with a margin of several points from only 100 trials, and the corrected test gave none, so it is conservative and rarely cries wolf. Our run is small and the models almost identical, so the pattern is weaker than the literature's, and the direction is the same: the plain test trusts correlated folds too much.
+With 10 folds the plain test was only slightly too eager. With 30 random splits it declared a difference about a third of the time, because the splits reuse the same rows again and again, so more splits make the test more confident without adding data. The corrected test never went above 5 percent. With 10 folds it was very cautious, which means it will also miss more real differences.
 
 ## Comparing Many Models and Datasets
 
@@ -65,7 +65,7 @@ Picking the best of many candidates by validation score leads to optimism, shown
 1. Same data, same splits, same metric
 2. Pair the comparison, with McNemar or a paired interval
 3. Ask how big a difference the test set can detect
-4. Use a corrected test for cross-validation folds
+4. Use a corrected test for cross-validation folds and repeated splits
 5. Report spread and slices, not just one score
 6. Confirm the winner on untouched data or an online test
 
@@ -74,5 +74,5 @@ Picking the best of many candidates by validation score leads to optimism, shown
 - Compare models on identical splits and analyze paired differences
 - A 0.13 point accuracy gain on 10,000 listings was noise, with a McNemar statistic of 0.48
 - With a 3 percent disagreement rate, a 500-row test set can't detect a gain below about 2.2 points
-- A plain t-test on cross-validation folds trusts correlated folds, and corrected tests are more conservative
+- On 30 random splits a plain t-test called two equally good models different about a third of the time, and the corrected test at most 5 percent of the time
 - <u>Decide the smallest difference that matters before the experiment, and size the test set to detect it</u>
