@@ -40,11 +40,11 @@ The same detector gives very different posteriors depending on how rare the targ
 | 10% | 67.9% |
 | 50% | 95.0% |
 
-A detector with 95 percent sensitivity is nearly useless on a very rare problem, and excellent on a common one. This is the base rate problem that [Guardrails](/system-design/guardrails) met with attack detection, and it is why [Accuracy, Precision and Recall](/data-ai/classification-metrics) reports precision separately. A claim like "the test is 95 percent accurate" says nothing until the base rate is stated.
+A detector that catches 95 percent of fakes is nearly useless on a very rare problem, and excellent on a common one. This is the base rate problem that [Guardrails](/system-design/guardrails) met with attack detection, and it is why [Accuracy, Precision and Recall](/data-ai/classification-metrics) reports precision separately. A claim like "the test is 95 percent accurate" says little until the base rate is stated.
 
 ## Updating a Belief
 
-Bayes’ rule is repeatable. Today's posterior becomes tomorrow's prior when new evidence arrives. A seller whose first listing was flagged, then whose second was flagged, is less likely to be honest than the first flag alone suggests, and the update is a multiplication by the likelihood each time. This is the engine of [Bayesian Inference](/data-ai/bayesian-inference), where the thing being updated is not a yes or no but a whole distribution over a model's parameters.
+Bayes’ rule is repeatable. Today's posterior becomes tomorrow's prior when new evidence arrives. If a flagged listing is checked a second time by an independent detector and flagged again, it is much more likely to be fake than after one flag. With the same rates as before, the 16.1 percent becomes the new prior, and the posterior rises to 78.5 percent. This is the engine of [Bayesian Inference](/data-ai/bayesian-inference), where the thing being updated is not a yes or no but a whole distribution over a model's parameters.
 
 ## Where It Shows Up
 
