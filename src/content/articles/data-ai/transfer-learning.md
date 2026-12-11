@@ -4,7 +4,7 @@ The textbook app wants to tell a worn cover from a clean one. A few hundred labe
 
 ## Why It Works
 
-Early layers of image networks learn edges and color blobs that serve almost any picture, and later layers specialize. Yosinski and colleagues measured this and found that transferability falls as the two tasks grow apart, but that features from even a distant task can beat random ones.
+Early layers of image networks learn edges and color blobs that serve almost any picture, and later layers specialize. Measurements show that transferability falls as the two tasks grow apart, but that features from even a distant task can beat random ones.
 
 ## Two Main Recipes
 

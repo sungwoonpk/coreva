@@ -34,19 +34,19 @@ A detector fires many times around one object. **Non-maximum suppression** keeps
 
 Sort detections by score. Each is a true positive if it matches an unmatched true box with IoU above the threshold, else a false positive. This traces a precision-recall curve, as in [Thresholds, ROC and Precision-Recall Curves](/data-ai/roc-pr), and **average precision** is the area under it.
 
-Two true objects and three detections, a hit, a miss and a hit, give precision 1.0, 0.5 and 0.67 at recall 0.5, 0.5 and 1.0, for an average precision of 0.834 with the usual interpolation. **Mean average precision** averages over classes, and some benchmarks also average over several IoU thresholds.
+Two true objects and three detections, a hit, a miss and a hit, give precision 1.0, 0.5 and 0.67 at recall 0.5, 0.5 and 1.0, for an average precision of 0.833 with the usual interpolation. **Mean average precision** averages over classes, and some benchmarks also average over several IoU thresholds.
 
 ## Detector Families
 
-- **Two-stage**: first propose candidate regions, then classify and refine each. Faster R-CNN made the proposals with a network that shares features with the detector
-- **One-stage**: predict boxes and classes directly from the feature maps in one pass. YOLO framed detection as regression and reported real-time speed
+- **Two-stage**: first propose candidate regions, then classify and refine each. Faster R-CNN makes the proposals with a network that shares features with the detector
+- **One-stage**: predict boxes and classes directly from the feature maps in one pass. YOLO treats detection as regression and runs in real time
 - **Set-based**: transformer detectors predict a fixed set of objects and avoid suppression
 
 The older approach of running a classifier on sliding windows costs too much: a 640 by 480 image with a stride of 16 and nine box shapes already means 10,800 windows.
 
 ## Segmentation
 
-Segmentation networks usually shrink the image to gather context and then grow it back to full size. **U-Net** adds skip connections from the shrinking path to the growing one, so fine detail survives, and its authors showed it can be trained from few annotated images with heavy augmentation.
+Segmentation networks usually shrink the image to gather context and then grow it back to full size. **U-Net** adds skip connections from the shrinking path to the growing one, so fine detail survives, and it can be trained from few annotated images with heavy augmentation.
 
 For masks, IoU is joined by the **Dice** score, twice the overlap over the sum of the sizes. A 40×40 mask predicted 8 pixels off has an IoU of 0.47 and a Dice of 0.64. Pixel accuracy is useless for small objects: predicting "background everywhere" on a 100×100 image with a 5×5 object is 99.75 percent accurate.
 
