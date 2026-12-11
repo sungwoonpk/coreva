@@ -26,17 +26,17 @@ We tested three product page layouts with true click rates 4, 7 and 5 percent. E
 
 | Strategy | Mean Clicks per Run | Share of Visits to the Best Layout |
 | --- | --- | --- |
-| Uniform split | 267.0 | 33% |
-| Explore 1,500 then commit | 323.6 | 77% |
-| Thompson sampling | 324.9 | 80.2% |
-| Epsilon-greedy, from an earlier run | 313.9 | not recorded |
-| Oracle, always the best | 349.9 | 100% |
+| Uniform split | 264.8 | 33% |
+| Explore 1,500 then commit | 318.3 | 75% |
+| Epsilon-greedy, 10% random | 318.8 | 74% |
+| Thompson sampling | 326.6 | 80% |
+| Oracle, always the best | 347.1 | 100% |
 
-Uniform sampling gets 267 clicks, 83 below the oracle. The explore-then-commit rule recovered most of that, 323.6, and Thompson sampling did slightly better at 324.9 while using no fixed exploration budget. The gap between 324.9 and 349.9 is the price of not knowing: about 25 clicks per 5,000 visits.
+Uniform sampling gets about 265 clicks, 82 below the oracle. The simple rules recovered most of that, about 318 each, and Thompson sampling did better still, at 327, with no exploration budget to choose. The gap between 327 and 347 is the price of not knowing: about 20 clicks per 5,000 visits.
 
-The fixed rule has a weakness the mean hides. It picked the wrong layout in 4 percent of runs, and then lived with it for the other 3,500 visits.
+Explore then commit has a weakness the mean hides. It picked the wrong layout in 7.5 percent of runs, and then lived with it for the other 3,500 visits.
 
-Thompson sampling doesn't lock in: when early luck favors a worse arm, more data corrects it. The visit counts show the contrast, with Thompson sampling visiting the layouts roughly 356, 4,012 and 632 times, while the explore-then-commit rule's counts of 511, 3,834 and 655 reflect the 1,500 visits it spent exploring.
+Thompson sampling doesn't lock in: when early luck favors a worse arm, more data corrects it. The average visit counts show the contrast. Thompson sampling visited the three layouts about 358, 4,014 and 628 times, while explore then commit, with 1,500 visits spent exploring, came out at 552, 3,738 and 710.
 
 ## Bandit or A/B Test
 
@@ -62,7 +62,7 @@ Adaptive allocation complicates analysis. The arms that did well early got more 
 ## Key Points
 
 - A bandit trades exploring for exploiting, and regret measures the successes lost against always choosing the best arm
-- On three layouts at 4, 7 and 5 percent, uniform got 267.0 clicks, explore-then-commit 323.6, Thompson sampling 324.9 and the oracle 349.9
-- Explore-then-commit locked in a wrong winner in 4 percent of runs, and Thompson sampling corrects itself as data arrives
+- On three layouts at 4, 7 and 5 percent, uniform got about 265 clicks, explore then commit 318, Thompson sampling 327 and the oracle 347
+- Explore then commit locked in a wrong winner in 7.5 percent of runs, and Thompson sampling corrects itself as data arrives
 - Adaptive samples bias naive estimates, so a bandit is for earning while learning and an A/B test is for measuring
 - <u>Use a bandit when options are many and cheap to test, and an A/B test when you need a trustworthy effect size</u>

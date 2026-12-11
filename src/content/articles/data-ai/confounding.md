@@ -1,6 +1,6 @@
 > A **confounder** is a variable that influences both the supposed cause and the outcome, creating an association that is not causal. **Simpson’s paradox** is the extreme case: a trend that appears in the combined data reverses inside every subgroup. The cure is to ask how the groups came to differ, not to trust the pooled number.
 
-[Correlation and Its Limits](/data-ai/correlation) warned that association isn't causation. Confounding is the most common reason, and it can flip a conclusion completely.
+[Correlation and Its Limits](/data-ai/correlation) warned that association isn't causation. Confounding is a very common reason, and it can flip a conclusion completely.
 
 ## The Discount Puzzle
 
