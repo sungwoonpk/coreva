@@ -6,7 +6,7 @@
 
 Split the model's vector size d into h heads of size d/h. Each head has its own query, key and value matrices and runs attention independently. The outputs are concatenated and passed through one more matrix. The total cost is about the same as one big attention, since each head is small.
 
-The Transformer paper uses 8 heads with d = 512, so each head works with 64 numbers. Its authors explain that heads let the model attend to information from different representation subspaces, which averaging a single attention would blur.
+The original Transformer uses 8 heads with d = 512, so each head works with 64 numbers. Separate heads can attend to different kinds of information at once, which a single attention would blur by averaging.
 
 | | One Large Head | Eight Small Heads |
 | --- | --- | --- |

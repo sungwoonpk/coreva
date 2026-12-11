@@ -42,7 +42,7 @@ A dot product of two random vectors of size d with unit-variance entries has a s
 | 64 | 7.9 | 0.86 | 0.32 |
 | 1,024 | 32.0 | 0.97 | 0.32 |
 
-Unscaled, the largest weight at size 1,024 takes 97 percent and the softmax's slope falls to about a tenth of the scaled value. Scaling keeps the weights spread at any size. The authors of the Transformer paper give this reason.
+Unscaled, the largest weight at size 1,024 takes 97 percent and the softmax's slope falls to about a tenth of the scaled value. Scaling keeps the weights spread at any size.
 
 ## Masking the Future
 
