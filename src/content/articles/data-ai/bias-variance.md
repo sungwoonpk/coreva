@@ -26,7 +26,7 @@ We simulated the price share falling with age, with noise of 4 points of list pr
 | 3 | 0.03 | 5.1 | 16 | 21.1 |
 | 5 | 1.3 | 258.4 | 16 | 275.7 |
 
-A constant has huge bias and little variance: it is nearly the same model on every sample and consistently wrong. The line has some bias. Degree 2 has almost none and low variance, the best balance. Higher degrees remove the last bias and the variance grows, and by degree 5 it dominates with 258. The expected error is U-shaped: the left side is bias and the right side is variance.
+A constant has huge bias and little variance: it is nearly the same model on every sample and consistently wrong. The line has some bias. Degree 2 has almost none and low variance, the best balance. Degree 3 removes the last of the bias but adds variance, and by degree 5 variance dominates with 258. The expected error is U-shaped: the left side is bias and the right side is variance.
 
 ## More Data Moves the Balance
 
@@ -56,9 +56,9 @@ Averaging works on variance because the errors of different models partly cancel
 
 ## What the Decomposition Doesn't Say
 
-- It is exact for squared error. Other losses have analogues, and the neat split doesn't hold
+- It is exact for squared error. Other losses have rough analogues, without this neat split
 - Bias and variance can't be separated by looking at one trained model on real data. The learning curves of the previous article are the practical proxy
-- Very large networks seem to break the U shape, with error falling again at huge size, the double descent of CS229 notes, and the decomposition still holds while the intuition that more flexibility means more variance does not always hold
+- Very large networks can break the U shape, with error falling again at huge size, called double descent. The decomposition still holds, but the intuition that more flexibility always means more variance does not
 
 ## Key Points
 

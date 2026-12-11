@@ -16,7 +16,7 @@ In scikit-learn they appear as univariate selection, recursive feature eliminati
 
 The mistake is to pick the features that correlate best with the label using **all** the data, and then run cross-validation on the reduced table. The validation rows have already voted in the selection.
 
-We tested it on data where there is nothing to find. 50 rows, 1,000 features of pure random noise and labels that are coin flips. We kept the 10 features most correlated with the label and fit a simple classifier:
+We tested it on data where there is nothing to find: 50 rows, 1,000 features of pure random noise and labels that are coin flips. We kept the 10 features most correlated with the label and fit a simple classifier:
 
 | Procedure | Accuracy |
 | --- | --- |
