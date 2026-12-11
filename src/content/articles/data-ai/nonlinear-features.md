@@ -39,7 +39,7 @@ That gives two rules. Extra flexibility beyond what the data needs buys nothing 
 
 ## Transform the Target Instead
 
-Sometimes the better move is to change the scale of the label. Price falls by a constant **share** each year, so its logarithm falls by a constant amount, and log price is linear in age. 
+Sometimes the better move is to change the scale of the label. If a price falls by a roughly constant **share** each year, its logarithm falls by a roughly constant amount, so log price is close to linear in age. 
 
 A model for the log of the price ratio, linear in age, had an error of $2.97 on in-range data, close to the best, and $3.35 at ages 7 to 9. The cubic's $2.80 at those ages was luck of the numbers, while the log model's good extrapolation comes from its structure.
 
@@ -52,7 +52,7 @@ When the structure is multiplicative, a log transform captures it in one weight,
 - Prefer logs and domain features to high powers
 - Use [Regularization with L1 and L2](/data-ai/regularization) when adding many features
 - Choose by validation error and check behavior at the edges of the data
-- For a large number of automatically built features, trees and neural networks learn them instead of hand building them
+- When many such features would be needed, trees and neural networks can learn them, so we don't have to build each by hand
 
 ## Key Points
 
