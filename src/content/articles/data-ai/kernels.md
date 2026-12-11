@@ -4,7 +4,7 @@ A linear model fails on a ring: a disc of positive points surrounded by negative
 
 ## From Features to Kernels
 
-Take a feature map φ that turns a point into a longer list of numbers. A linear model in φ(x) has a boundary that is curved in the original space. The key observation, from the dual form of the SVM in Stanford’s CS229 notes, is that training and prediction need only the dot products φ(x)·φ(z). A **kernel** K(x, z) computes that number directly, without forming φ.
+Take a feature map φ that turns a point into a longer list of numbers. A linear model in φ(x) has a boundary that is curved in the original space. The key observation is that an SVM can be rewritten so that training and prediction need only the dot products φ(x)·φ(z). A **kernel** K(x, z) computes that number directly, without forming φ.
 
 For two features, the degree 2 polynomial kernel K(x, z) = (1 + x·z)² equals the dot product of a 6-dimensional feature vector made of 1, the two features, their squares and their product, with suitable constants. We checked on one pair of points: the kernel value was 1.2769 and the explicit 6-number dot product also 1.2769.
 
@@ -44,7 +44,7 @@ It, with the regularization strength, is tuned by [Hyperparameters and Cross-Val
 
 ## What Makes a Valid Kernel
 
-A function is a valid kernel if its Gram matrix, the table of K for all pairs of training points, is symmetric and positive semidefinite for every set of points, which is Mercer’s condition, and CS229 gives the properties that make combining kernels safe. Sums and products of kernels are kernels, so one can build kernels for strings, graphs, sets and other structured data and get linear-style learning on them.
+A function is a valid kernel if its Gram matrix, the table of K for all pairs of training points, is symmetric and positive semidefinite for every set of points, which is Mercer’s condition. Sums and products of kernels are kernels, so one can build kernels for strings, graphs, sets and other structured data and get linear-style learning on them.
 
 ## The Price
 
