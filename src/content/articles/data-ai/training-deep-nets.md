@@ -24,7 +24,7 @@ We introduced one mistake at a time into an otherwise identical training run of 
 | Learning rate 10 | 1.516 | 33.4% |
 | Learning rate 0.00001 | 1.062 | 43.9% |
 
-Several different bugs look identical: a loss stuck near 1.10 and accuracy near one third. The loss alone can't say which. The softmax mistake is the nastiest because it still works, at 96 percent against 99, so nobody notices. Frameworks' cross-entropy expects raw scores, and passing probabilities flattens the gradients.
+Several different bugs look identical: a loss stuck near 1.10 and accuracy near one third. The loss alone can't say which. The softmax mistake is the nastiest because it still works, at 96 percent against 99, so nobody notices. Most frameworks' cross-entropy loss expects raw scores, and passing probabilities flattens the gradients.
 
 ## A Routine
 
