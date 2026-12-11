@@ -25,7 +25,7 @@ Descent moves each weight against its gradient, so the age weight goes down fast
 
 ## Checking a Gradient Numerically
 
-A derived gradient is easy to get wrong, so a standard check compares it with a finite difference: (f(x + h) − f(x)) / h for a small h. We tested the formula on the textbook function f(x) = eˣ sin x at x = 1, where the true slope is known, and shrank h:
+A derived gradient is easy to get wrong, so a standard check compares it with a finite difference: (f(x + h) − f(x)) / h for a small h. We tried it on the function f(x) = eˣ sin x at x = 1, where the true slope is known, and shrank h:
 
 | Step h | Error, Forward Difference | Error, Central Difference |
 | --- | --- | --- |

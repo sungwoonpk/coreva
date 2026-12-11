@@ -1,10 +1,14 @@
 > The **singular value decomposition** writes any matrix as A = UΣVᵀ: a rotation, a stretch along perpendicular axes by the **singular values**, and another rotation. Keeping only the largest singular values gives the best low rank approximation, which is how data is compressed and how hidden structure is found.
 
-[Eigenvalues and Eigenvectors](/data-ai/eigen) worked for square symmetric matrices. Data matrices are neither: 12 students by 6 books is a rectangle. The SVD is the version of the same idea for every matrix, and it is the most used decomposition in machine learning.
+[Eigenvalues and Eigenvectors](/data-ai/eigen) worked for square symmetric matrices. Data matrices are neither: 12 students by 6 books is a rectangle. The SVD is the version of the same idea for every matrix, and it is one of the most used tools in machine learning.
 
 ## Any Matrix, Three Pieces
 
-For a matrix A with n rows and d columns, the SVD finds a matrix U of perpendicular directions in the row space, a matrix V of perpendicular directions in the column space, and a diagonal matrix Σ of non negative singular values, usually listed largest first.
+For a matrix A with n rows and d columns, the SVD finds three things:
+
+- **U**: perpendicular directions with one number for each row, here each student
+- **Σ**: a diagonal matrix of singular values, none negative, usually listed largest first
+- **V**: perpendicular directions with one number for each column, here each book
 
 Reading it as a sum, A is a total of simple rank one pieces, each a singular value times an outer product of a column of U and a column of V.
 

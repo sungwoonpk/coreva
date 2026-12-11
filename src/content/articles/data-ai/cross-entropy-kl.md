@@ -13,7 +13,7 @@ The condition of a book follows the distribution p = [0.50, 0.25, 0.15, 0.10], w
 | Uniform, [0.25 each] | 2.000 | 0.257 |
 | Wrong, [0.1, 0.1, 0.1, 0.7] | 3.041 | 1.299 |
 
-A model that is close costs one hundredth of a bit more per symbol. A uniform model, which ignores everything about the condition, costs a quarter of a bit. A confident wrong model costs 1.3 bits, nearly twice what the truth needs. The KL divergence is never negative and is zero only when q equals p.
+A model that is close costs one hundredth of a bit more per symbol. A uniform model, which ignores everything about the condition, costs a quarter of a bit. A confident wrong model costs 1.3 bits more, 3.04 in total where the truth needs 1.74. The KL divergence is never negative and is zero only when q equals p.
 
 ## It Is Not Symmetric
 

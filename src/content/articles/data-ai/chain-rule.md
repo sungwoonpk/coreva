@@ -47,13 +47,13 @@ We built a tiny reverse mode differentiator, about 25 lines, and compared it wit
 | 100 | 0.0002 s | 0.0002 s | 1.1 |
 | 1,000 | 0.0022 s | 0.0171 s | 7.8 |
 
-The gap grows with the number of weights, since finite differences cost d + 1 evaluations and the backward pass about 2 or 3. At a million weights the ratio is in the hundreds of thousands, and it is why networks of that size can be trained at all. The difference in the gradient itself was below 2 × 10⁻⁵, which is the finite difference's own error, so the two methods agreed.
+The gap grows with the number of weights, since finite differences cost d + 1 evaluations and a good backward pass about 2 or 3. Our little differentiator carries a lot of Python overhead, so its measured gap is smaller than that count suggests. By the count, a million weights would put the ratio in the hundreds of thousands, and that is why networks of that size can be trained at all. The difference in the gradient itself was below 2 × 10⁻⁵, which is the finite difference's own error, so the two methods agreed.
 
 ## The Costs of Going Backward
 
 The backward pass needs the values from the forward pass: the derivative of w × x with respect to w is x, which must be remembered. So training stores the intermediate values of every layer, and memory grows with depth and batch size. Techniques that recompute some of the values instead of storing them trade time for memory.
 
-Two more points are worth knowing. A step with a derivative of zero over a wide region, such as a hard threshold, passes no signal back, which is why networks use smooth bends. And a long chain of factors smaller than 1 shrinks the signal toward zero, and one larger than 1 blows it up, the vanishing and exploding gradients of [Initialization and Vanishing Gradients](/data-ai/initialization).
+Two more points are worth knowing. A step with a derivative of zero almost everywhere, such as a hard threshold, passes no signal back, which is why networks use bends that have a slope to follow. And a long chain of factors smaller than 1 shrinks the signal toward zero, and one larger than 1 blows it up, the vanishing and exploding gradients of [Initialization and Vanishing Gradients](/data-ai/initialization).
 
 ## Key Points
 

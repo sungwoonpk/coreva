@@ -12,7 +12,7 @@ The **L2 norm**, or Euclidean length, is the square root of the sum of squares. 
 | L2 | 40.06 | The straight line distance |
 | L∞ | 40 | The largest single gap |
 
-All three say the listings differ mostly in price. They agree here, and they disagree on the weighting of many small gaps against one large gap: L1 treats them alike, L2 gives the large gap more weight, and L∞ looks only at the largest. In machine learning the same choice shows up in losses.
+All three say the listings differ mostly in price. Where they part ways is in how they weigh many small gaps against one large gap: L1 treats them alike, L2 gives the large gap more weight, and L∞ looks only at the largest. In machine learning the same choice shows up in losses.
 
 The squared L2 norm of the errors is the least squares loss, and the L1 norm of the errors, as in [Measuring Regression Error](/data-ai/regression-metrics), punishes a big miss less. Applied to the weights, L2 shrinks them evenly and L1 pushes some to zero, the subject of [Regularization with L1 and L2](/data-ai/regularization).
 
@@ -20,13 +20,13 @@ The squared L2 norm of the errors is the least squares loss, and the L1 norm of 
 
 The **cosine similarity** of two vectors is their dot product divided by the product of their lengths, the cosine of the angle between them. It ignores length. A and B have a cosine similarity of 0.9996 because both are dominated by the price direction.
 
-For texts and embeddings, direction carries the meaning and length is noise, which is why [Semantic Search with Embeddings](/system-design/embeddings) ranks by cosine. When vectors have length 1 the dot product equals the cosine, and the L2 distance is a function of it, so the two rankings agree.
+For texts and embeddings, direction usually carries most of the meaning and length much less, which is why [Semantic Search with Embeddings](/system-design/embeddings) ranks by cosine. When vectors have length 1 the dot product equals the cosine, and the L2 distance is a function of it, so the two rankings agree.
 
 ## Scale Decides Everything
 
 Features are in different units, and a distance adds them up as if they were not. Over 500 simulated listings, we measured the share of the squared distance to a query that came from each feature: 99.6 percent from the price, 0.29 percent from the age and 0.09 percent from the condition. The age and condition, which also matter for the price, hardly counted.
 
-The standard fix is to rescale each feature before measuring, for example by its standard deviation, which [Scaling and Normalizing Features](/data-ai/scaling) covers. With rescaled features, the standard deviations of price, age and condition were 40.81, 1.99 and 1.12, and each contributes in proportion to how much it varies. Methods that rely on distance, such as [k-Nearest Neighbors](/data-ai/knn) and [k-Means Clustering](/data-ai/kmeans), are only as good as this step.
+The standard fix is to rescale each feature before measuring, for example by dividing it by its standard deviation, which [Scaling and Normalizing Features](/data-ai/scaling) covers. In our listings those were 40.81 for price, 1.99 for age and 1.12 for condition. After the division all three spread by the same amount, so a typical gap in age counts as much as a typical gap in price. Methods that rely on distance, such as [k-Nearest Neighbors](/data-ai/knn) and [k-Means Clustering](/data-ai/kmeans), are only as good as this step.
 
 ## Distances in Many Dimensions
 
@@ -45,7 +45,7 @@ This is the **concentration of distances**, and it is why raw distance in high d
 
 ## Key Points
 
-- A norm is the length of a vector: L1 sums absolute values, L2 is the straight line, L∞ is the largest gap, and each corresponds to a loss or a penalty used later
+- A norm is the length of a vector: L1 sums absolute values, L2 is the straight line and L∞ is the largest entry, and L1 and L2 return later as losses and penalties
 - Cosine similarity compares direction and ignores length, which suits embeddings
 - Scale decides what close means: in our listings, 99.6 percent of the squared distance came from the price until the features were rescaled
 - Distances concentrate in many dimensions: the farthest point was 27.6 times the nearest in 2 dimensions and 1.09 times in 1,000

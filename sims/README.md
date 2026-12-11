@@ -28,6 +28,7 @@ Checked with Python 3.15. Run a script from inside its own folder.
 | Script | Article |
 |---|---|
 | [bandit.py](data-ai/phase-1/bandit.py) | [kinds-of-learning](../src/content/articles/data-ai/kinds-of-learning.md) |
+| [array_speed.py](data-ai/phase-2/array_speed.py) | [tensors](../src/content/articles/data-ai/tensors.md) |
 
 ## Which script belongs to which article
 
