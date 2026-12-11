@@ -43,7 +43,7 @@ The second point is only half as far from the center, and it breaks the pattern.
 
 We injected 200 points that went against the band but sat close to the center. Their median Euclidean distance was 22.7, smaller than the 29.3 of the normal points, so a distance cutoff cannot see them. Their median Mahalanobis distance was 3.24, against 1.18 for the normal points. At a threshold that flags the top 5 percent of normal data, Euclidean distance missed all 200, 100 percent, and Mahalanobis distance missed 27 percent.
 
-This is a simple **anomaly detector**: fit a Gaussian to normal data and flag points with a large Mahalanobis distance, the idea behind part of [Anomaly Detection](/data-ai/anomaly-detection). It assumes the data is roughly Gaussian and one cluster, which real data often isn't, and the answer is the next step.
+This is a simple **anomaly detector**: fit a Gaussian to normal data and flag points with a large Mahalanobis distance, the idea behind part of [Anomaly Detection](/data-ai/anomaly-detection). It assumes the data is roughly Gaussian and forms one cluster, which real data often doesn't. The first item below handles the case of several clusters.
 
 ## Building Blocks
 
