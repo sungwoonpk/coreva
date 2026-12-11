@@ -10,7 +10,7 @@ A generalized linear model has three parts:
 2. **A linear predictor**: η = w·x, a weighted sum of the features
 3. **A link function** g that connects the mean of the label to the linear predictor: g(mean) = η, or equivalently mean = g⁻¹(η)
 
-Stanford's CS229 notes, by Andrew Ng and Tengyu Ma, present GLMs this way and show that choosing the distribution fixes the model and its training rule.
+Once the distribution is chosen, the usual link, the loss and the training rule all follow from it.
 
 | Label | Distribution | Link | Model |
 | --- | --- | --- | --- |
