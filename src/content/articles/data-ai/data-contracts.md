@@ -6,7 +6,6 @@ In [The Data Engineering Lifecycle](/data-ai/data-engineering-lifecycle), the so
 
 The Open Data Contract Standard, an open specification from the Bitol project, shows a typical shape. A contract is a YAML file with sections for fundamentals, schema, quality, service levels, team and roles. A trimmed contract for the listings feed, written with keys from the specification, looks like this:
 
-
 ```yaml
 apiVersion: v3.2.0
 kind: DataContract
@@ -66,7 +65,7 @@ Most breakage comes from changing the shape of data. A contract checker can comp
 
 The last line is the important one.
 
-A schema check catches seven of the eight and is blind to the change of meaning, which breaks things the most quietly: every price is now a hundred times too large and nothing fails.
+A schema check judges seven of the eight correctly and is blind to the change of meaning, which breaks things the most quietly: every price is now a hundred times too large and nothing fails.
 
 That is why a contract includes descriptions, units and quality rules, such as a plausible range for `price`, so a unit change trips a range check on the first batch. [Serialization and Schema Evolution](/system-design/serialization) covers compatibility rules for message formats in depth.
 
@@ -104,6 +103,6 @@ The first is the most valuable, since it stops a change before it ships. It need
 
 - A data contract is a versioned agreement on a dataset's schema, meaning, quality, freshness and change rules
 - The Open Data Contract Standard expresses it as YAML with schema, quality rules, service levels and roles
-- A schema check caught seven of eight example changes, and missed a switch from dollars to cents, so units, descriptions and range rules belong in the contract
+- A schema check judged seven of eight example changes correctly, and missed a switch from dollars to cents, so units, descriptions and range rules belong in the contract
 - Breaking changes follow a deprecation path: a new version, notice through lineage, a period of overlap and then retirement
 - <u>Enforce the contract in the producer's build, where a breaking change can still be stopped</u>
