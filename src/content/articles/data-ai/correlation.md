@@ -35,9 +35,9 @@ With enough pairs to try, strong correlations appear by luck. We generated 200 r
 
 ## Correlation Is Not Causation
 
-Two variables correlate for three kinds of reason: one causes the other, a third thing causes both, or chance. We built two series of weekly numbers that both fall through the semester, the count of sales and the count of people buying sunscreen, both driven by the weather warming and by students leaving campus. They have no effect on each other, and their correlation was 0.987. The shared cause, in this case the progress of the term, produces a near perfect correlation.
+Two variables correlate for three kinds of reason: one causes the other, a third thing causes both, or chance. We built two series of weekly numbers that both fall through the semester, books sold in the app and coffees sold at the campus shop, both driven by students needing to be on campus less as the term goes on. They have no effect on each other, and their correlation was 0.987. The shared cause, in this case the progress of the term, produces a near perfect correlation.
 
-For a model whose only job is prediction, a correlation can be enough: sunscreen sales may predict the quiet weeks. For deciding what to do, it isn't. Changing one variable will not move the other unless the link is causal, and telling the cases apart takes the methods of [Confounding and Simpson’s Paradox](/data-ai/confounding) and [Causal Inference from Observational Data](/data-ai/causal-inference).
+For a model whose only job is prediction, a correlation can be enough: coffee sales may predict the quiet weeks. For deciding what to do, it isn't. Changing one variable will not move the other unless the link is causal, and telling the cases apart takes the methods of [Confounding and Simpson’s Paradox](/data-ai/confounding) and [Causal Inference from Observational Data](/data-ai/causal-inference).
 
 ## Using Correlation Well
 
@@ -45,7 +45,7 @@ For a model whose only job is prediction, a correlation can be enough: sunscreen
 - **Report the sample size**, and an interval, since 0.235 from 50 pairs is not distinguishable from 0
 - **Use rank correlation** for monotone curved relationships and for data with outliers
 - **Beware many comparisons**: a correlation matrix of 100 columns has 4,950 pairs
-- **Remember the limit of linear**: correlations between features also flag redundancy that a model can exploit or struggle with, as in [Selecting Features](/data-ai/feature-selection)
+- **Check features against each other**: a high correlation between two features flags redundancy that can trouble a model, as in [Selecting Features](/data-ai/feature-selection)
 
 ## Key Points
 
@@ -53,4 +53,4 @@ For a model whose only job is prediction, a correlation can be enough: sunscreen
 - Zero correlation does not mean independence: y = x² gave −0.023
 - One extreme point moved a correlation from 0.235 to 0.670
 - Among 19,900 pairs of random series the strongest correlation was 0.95, so searching many pairs finds chance relationships
-- <u>A correlation is a prompt to look, and the shared cause of the term gave 0.987 between unrelated series</u>
+- <u>A correlation is a prompt to look, not proof of cause</u>: two series that only shared a cause correlated at 0.987

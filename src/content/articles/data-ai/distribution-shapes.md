@@ -8,10 +8,6 @@ Prices are bounded below by zero and have no upper limit, so they pile up on the
 
 Taking the logarithm of a positive variable compresses the long tail, because equal ratios become equal steps: a book twice as expensive is the same distance above on a log scale at any price. After a log transform the skewness of the same prices was 0.008, a near perfect symmetry. Models that assume symmetric errors, and plots that would be dominated by a few expensive books, behave much better on the log scale. The lognormal distribution is the family whose log is Gaussian, and it describes prices, incomes, file sizes and many other multiplicative processes.
 
-| Column | Skewness Raw | After Log |
-| --- | --- | --- |
-| Listing price | 2.17 | 0.008 |
-
 If the target is on a log scale, the model predicts a ratio and not a difference, and errors are relative: "off by 10 percent" and not "off by $4". That is often what a price model should care about, since a $4 error on a $10 book is a different problem than on a $100 book.
 
 ## Two Peaks Mean Two Groups
@@ -35,11 +31,11 @@ A histogram with two humps usually mixes two populations. We drew 5,000 prices f
 <figcaption>Prices from a mixture of two groups, listings in each $10 bin</figcaption>
 </figure>
 
-The mean was $44.40, in the valley where only 4 percent of listings fall within $10 of it, and the median was $30.30. Neither describes any book. The remedy is to find the cause of the two groups, such as the format, and to analyze or model them separately, or to add the variable that separates them as a feature, which is a strong one. Mixtures of Gaussians can be fit directly, as in [Gaussian Mixtures and the EM Algorithm](/data-ai/gmm-em).
+The mean was $44.40, in the valley where only 4 percent of listings fall within $10 of it, so it describes almost no book. The median, $30.30, speaks only for the cheap group. The remedy is to find the cause of the two groups, such as the format, and to analyze or model them separately, or to add the variable that separates them as a feature, which is a strong one. Mixtures of Gaussians can be fit directly, as in [Gaussian Mixtures and the EM Algorithm](/data-ai/gmm-em).
 
 ## Heavy Tails
 
-A **heavy tailed** distribution has more probability far from the center than a Gaussian. For a Gaussian, 0.26 percent of values lie beyond 3 standard deviations. For the lognormal we drew, 1.86 percent did, seven times more. Methods that rely on the standard deviation, such as a 3 sigma outlier rule or a confidence interval for the mean from a small sample, are too optimistic on such data.
+A **heavy tailed** distribution has more probability far from the center than a Gaussian. For a Gaussian, 0.27 percent of values lie beyond 3 standard deviations. For the lognormal we drew, 1.86 percent did, seven times more. Methods that rely on the standard deviation, such as a 3 sigma outlier rule or a confidence interval for the mean from a small sample, are too optimistic on such data.
 
 Heavy tails appear in file sizes, wealth, city sizes and the number of sales per seller, and the usual picture is a few sellers who account for most of the sales. Averages are dominated by the extremes, and the sample mean converges slowly. Quantiles, logs and robust methods are the usual response, and [Outliers and Noise](/data-ai/outliers) shows how.
 
@@ -63,5 +59,5 @@ A histogram is an estimate, and its bin width is a choice. Too wide, and the sha
 - Skew, tails and the number of peaks decide which summaries and models fit a column
 - Prices were right skewed, with a skewness of 2.17, and the log scale made them symmetric, with a skewness of 0.008
 - Two peaks mean two populations: the mean of a two group mixture fell in the valley, where 4 percent of listings were within $10
-- Heavy tails put more mass far out: 1.86 percent of lognormal values lay beyond 3 standard deviations against 0.26 percent for a Gaussian
+- Heavy tails put more mass far out: 1.86 percent of lognormal values lay beyond 3 standard deviations against 0.27 percent for a Gaussian
 - <u>Plot the histogram with several bin widths</u>, and let the shape pick the transformation
