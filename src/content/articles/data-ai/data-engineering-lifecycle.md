@@ -27,7 +27,7 @@ Phase 3 began with a table of listings and sales that already existed. In a real
 | Transformation | Raw data is cleaned, joined and shaped | Duplicate sales removed, listings joined to sellers, daily totals computed |
 | Serving | Data is delivered to those who use it | A dashboard for the team, a training table for the price model, a feature lookup for the app |
 
-The source belongs to someone else: the application team. Its schema changes when the product changes, and the data team usually hears about it afterwards. That unequal relationship explains most of the later articles on contracts, quality and lineage.
+The source belongs to someone else: the application team. Its schema changes when the product changes, and the data team usually hears about it afterwards. That unequal relationship is behind much of the later articles on contracts, quality and lineage.
 
 ## The Undercurrents
 
@@ -40,7 +40,7 @@ Six concerns apply to every stage, and the book calls them undercurrents:
 - **Orchestration**: scheduling and coordinating the steps, covered for general systems in [Workflow Engines](/system-design/workflow-engines)
 - **Software engineering**: the code is code, so it needs review, tests and modularity
 
-Most failures in data work come from the undercurrents, not the stages. A pipeline that moves data fine but has no tests, no owner and no alerting will run quietly until a wrong number reaches a meeting.
+Many failures in data work come from neglected undercurrents more than from the stages themselves. A pipeline that moves data fine but has no tests, no owner and no alerting will run quietly until a wrong number reaches a meeting.
 
 ## Who Does What
 
@@ -74,5 +74,5 @@ Working back through the stages, and having [Metadata, Catalogs and Lineage](/da
 - Data moves through generation, ingestion, storage, transformation and serving, and the source is owned by a different team
 - Six undercurrents apply at every stage: security, data management, DataOps, architecture, orchestration and software engineering
 - A symptom at the end of the path usually has its cause upstream, so work back one stage at a time
-- Most data failures come from missing tests, owners and alerts rather than from the movement of data itself
+- Many data failures come from missing tests, owners and alerts more than from the movement of data itself
 - <u>Treat the pipeline as software with owners, tests and monitoring</u>

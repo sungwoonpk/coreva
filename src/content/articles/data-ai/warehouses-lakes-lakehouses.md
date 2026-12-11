@@ -4,7 +4,7 @@ The stores differ in what they promise and what they cost to run. [OLTP, OLAP an
 
 ## Three Generations
 
-The CIDR 2021 paper by Armbrust, Ghodsi, Xin and Zaharia, the paper that named the lakehouse, tells the history in three steps:
+The CIDR 2021 paper by Armbrust, Ghodsi, Xin and Zaharia that set out the lakehouse design tells the history in three steps:
 
 | Generation | Design | Strength | Weakness |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ The paper describes three ideas, and the first is the central one:
 
 The paper reports a SQL engine over Parquet that was competitive with cloud warehouses on the TPC-DS benchmark. That is the authors' own result, and the lakehouse is also their product direction, so read it as evidence and not as a verdict.
 
-The cost is **direct access**: clients read files directly, so the system gives up some of the data independence of a relational database, where nothing outside the database sees the storage format.
+Direct access has a price. Because outside tools read the files themselves, the system gives up some of the independence of a relational database, where nothing outside the database sees the storage format and so the format can change freely.
 
 ## Choosing
 
