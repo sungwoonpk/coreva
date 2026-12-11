@@ -25,7 +25,7 @@ For the mean, the shape of the sampling distribution gets closer to a bell as n 
 | 200 | 0.20 |
 | Population | 2.02 |
 
-The rate is slow for a skewed population. The textbook figure of 30 samples is a rule of thumb, and at 30 these averages still leaned right. The more skewed or heavy tailed the data, the more observations the bell shape needs, and for extremely heavy tails the theorem's variance condition fails and the mean never settles into a bell at all. [Common Distributions](/data-ai/common-distributions) showed the effect on uniform draws.
+The rate is slow for a skewed population. The textbook figure of 30 observations is a rule of thumb, and at 30 these averages still leaned right. The more skewed or heavy tailed the data, the more observations the bell shape needs, and for extremely heavy tails the theorem's variance condition fails and the mean never settles into a bell at all. [Common Distributions](/data-ai/common-distributions) showed the effect on uniform draws.
 
 ## Standard Error in Practice
 
