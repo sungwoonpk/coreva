@@ -8,7 +8,7 @@ An embedding is a table with one row per item. Looking up an item returns its ro
 
 ## Learning From Context
 
-The idea behind word2vec, from Mikolov and colleagues, is that items appearing in similar company are similar. Train a model to tell which items occur together:
+The idea behind word2vec is that items appearing in similar company are similar. Train a model to tell which items occur together:
 
 1. Take a pair that really co-occurred, as a positive example
 2. Take a few random items as **negative samples**
@@ -38,7 +38,7 @@ Compare vectors with **cosine similarity**, from [Norms, Distances and Similarit
 - **Features**: feed vectors into a downstream model
 - **Transfer**: vectors trained on big text carry meaning into small tasks
 
-The word2vec authors showed that vector arithmetic sometimes captures relations, as in "Madrid minus Spain plus France" landing near "Paris". It is striking and not reliable for every relation.
+Vector arithmetic sometimes captures relations, as in "Madrid minus Spain plus France" landing near "Paris". It is striking and not reliable for every relation.
 
 ## Cautions
 

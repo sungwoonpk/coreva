@@ -48,7 +48,7 @@ The gradient from the final loss back to an early step passes through W_h and a 
 | Small random | 0.013 | 0.000000016 |
 | Orthogonal | 0.19 | 0.00047 |
 
-At 40 steps the signal from the first input is a hundred-millionth of the last one's for small random weights, so the network cannot learn from it. Pascanu, Mikolov and Bengio studied this and the opposite failure: they proposed **clipping** the gradient's length to deal with explosions. Vanishing needs a different design, [Long Short-Term Memory and GRUs](/data-ai/lstm-gru).
+At 40 steps the signal from the first input is about a sixty-millionth of the last one's for small random weights, so the network cannot learn from it. The opposite failure, exploding gradients, is handled by **clipping** the gradient's length. Vanishing needs a different design, [Long Short-Term Memory and GRUs](/data-ai/lstm-gru).
 
 ## Variants
 
@@ -66,5 +66,5 @@ Steps depend on the previous step, so training can't be parallelized along time,
 - An RNN applies one cell to each step and carries a hidden state
 - Its gradient is multiplied across steps, so it vanishes or explodes
 - Memory of a first symbol failed increasingly beyond 20 steps
-- With small random weights the first input's gradient was 100 million times smaller than the last's at 40 steps
+- With small random weights the first input's gradient was about 60 million times smaller than the last's at 40 steps
 - <u>Clip gradients, and use gated cells or attention when memory must be long</u>
