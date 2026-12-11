@@ -46,7 +46,7 @@ Fixing it means using a score that fits the noise. We scaled each error by the l
 | $120 and over | 88.8% | $19.0 |
 | All | 88.8% | $13.9 |
 
-Now coverage is near 90 percent in every band, and the widths adapt: narrow for cheap books and wide for expensive ones. The average width is also smaller than the constant-width interval's $15.2, so the intervals are both more honest and tighter. The guarantee is exact for the overall population, and the within-group evenness here comes from choosing a sensible scale.
+Now coverage is near 90 percent in every band, and the widths adapt: narrow for cheap books and wide for expensive ones. The average width is also smaller than the constant-width interval's $15.2, so the intervals are both more honest and tighter. The guarantee covers only the overall rate, and the evenness across price bands here comes from choosing a sensible scale.
 
 ## Other Ways to Get Intervals
 
