@@ -1,6 +1,6 @@
 > A **multilayer network** stacks linear layers with a nonlinear function between them. The hidden layers compute new features from the inputs, and the last layer is an ordinary linear model on those features. Without the nonlinearity the whole stack would collapse into one linear map. With it, the network can learn boundaries that no line can draw.
 
-Every model so far worked on features that a person chose: a log of the price ratio, a cross of edition and age, a kernel. A neural network learns the features and the final model together.
+Most models so far worked on features that a person chose: a log of the price ratio, a cross of edition and age, a kernel. A neural network learns the features and the final model together.
 
 ## From One Unit to a Layer
 
