@@ -12,7 +12,7 @@
 | Adam | Momentum's average of gradients, divided by RMSProp's scale, with a correction for the first steps |
 | AdamW | Adam, with weights also shrunk directly each step |
 
-Kingma and Ba, who proposed Adam, suggest defaults of a 0.001 learning rate, 0.9 and 0.999 for the two averaging constants and a tiny constant to avoid dividing by zero.
+Common Adam defaults are a 0.001 learning rate, 0.9 and 0.999 for the two averaging constants and a tiny constant to avoid dividing by zero.
 
 ## A Narrow Valley
 
@@ -61,7 +61,7 @@ Decaying the rate lowered the final loss by three to four times here. **Warmup**
 
 ## Why AdamW
 
-In plain SGD, adding an L2 penalty to the loss and shrinking the weights each step are equivalent. In Adam they are not, as Loshchilov and Hutter showed: the penalty's gradient is divided by the same scale as everything else, so weights with large gradients are barely decayed. We isolated the effect with two weights that only receive noise and decay, one with large gradients and one with small, both starting at 1:
+In plain SGD, adding an L2 penalty to the loss and shrinking the weights each step are equivalent. In Adam they are not: the penalty's gradient is divided by the same scale as everything else, so weights with large gradients are barely decayed. We isolated the effect with two weights that only receive noise and decay, one with large gradients and one with small, both starting at 1:
 
 | After 500 Steps | Weight With Large Gradients | Weight With Small Gradients |
 | --- | --- | --- |

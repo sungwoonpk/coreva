@@ -12,7 +12,7 @@
 | Data augmentation | Trains on altered copies, such as shifted or cropped images | Which changes keep the label |
 | Smaller model | Fewer layers or units | Size |
 
-Srivastava and colleagues' 2014 paper on dropout explains it as sampling from many thinned networks, which stops units from relying on one another. At test time the full network is used, with weights scaled so the expected input matches. Libraries usually do that scaling during training instead.
+Dropout can be seen as training and averaging many thinned networks, which stops units from relying on one another. At test time the full network is used, with weights scaled so the expected input matches. Libraries usually do that scaling during training instead.
 
 ## A Test on Noisy Data
 
@@ -43,7 +43,7 @@ Without regularization, early stopping gave a far better loss, 1.14 against 4.07
 
 ## Dropout Details
 
-Dropout is active only in training. Leaving it on at test time adds noise: in one of our runs accuracy fell from 51.1 to 48.1 percent. Batch normalization already adds some noise, and its paper reports it can reduce the need for dropout. Transformers apply small dropout rates in several places, and very large language models often use little or none, since data is plentiful.
+Dropout is active only in training. Leaving it on at test time adds noise: in one of our runs accuracy fell from 51.1 to 48.1 percent. Batch normalization already adds some noise, and it can reduce the need for dropout. Transformers apply small dropout rates in several places, and very large language models often use little or none, since data is plentiful.
 
 ## What To Try, in Order
 

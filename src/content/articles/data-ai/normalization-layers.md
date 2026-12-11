@@ -13,7 +13,7 @@ For a value z entering an activation, subtract a mean, divide by a standard devi
 | Depends on batch size | Yes | No |
 | Typical use | Convolutional image networks | Recurrent networks and transformers |
 
-Ioffe and Szegedy introduced batch normalization in 2015, describing the problem as shifting input distributions inside the network, and reported that it allows much higher learning rates, less careful initialization and some regularization. Ba, Kiros and Hinton introduced layer normalization in 2016 for cases where batch statistics are awkward. Why batch normalization helps so much is still debated.
+Batch normalization came first, in 2015, motivated by the inputs to each layer shifting as the earlier layers change. It allows much higher learning rates and less careful initialization, and it adds some regularization. Layer normalization followed in 2016 for cases where batch statistics are awkward. Why batch normalization helps so much is still debated.
 
 ## Larger Learning Rates
 
@@ -51,7 +51,7 @@ Batch norm's statistics are estimates from the batch, and with few examples they
 | 16 | 76.1% | 96.9% |
 | 64 | 99.0% | 98.7% |
 
-At batch 64 they tie. At 16, batch norm lost 21 points to layer norm. Small batches also mean fewer examples seen in 1,200 steps, which is why both fall, but batch norm falls much further. It is the main reason layer norm, or group norm for images, is used when batches are small, as with very large models.
+At batch 64 they tie. At 16, batch norm lost 21 points to layer norm. Small batches also mean fewer examples seen in 1,200 steps, which is why both fall, but batch norm falls much further. It is a main reason layer norm, or group norm for images, is used when batches are small, as with very large models.
 
 ## Train and Test Mode
 
