@@ -33,7 +33,7 @@ That limit makes the other directions slow. With the step held under 4.2 √ó 10‚Å
 
 The Hessian is built from the features, so rescaling the features changes it. We divided each of the four columns by its standard deviation and recomputed. The eigenvalues became 27.6, 2.0, 1.5 and 0.8, and the condition number fell from 175.5 to 34.2, a fivefold improvement.
 
-The step limit became 2 / 27.6 = 0.07 and every direction moves at a similar pace. [Scaling and Normalizing Features](/data-ai/scaling) is a cheap preprocessing step that makes the loss surface rounder.
+The step limit became 2 / 27.6 = 0.07, and the slow directions no longer lag nearly as far behind the fast one. [Scaling and Normalizing Features](/data-ai/scaling) is a cheap preprocessing step that makes the loss surface rounder.
 
 ## Using the Curvature
 
