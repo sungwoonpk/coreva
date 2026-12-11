@@ -10,14 +10,14 @@ The density of a point is the weighted sum of the K Gaussian densities. If we kn
 
 ## EM, Step by Step
 
-The expectation-maximization algorithm, in the form presented in Stanford’s CS229 notes, alternates:
+The expectation-maximization algorithm alternates two steps:
 
 - **E step**: for each point, compute the **responsibility** of each group, the probability that the point came from it given the current parameters, by Bayes’ rule from [Conditional Probability and Bayes’ Rule](/data-ai/conditional-bayes)
 - **M step**: re-estimate each group's weight, mean and covariance, weighting every point by its responsibility
 
-Repeat until the log-likelihood stops improving. Each full round never decreases the likelihood of the data, a fact CS229 proves with Jensen’s inequality. It converges to a local maximum, so as with k-means we restart from several starting points, often from a k-means solution.
+Repeat until the log-likelihood stops improving. No round ever decreases the likelihood of the data, which can be proved with Jensen’s inequality. It converges to a local maximum, so as with k-means we restart from several starting points, often from a k-means solution.
 
-K-means is the limiting case: if all covariances are equal, round and tiny and every responsibility is made 0 or 1, EM becomes k-means.
+K-means is a limiting case: give all groups equal weights and the same round covariance, and let it shrink toward zero. The responsibilities become 0 or 1, and EM turns into k-means.
 
 ## Fitting the Seller Segments
 
@@ -27,7 +27,7 @@ The recovered group weights were 0.352, 0.283, 0.205 and 0.160, against true wei
 
 ## Choosing the Number of Groups
 
-The likelihood always increases with K, as inertia does for k-means. A **penalized** score works instead: the **BIC**, which subtracts a charge for each parameter, 2 times the negative log-likelihood plus the number of parameters times ln n. Lower is better:
+The likelihood always increases with K, as inertia does for k-means. A **penalized** score works instead: the **BIC**, which is −2 times the log-likelihood plus a charge of ln n for each parameter. Lower is better:
 
 | Components K | Log-Likelihood | BIC |
 | --- | --- | --- |
@@ -52,9 +52,9 @@ The benefits show when groups overlap and differ in spread. We drew 1,000 points
 
 K-means cut the plane halfway between its two centers and ignored that one group is wider, mislabeling the wide group's edge.
 
-The mixture accounted for the spreads and the weights, found centers near the true ones, and was more than twice as close to the truth.
+The mixture accounted for the spreads and the weights, found centers near the true ones, and agreed with the truth more than twice as well.
 
-27 percent of the points had a top responsibility below 0.8. That is the model reporting honest uncertainty, as the best possible assignment is imperfect when the groups overlap, and the soft memberships carry that information into later steps, for example a seller who is 60 percent regular and 40 percent high volume.
+About 27 percent of the points had a top responsibility below 0.8. That is the model reporting honest uncertainty, as the best possible assignment is imperfect when the groups overlap, and the soft memberships carry that information into later steps, for example a seller who is 60 percent regular and 40 percent high volume.
 
 ## Pitfalls
 
@@ -66,7 +66,7 @@ The mixture accounted for the spreads and the weights, found centers near the tr
 
 ## Beyond Clustering
 
-EM is a general recipe for models with hidden variables: hidden Markov models in [Hidden Markov Models](/data-ai/hmms), topic models and semi-supervised learning with few labels and many unlabeled examples. The latent-variable idea comes back in [Variational Autoencoders](/data-ai/vaes) with the same E-and-M logic made approximate.
+EM is a general recipe for models with hidden variables, such as [Hidden Markov Models](/data-ai/hmms), topic models and semi-supervised learning with few labels and many unlabeled examples. The latent-variable idea comes back in [Variational Autoencoders](/data-ai/vaes) with the same E-and-M logic made approximate.
 
 ## Key Points
 

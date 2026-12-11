@@ -1,4 +1,4 @@
-> Clusters have no answer key, so evaluating them is harder than evaluating a classifier. **Internal** measures such as the silhouette judge how tight and separated the groups are, **external** measures such as the adjusted Rand index compare against known labels when they exist, and **stability** asks whether the groups reappear on resampled data. None is enough alone, and every one will say yes to clusters in pure noise.
+> Clusters have no answer key, so evaluating them is harder than evaluating a classifier. **Internal** measures such as the silhouette judge how tight and separated the groups are, **external** measures such as the adjusted Rand index compare against known labels when they exist, and **stability** asks whether the groups reappear on resampled data. None is enough alone, and the internal and stability checks can look good even on pure noise.
 
 A model that predicts has a target to be wrong about. A clustering has only the data, and the question of whether it found something real, or merely divided the space.
 
@@ -33,10 +33,10 @@ We clustered 900 simulated sellers from four true groups, and also 900 points sc
 | 6 | 0.554 | 0.82 | 0.377 | 0.64 | 0.84 |
 | 8 | 0.521 | 0.73 | 0.371 | 0.63 | 0.77 |
 
-On the real sellers, silhouette and stability both peak at k = 4, the true number, with an ARI of 0.96. Reassuring, and also instructive about the noise columns:
+On the real sellers, silhouette and stability both peak at k = 4, the true number, with an ARI of 0.96. That is reassuring, but the noise columns carry a warning:
 
 - **The silhouette of pure noise was 0.35 to 0.42**, values some rules of thumb would call a reasonable structure. The silhouette is a relative score: use it to compare ks on the same data, not as proof that clusters exist. A real structure of 0.65 is clearly higher, and the gap between data and noise is the informative number
-- **Stability of pure noise at k = 4 was 0.94**, almost as high as the real data. A square of uniform points splits into the same four quadrants every time. Stability shows a result is reproducible and not that it is meaningful
+- **Stability of pure noise at k = 4 was 0.94**, almost as high as the real data. A square of uniform points splits into the same four quadrants every time. Stability shows that a result is reproducible, not that it is meaningful
 
 ## A Checklist for Believing Clusters
 
@@ -51,13 +51,13 @@ On the real sellers, silhouette and stability both peak at k = 4, the true numbe
 
 - Picking k by the lowest inertia
 - Treating a silhouette above some threshold as proof
-- Clustering after unscaled features dominate the distance
+- Clustering unscaled features, so that the one with the largest units dominates the distance
 - Reading clusters in a two-dimensional projection as real, since a plot can invent or hide structure, as [Visualizing High-Dimensional Data](/data-ai/high-dim-visualization) shows
 - Believing a segment name without checking the members
 
 ## Key Points
 
-- Internal measures like the silhouette score tightness and separation, external ones like ARI compare with known labels, and stability checks reproducibility
+- Internal measures like the silhouette judge tightness and separation, external ones like ARI compare with known labels, and stability checks reproducibility
 - On four-group sellers, silhouette and stability peaked at the true k of 4
 - Pure noise scored a silhouette of 0.42 and a stability of 0.94 at k = 4, so a good score doesn't prove structure
 - Compare against a null, check several measures and judge clusters by whether they are useful
