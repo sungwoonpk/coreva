@@ -4,7 +4,7 @@ More parameters usually help, and more computation per token costs money. A mixt
 
 ## The Layer
 
-The router, a small network, scores the experts for each token and picks the top one or two. Only those run. The output is their weighted result. Shazeer and colleagues introduced sparsely gated layers of this kind, and Fedus, Zoph and Shazeer's Switch Transformer simplified routing to **one** expert per token and scaled to a trillion parameters.
+The router, a small network, scores the experts for each token and picks the top one or two. Only those run. The output is their weighted result. Sparsely gated layers of this kind date from 2017, and the Switch Transformer simplified routing to **one** expert per token and scaled to a trillion parameters.
 
 <figure class="diagram">
 <div class="flow">
@@ -28,7 +28,7 @@ We built a task made of eight clusters of inputs, each needing a different simpl
 | Experts, no balancing | 704 | 0.002, 0.001, 0.001 | 25, 25, 24, 13, 13, 0, 0, 0 percent |
 | Experts, with balancing | 704 | 0.015, 0.004, 0.062 | 13, 13, 13, 13, 12, 12, 12, 12 percent |
 
-The variance of the targets was 1.83. The mixture beat the small dense model by far, and even the large dense one, while doing the work of the small one per token. 
+The variance of the targets was 1.83. The unbalanced mixture beat the small dense model by far, and even the large dense one, while doing the work of the small one per token. 
 
 Without a balancing term, three of the eight experts were never chosen. With it, all were used evenly, and one seed did worse. At this toy scale, unused experts cost nothing. In large systems, they waste memory and overload the devices holding the popular ones.
 

@@ -4,9 +4,9 @@ Training a large model is expensive and can be done only once. A law that predic
 
 ## Power Laws
 
-Kaplan and colleagues found that loss falls as a power of model size, dataset size and compute, over many orders of magnitude, with trends such as L(N) proportional to N to the power −0.076 for parameters. A small exponent means each tenfold increase buys a steady, modest improvement.
+Early scaling studies found that loss falls as a power of model size, dataset size and compute, over many orders of magnitude, with trends such as L(N) proportional to N to the power −0.076 for parameters. A small exponent means each tenfold increase buys a steady, modest improvement.
 
-We saw a small version with a counting model on this site's text:
+We saw a small version with a counting model on this site's text, as it was when this page was written:
 
 | Training Tokens | Held-Out Perplexity |
 | --- | --- |
@@ -19,7 +19,7 @@ Each tripling of data cut the perplexity by a similar proportion, which is what 
 
 ## Compute-Optimal Training
 
-Hoffmann and colleagues, in the Chinchilla paper, trained over 400 models and concluded that large models were undertrained: for a compute budget, parameters and tokens should grow equally. Their 70 billion parameter model was trained on 1.4 trillion tokens, about **20 tokens per parameter**.
+The Chinchilla study trained over 400 models and concluded that large models were undertrained: for a compute budget, parameters and tokens should grow equally. Their 70 billion parameter model was trained on 1.4 trillion tokens, about **20 tokens per parameter**.
 
 They fitted a formula, L = E + A/N^α + B/D^β, and published E = 1.69, A = 406.4, B = 410.7, α = 0.34 and β = 0.28. We plugged it in for a budget the size of their Gopher comparison, using compute = 6 × N × D:
 
@@ -28,14 +28,14 @@ They fitted a formula, L = E + A/N^α + B/D^β, and published E = 1.69, A = 406.
 | Published, rounded | 30 billion | 2.8 trillion | about 91 |
 | Refit by a replication | 68 billion | 1.25 trillion | about 19 |
 
-The published formula does not give the paper's own 20 rule. A 2024 replication, by Besiroglu and colleagues, found that the rounded constants don't fit the data well and that the optimizer had stopped early, and their refit agrees with the paper's other methods, about 26 tokens per parameter by their estimate. The lesson reaches beyond this paper: **check a quoted formula before using it**.
+The published formula does not give the paper's own 20 rule. A 2024 replication found that the rounded constants don't fit the data well and that the optimizer had stopped early. Its refit gives about 68 billion parameters and 19 tokens per parameter at this budget, in line with the paper's own rule. The lesson reaches beyond this paper: **check a quoted formula before using it**.
 
 ## Caveats
 
 - **Data quality** matters, and the laws assume a given data mix
 - **Inference cost** changes the optimum: a smaller model trained longer is cheaper to serve
 - Fits come from a range of sizes, and extrapolating far beyond it is a guess
-- Loss is not capability: some abilities look sudden. Schaeffer and colleagues argue that many apparent "emergent abilities" come from the choice of metric, and smooth metrics show smooth gains
+- Loss is not capability: some abilities look sudden. Studies of apparent "emergent abilities" find that many come from the choice of metric, and smooth metrics show smooth gains
 - Data may run out before compute does
 
 ## Using Them
