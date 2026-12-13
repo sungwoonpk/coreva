@@ -24,7 +24,7 @@ A sale ends the process and pays the price. If the book is unsold after the last
 | Reward | A number received | The sale price or $8, otherwise 0 |
 | Discount γ | Weight on later rewards | 1 here, since all happens within weeks |
 
-The **Markov property** says the next state and reward depend only on the current state and action, not on how we got there. Sutton and Barto note that this is best seen as a requirement on the state: it must hold whatever matters about the past. If buyers' interest fell each week for reasons not captured by the week count, the state would need to include it.
+The **Markov property** says the next state and reward depend only on the current state and action, not on how we got there. This is best seen as a requirement on the state: it must hold whatever matters about the past. If buyers' interest fell each week for reasons not captured by the week count, the state would need to include it.
 
 <figure class="diagram">
 <div class="flow">
@@ -80,7 +80,7 @@ A smaller γ makes money later worth less, so the policy takes sales sooner. γ 
 
 ## Setting the Reward
 
-The agent maximizes the reward it is given, not what we meant. A team at DeepMind calls this **specification gaming** and collects examples, such as a boat race agent that circled to collect bonus targets instead of finishing. Reward what you want achieved, and check behavior, not just the score.
+The agent maximizes the reward it is given, not what we meant. This is called **specification gaming**. A well-known example is a boat race agent that circled to collect bonus targets instead of finishing. Reward what you want achieved, and check behavior, not just the score.
 
 ## Where This Goes
 

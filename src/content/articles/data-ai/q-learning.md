@@ -36,7 +36,7 @@ The states near the deadline are visited rarely. In one run, week 8 was seen 100
 | SARSA | −27.1 | 17 steps | The top row, far from the edge |
 | Q-learning | −50.0 | 13 steps | Along the cliff edge |
 
-Q-learning learned the shortest path, which is optimal for an agent that never explores. While it explores, it sometimes steps off. SARSA learned a longer, safer route that accounts for its own random moves, and earned more while learning. Reducing ε would bring them together, as the book notes.
+Q-learning learned the shortest path, which is optimal for an agent that never explores. While it explores, it sometimes steps off. SARSA learned a longer, safer route that accounts for its own random moves, and earned more while learning. Shrinking ε over time would bring the two together.
 
 ## Maximization Bias
 
