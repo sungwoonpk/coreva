@@ -4,7 +4,7 @@
 
 ## Learning From Your Own Work
 
-Zelikman and colleagues' **STaR** loop: have the model write reasoning for many questions, keep the chains that reach the right answer, fine-tune on them and repeat. For questions it gets wrong, give the right answer and ask for a rationale that leads to it.
+The **STaR** loop: have the model write reasoning for many questions, keep the chains that reach the right answer, fine-tune on them and repeat. For questions it gets wrong, give the right answer and ask for a rationale that leads to it.
 
 ## Rewarding the Result or the Steps
 
@@ -13,11 +13,11 @@ Zelikman and colleagues' **STaR** loop: have the model write reasoning for many 
 | Outcome | The final answer | Cheap where answers can be checked |
 | Process | Each step | Costly labels, finer signal |
 
-Lightman and colleagues compared them on the MATH dataset and found process supervision significantly better, with a process-trained reward model solving 78 percent of a representative subset.
+In one careful comparison on the MATH dataset, process supervision was significantly better, with a process-trained reward model solving 78 percent of a representative subset.
 
 ## Reinforcement Learning With Verifiable Rewards
 
-The DeepSeek-R1 report trains reasoning with reinforcement learning where the reward comes from rules that check correctness, using a method called GRPO that compares a group of sampled answers to each other, and reports behaviors like self-checking arising during training. It needs problems whose answers can be verified automatically: math with a known result, code with tests.
+DeepSeek-R1 trained reasoning with reinforcement learning where the reward comes from rules that check correctness, using a method called GRPO that compares a group of sampled answers to each other. Behaviors like self-checking were reported to arise during training. It needs problems whose answers can be verified automatically: math with a known result, code with tests.
 
 ## The Checker Sets the Limit
 
