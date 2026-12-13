@@ -10,7 +10,7 @@ With a penalty β on divergence from a reference model, the optimal policy is th
 
 where σ is the sigmoid. It is ordinary supervised training on pairs.
 
-Rafailov and colleagues introduced it in 2023, calling RLHF complex and often unstable.
+DPO was introduced in 2023 as a simpler alternative to RLHF, which is complex and often unstable.
 
 ## Does It Match?
 

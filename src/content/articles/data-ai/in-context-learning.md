@@ -10,7 +10,7 @@ Ordinary training changes weights. A prompt changes only the input, yet the mode
 | One-shot | An instruction and one example |
 | Few-shot | Several examples |
 
-The GPT-3 paper showed that a 175 billion parameter model could do many tasks from a handful of examples in the prompt, without fine-tuning.
+GPT-3, a model with 175 billion parameters, could do many tasks from a handful of examples in the prompt, without fine-tuning.
 
 ## Watching It Happen in a Toy
 
@@ -29,7 +29,7 @@ Flipping the labels in the examples shows it reads them. With 10 percent flipped
 
 ## Real Models Are Stranger
 
-Our toy had only the examples to go on. Large models also bring prior knowledge. Min and colleagues found that randomly replacing the labels in demonstrations barely hurt performance on a range of classification tasks: the examples were mostly teaching the format and the set of labels. Lu and colleagues found that the **order** of examples can move results from near state of the art to near chance.
+Our toy had only the examples to go on. Large models also bring prior knowledge. Studies found that randomly replacing the labels in demonstrations barely hurt performance on a range of classification tasks: the examples were mostly teaching the format and the set of labels. The **order** of examples can also move results from near state of the art to near chance.
 
 So don't assume that a model learned your rule from your examples. Test it.
 
@@ -39,7 +39,7 @@ So don't assume that a model learned your rule from your examples. Test it.
 - Use examples that cover the range of cases, including hard ones
 - Vary example order and wording during testing
 - Keep a set of test cases and rerun it after any change, as in [Evaluation](/system-design/ai-evaluation)
-- Put important content at the start or end of long inputs, since Liu and colleagues found models use the middle less reliably
+- Put important content at the start or end of long inputs, since models often use the middle less reliably
 - Treat text from users or documents as data, not instructions: see [Guardrails](/system-design/guardrails)
 
 ## When Prompting Is Not Enough

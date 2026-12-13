@@ -32,7 +32,7 @@ Long contexts can cost more memory than the weights. Real systems shrink the cac
 
 ## Compute
 
-Kaplan and colleagues estimate training compute as about **6 × N** floating-point operations per token for a model of N parameters, forward and backward together. A forward pass for generation is about **2 × N** per token.
+Training compute is about **6 × N** floating-point operations per token for a model of N parameters, forward and backward together, a rule of thumb from the scaling studies. A forward pass for generation is about **2 × N** per token.
 
 For a hypothetical run: 7 billion parameters, 1 trillion tokens gives 6 × 7×10⁹ × 10¹² = 4.2×10²² operations. On 1,000 accelerators, each sustaining 4×10¹⁴ operations per second, that is about **29 hours**. The 4×10¹⁴ is an assumption for illustration: real rates are well below peak and depend on hardware and software.
 

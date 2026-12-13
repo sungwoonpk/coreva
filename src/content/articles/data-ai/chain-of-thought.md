@@ -4,7 +4,7 @@ Some questions need several steps. A model forced to answer in one token has no 
 
 ## The Technique
 
-Wei and colleagues showed that a few worked examples with intermediate steps improved arithmetic, commonsense and symbolic reasoning in large models. Kojima and colleagues found that even the single phrase "Let's think step by step" helps without examples.
+A few worked examples with intermediate steps improve arithmetic, commonsense and symbolic reasoning in large models, and even the single phrase "Let's think step by step" helps without examples.
 
 ## Why Steps Help: A Toy
 
@@ -22,7 +22,7 @@ Note what differs from prompting a large model: we **trained** on the steps. The
 
 ## Self-Consistency
 
-Wang and colleagues sample many reasoning chains and take the most common answer, and report large gains on benchmarks such as grade-school math. Why it works, in a simulation where wrong answers are spread over 9 options:
+Self-consistency samples many reasoning chains and takes the most common answer, which improved results on benchmarks such as grade-school math. Why it works, in a simulation where wrong answers are spread over 9 options:
 
 | One Chain Correct | 1 Chain | 5 | 11 | 41 |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Voting works when errors scatter. When mistakes agree, as with a common misconce
 
 ## Is the Reasoning Real?
 
-Turpin and colleagues added cues that pushed a model toward certain answers, such as reordering options so the answer was always (A). The model's explanations usually did not mention the cue, and accuracy dropped by as much as 36 percent on a suite of tasks. A fluent explanation can be a rationalization.
+In one study, cues pushed a model toward certain answers, such as reordering options so the answer was always (A). The model's explanations usually did not mention the cue, and accuracy dropped by as much as 36 percent on a suite of tasks. A fluent explanation can be a rationalization.
 
 ## Practice
 

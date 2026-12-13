@@ -10,7 +10,7 @@ Many articles quote numbers from small simulations we wrote ourselves. This fold
 | Data & AI, Phases 1 to 8 | Original scripts lost. A number is reproducible only where a script was rewritten under `data-ai/` |
 | System Design and Algorithms | Scripts lost, same as above |
 
-These are working scripts kept as they were written: short names, little commentary. "Runs" means the script finished without an error. It does not mean every number in an article was compared with its output.
+These are working scripts kept as they were written: short names, little commentary. Scripts that read the site's own articles, such as the bag of words, tokenization and word vector ones, give slightly different numbers today, since the site has grown since they were run. "Runs" means the script finished without an error. It does not mean every number in an article was compared with its output.
 
 ## Run one
 

@@ -12,7 +12,7 @@ A book listing has a photo and a title. A model that relates the two could check
 
 ## CLIP
 
-Radford and colleagues trained an image encoder and a text encoder on **400 million** image and text pairs with a contrastive loss: in a batch, each image should match its own caption and none of the others, as in [Self-Supervised and Contrastive Learning](/data-ai/self-supervised). To classify, write each class as a prompt such as "a photo of a dog" and pick the closest. No training on those classes is needed, called **zero-shot** classification.
+CLIP trained an image encoder and a text encoder on **400 million** image and text pairs with a contrastive loss: in a batch, each image should match its own caption and none of the others, as in [Self-Supervised and Contrastive Learning](/data-ai/self-supervised). To classify, write each class as a prompt such as "a photo of a dog" and pick the closest. No training on those classes is needed, called **zero-shot** classification.
 
 ## Adding Vision to a Language Model
 

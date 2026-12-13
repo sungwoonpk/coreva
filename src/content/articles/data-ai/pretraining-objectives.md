@@ -18,7 +18,7 @@ One sentence of 6 words gives 5 training targets, all computed in one pass with 
 
 ## Fill in the Blank
 
-BERT, from Devlin and colleagues, picks 15 percent of the token positions. For each chosen position, 80 percent of the time the token is replaced by a special mask, 10 percent by a random token and 10 percent left unchanged, and the model predicts the original. Because attention looks both ways, context on the right helps as much as on the left.
+BERT picks 15 percent of the token positions. For each chosen position, 80 percent of the time the token is replaced by a special mask, 10 percent by a random token and 10 percent left unchanged, and the model predicts the original. Because attention looks both ways, context on the right helps as much as on the left.
 
 How much does the right context add? We tested counting models on this site's text: guessing a hidden word from the word before, or from the words on both sides:
 

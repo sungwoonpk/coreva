@@ -14,13 +14,13 @@ Each device holds a copy of the model and a slice of the batch, computes gradien
 | Pipeline parallelism | Layers, in stages | Idle time unless batches overlap |
 | ZeRO or sharded data parallel | Optimizer state, gradients and weights across data-parallel devices | Extra communication to gather |
 
-Rajbhandari and colleagues' ZeRO observed that data parallelism wastes memory by replicating everything. Splitting optimizer states reduces memory by about 4 times, adding gradients about 8 times and adding parameters by the number of devices. Shoeybi and colleagues' Megatron work made tensor parallelism practical for transformers. Large runs combine several.
+ZeRO starts from the observation that data parallelism wastes memory by replicating everything. Splitting optimizer states reduces memory by about 4 times, adding gradients about 8 times and adding parameters by the number of devices. The Megatron work made tensor parallelism practical for transformers. Large runs combine several.
 
 ## Lower Precision
 
 16-bit numbers halve memory and speed up arithmetic on modern hardware, but their range is narrow. In our check, 31 percent of gradient values spread between 10⁻¹⁰ and 10⁻² rounded to **zero** in 16-bit floating point.
 
-**Loss scaling**, from Micikevicius and colleagues, multiplies the loss by a large factor before the backward pass and divides afterward:
+**Loss scaling** multiplies the loss by a large factor before the backward pass and divides afterward:
 
 | Scale | Values Rounding to Zero | Values Overflowing |
 | --- | --- | --- |

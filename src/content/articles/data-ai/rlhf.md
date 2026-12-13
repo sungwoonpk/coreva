@@ -17,7 +17,7 @@ It is easier to say which of two answers is better than to write the best answer
 
 The reward model gives a score per answer. Pairs are fit with a Bradley-Terry model: the chance one answer is preferred rises with the score difference, a logistic form like [Logistic Regression](/data-ai/logistic-regression). The policy step usually uses PPO from [Actor-Critic Methods and PPO](/data-ai/actor-critic), with a penalty on the divergence from the starting model, measured with [Cross-Entropy and KL Divergence](/data-ai/cross-entropy-kl).
 
-Ouyang and colleagues' InstructGPT paper reports that people preferred outputs from a 1.3 billion parameter model trained this way over those of the 175 billion parameter GPT-3. Stiennon and colleagues showed large gains for summarization.
+With InstructGPT, people preferred outputs from a 1.3 billion parameter model trained this way over those of the 175 billion parameter GPT-3, and earlier work showed large gains for summarization.
 
 ## Optimizing an Imperfect Reward
 
@@ -34,7 +34,7 @@ Then we let the policy chase that reward harder and harder:
 | 4 | 8.27 | 7.22 | 1.01 | 2.55, 1.20 |
 | 16 | 9.89 | 7.50 | 0.67 | 2.87, 1.51 |
 
-The reward model's score only rises. The true value rises, peaks and **falls**, while the answers grow long and flattering. This is Goodhart's law. Gao, Schulman and Hilton measured such curves and found they depend on how large the reward model is and how it is optimized. The divergence penalty is the main brake, and its strength has to be chosen with a separate check.
+The reward model's score only rises. The true value rises, peaks and **falls**, while the answers grow long and flattering. This is Goodhart's law. Measurements of such curves on real models find that they depend on how large the reward model is and how it is optimized. The divergence penalty is the main brake, and its strength has to be chosen with a separate check.
 
 ## What Can Go Wrong
 

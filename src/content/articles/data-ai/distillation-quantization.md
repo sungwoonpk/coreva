@@ -4,7 +4,7 @@ A model that is accurate and too big for a phone or a budget has not solved the 
 
 ## Distillation
 
-Hinton, Vinyals and Dean's idea: train the student on the teacher's **probabilities**, softened by a **temperature**, which carry more information than a single right answer. We trained a teacher with 33,795 weights on a spiral task, then students with 371, averaged over five runs:
+The core idea: train the student on the teacher's **probabilities**, softened by a **temperature**, which carry more information than a single right answer. We trained a teacher with 33,795 weights on a spiral task, then students with 371, averaged over five runs:
 
 | Student Training Data | Test Accuracy | Worst Run |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Quantization maps numbers to a few integers using a **scale**. We quantized a tr
 
 ## Outliers
 
-One enormous value forces a coarse scale on all the others. We made one weight 40 times larger than the rest: with one scale per matrix, 8-bit accuracy fell to 88.0 percent, and per unit it stayed at 99.3. Dettmers and colleagues found that a few large-valued features dominate transformer computations and handle them separately in their method, LLM.int8().
+One enormous value forces a coarse scale on all the others. We made one weight 40 times larger than the rest: with one scale per matrix, 8-bit accuracy fell to 88.0 percent, and per unit it stayed at 99.3. In large transformers a few large-valued features dominate the computation, and the LLM.int8() method handles them separately.
 
 ## Choices
 

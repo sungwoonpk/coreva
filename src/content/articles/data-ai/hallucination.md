@@ -8,7 +8,7 @@ A wrong answer from a model looks exactly like a right one: same confidence, sam
 - Rare facts have little evidence
 - Training and evaluation often reward an answer over an admission of ignorance
 
-Kalai and colleagues argue that hallucinations come from the statistics of the training and grading setup. Among their results: for facts with no pattern to infer, such as birthdays, a base model's error rate should be at least about the share of training facts that appear **only once**. If 20 percent of birthdays appear once, expect at least that much error on them.
+A statistical argument ties hallucination to the training and grading setup. For facts with no pattern to infer, such as birthdays, a base model's error rate should be at least about the share of training facts that appear **only once**. If 20 percent of birthdays appear once, expect at least that much error on them.
 
 ## Facts Seen Once
 
@@ -33,7 +33,7 @@ If a wrong answer costs nothing, guessing always helps. With a penalty, there is
 | 3 | 75% |
 | 9 | 90% |
 
-Scoring that treats "I don't know" as simply wrong teaches a system to guess. The authors above argue for changing how common evaluations grade.
+Scoring that treats "I don't know" as simply wrong teaches a system to guess. Changing how common evaluations grade, so that abstaining is not simply wrong, would reduce the pressure to guess.
 
 ## Ways to Reduce It
 

@@ -12,7 +12,7 @@ Much of a model's character comes from its data: what it knows, how it writes an
 | Reference and forums | Facts and question formats | Errors, bias |
 | Synthetic text | Targeted | Can inherit a model's mistakes |
 
-Gao and colleagues' The Pile combined 22 sources into 825 GiB of English text, arguing that diversity helps. The FineWeb authors built a 15-trillion-token web dataset and documented how each filtering and deduplication step affected the resulting models, and found a filtered "educational" subset did much better on knowledge benchmarks.
+The Pile combined 22 sources into 825 GiB of English text, on the argument that diversity helps. FineWeb, a 15-trillion-token web dataset, came with a record of how each filtering and deduplication step affected the resulting models, and its filtered "educational" subset did much better on knowledge benchmarks.
 
 ## Filtering
 
@@ -20,9 +20,9 @@ Typical steps: extract text from web pages, keep chosen languages, drop pages th
 
 ## Deduplication
 
-Web data repeats itself. Lee and colleagues found a single 61-word sentence repeated over 60,000 times in one common dataset, and showed that removing duplicates made models emit memorized text ten times less often, with no worse perplexity.
+Web data repeats itself. In one common web dataset, a single 61-word sentence appeared over 60,000 times. Removing duplicates made models emit memorized text about ten times less often, with no worse perplexity.
 
-**Exact** matching misses near copies. **MinHash** estimates how many short word runs two documents share, so near copies can be found without comparing every pair. We injected 300 modified copies of paragraphs from this site into 9,185 paragraphs:
+**Exact** matching misses near copies. **MinHash** estimates how many short word runs two documents share, so near copies can be found without comparing every pair. We injected 300 modified copies of paragraphs from this site, as it was when this page was written, into 9,185 paragraphs:
 
 | Share of Words Changed | Caught by Exact Match | Caught by MinHash |
 | --- | --- | --- |
