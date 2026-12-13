@@ -22,7 +22,7 @@ Three lessons. The pretrained model **knew** every sum but usually did not say s
 
 ## Instruction Tuning
 
-Wei and colleagues' FLAN fine-tuned a 137 billion parameter model on over 60 tasks phrased as instructions and found it outperformed the original on unseen task types, beating the zero-shot 175 billion parameter GPT-3 on 20 of 25 datasets. Variety of tasks, scale and natural phrasing all mattered.
+FLAN fine-tuned a 137 billion parameter model on over 60 tasks phrased as instructions and found it outperformed the original on unseen task types, beating the zero-shot 175 billion parameter GPT-3 on 20 of 25 datasets. Variety of tasks, scale and natural phrasing all mattered.
 
 ## Data Is the Product
 
