@@ -23,11 +23,11 @@ They end about equal, and the critic was slower at the start, while it was still
 
 ## Bias, Variance and GAE
 
-Full returns are unbiased and noisy. One-step TD is less noisy and biased by the critic's mistakes. **Generalized advantage estimation**, by Schulman and colleagues, blends them with a parameter λ, from one-step at 0 to full return at 1.
+Full returns are unbiased and noisy. One-step TD is less noisy and biased by the critic's mistakes. **Generalized advantage estimation** blends them with a parameter λ, from one-step at 0 to full return at 1.
 
 ## Reusing Data, Safely
 
-Collecting experience is expensive, so we want several gradient steps per batch. The risk is that repeated steps move the policy far from the one that generated the data. **PPO**, by Schulman and colleagues in 2017, clips the ratio of new to old action probability inside the objective, to a band such as 0.8 to 1.2, removing the incentive to move further. Its authors present it as simpler than the earlier trust region method TRPO.
+Collecting experience is expensive, so we want several gradient steps per batch. The risk is that repeated steps move the policy far from the one that generated the data. **PPO** clips the ratio of new to old action probability inside the objective, to a band such as 0.8 to 1.2, removing the incentive to move further. It is simpler than the earlier trust region method TRPO.
 
 We collected batches of 64 episodes and took K gradient steps per batch, 40 batches, 20 seeds:
 

@@ -4,13 +4,13 @@
 
 ## Why It Can Blow Up
 
-Sutton and Barto call the dangerous combination the **deadly triad**:
+The dangerous combination is called the **deadly triad**:
 
 - **Function approximation**: the same weights serve many states
 - **Bootstrapping**: targets built from the model's own estimates
 - **Off-policy training**: data from a different behavior than the one being learned
 
-Any two can be stable, and all three together may diverge. Baird's counterexample shows it with just seven states and linear values, all rewards zero, so the true values are 0. We reproduced it with the book's setup:
+Any two together are manageable, and all three may diverge. Baird's counterexample shows it with just seven states and linear values, all rewards zero, so the true values are 0. We reproduced it with the book's setup:
 
 | Update | Weight Size at Start | After 100 | After 1,000 |
 | --- | --- | --- | --- |
@@ -22,12 +22,12 @@ The same features and rule diverge or not depending only on which states get upd
 
 ## DQN
 
-Mnih and colleagues' deep Q-network learned to play Atari games from pixels with one architecture and algorithm, beating a human expert on three of the seven games in the first paper. Two ideas stabilize it:
+The deep Q-network, or DQN, learned to play Atari games from pixels with one architecture and algorithm, and in its first version beat a human expert on three of seven games. Two ideas stabilize it:
 
 - **Experience replay**: store transitions and train on random batches, breaking the correlation between consecutive steps
 - **Target network**: compute targets from an older copy of the network, updated now and then, so the target holds still
 
-Later work adds double Q-learning, which reduces overestimation, prioritized replay and other pieces, and the Rainbow paper combines them.
+Later work adds double Q-learning, which reduces overestimation, prioritized replay and other pieces, and Rainbow combines them.
 
 ## Our Cart-Pole Test
 
@@ -47,7 +47,7 @@ Replay's benefit did not appear in this small task, where the "without" version 
 
 ## Reproducibility
 
-Henderson and colleagues' study found that variation from seeds and implementation details can be as large as the differences between algorithms, and call for reporting many runs. Our table is a small example of why.
+Variation from seeds and implementation details can be as large as the differences between algorithms, so report many runs. Our table is a small example of why.
 
 ## Beyond Games
 

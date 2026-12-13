@@ -8,7 +8,7 @@ Start with a guess, here 0 for every state, and update every state:
 
 V(s) ← max over actions of [expected reward + γ × V(next state)]
 
-Repeat until the largest change is tiny. Sutton and Barto describe it as turning the Bellman optimality equation into an update rule.
+Repeat until the largest change is tiny. It is the Bellman optimality equation turned into an update rule.
 
 On our pricing problem, starting from 0:
 
@@ -44,7 +44,7 @@ Three rounds, each at least as good as the last. Policy improvement never makes 
 
 We solved a 20×20 grid with a goal in a corner, γ = 0.95 and moves that slip sideways with probability 0.2. Value iteration needed **97 sweeps** for the largest change to fall below one millionth. The greedy policy was already optimal after **38**.
 
-So if only the policy matters, stop when it stops changing for a while, and don't chase decimals. Truncating evaluation to a few sweeps inside policy iteration, which Sutton and Barto describe, gives a family between the two methods.
+So if only the policy matters, stop when it stops changing for a while, and don't chase decimals. Truncating evaluation to a few sweeps inside policy iteration, called modified policy iteration, gives a family between the two methods.
 
 ## Which to Use
 
@@ -57,7 +57,7 @@ So if only the policy matters, stop when it stops changing for a while, and don'
 ## Limits
 
 - Both need the **model**: transition probabilities and rewards. Often we don't have them, and [Q-Learning](/data-ai/q-learning) learns from experience instead
-- Cost grows with the number of states, and states multiply with each variable, the **curse of dimensionality**. Sutton and Barto note that DP is nonetheless polynomial in the number of states and actions, and handles millions of states
+- Cost grows with the number of states, and states multiply with each variable, the **curse of dimensionality**. Dynamic programming is nonetheless polynomial in the number of states and actions, and handles millions of states
 - With large or continuous states, values must be approximated, which [Deep Reinforcement Learning](/data-ai/deep-rl) does
 - Planning with a wrong model gives a confident wrong policy
 

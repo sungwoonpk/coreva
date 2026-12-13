@@ -14,7 +14,7 @@ After an episode, for each step with state s, action a and return G from there:
 
 For a softmax, the gradient of log π with respect to the scores is 1 for the chosen action minus the probability, and minus the probability for the others. High return pushes the chosen action up, low return down. This is **REINFORCE**.
 
-The **policy gradient theorem**, in Sutton and Barto's treatment, justifies it: the expected gradient doesn't need to know how the policy changes which states are visited.
+The **policy gradient theorem** justifies it: the expected gradient doesn't need to know how the policy changes which states are visited.
 
 ## The Baseline
 
@@ -44,7 +44,7 @@ With the baseline, both the average and the worst run improve. Without it, one r
 
 - **Continuous actions**, such as a price on a continuous range or a motor command: output the mean and spread of a distribution
 - **Stochastic policies** where randomness is useful
-- **Smooth changes**: small parameter changes give small policy changes, which Sutton and Barto note brings stronger convergence guarantees than ε-greedy value methods
+- **Smooth changes**: small parameter changes give small policy changes, which gives stronger convergence guarantees than ε-greedy value methods
 
 ## The Costs
 
