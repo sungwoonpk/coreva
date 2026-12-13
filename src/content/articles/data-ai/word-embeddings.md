@@ -11,7 +11,7 @@ The idea is old: words that appear in similar contexts have related meanings. Tw
 
 ## Our Vectors
 
-We built vectors by the second route from this site's 477 articles: 3,832 words seen at least 10 times, co-occurrence within 4 words, then SVD to 100 numbers per word. No labels and no pretrained model. The nearest neighbors by cosine similarity:
+We built vectors by the second route from the 477 articles this site had when this page was written: 3,832 words seen at least 10 times, co-occurrence within 4 words, then SVD to 100 numbers per word. No labels and no pretrained model. The nearest neighbors by cosine similarity:
 
 | Word | Nearest Neighbors |
 | --- | --- |

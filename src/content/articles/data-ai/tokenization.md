@@ -4,11 +4,11 @@ Everything a language model does happens on tokens. Their choice affects the voc
 
 ## The Problem With Words
 
-We split 80 percent of this site's articles into words and tested on the rest. Of 113,002 test words, 1.30 percent had never appeared in training, 841 distinct ones. A word-level model has no way to handle them except an "unknown" token.
+We split 80 percent of the site's articles at the time of writing into words and tested on the rest. Of 113,002 test words, 1.30 percent had never appeared in training, 841 distinct ones. A word-level model has no way to handle them except an "unknown" token.
 
 ## Byte Pair Encoding
 
-Sennrich, Haddow and Birch adapted this compression idea for translation:
+Byte pair encoding began as a compression method, and was adapted for translation:
 
 1. Start with each word as a string of characters plus an end-of-word mark
 2. Count all adjacent pairs of symbols
@@ -48,7 +48,7 @@ Unseen words still tokenize, since in the worst case they fall back to character
 
 - **Byte-level** BPE starts from the 256 possible bytes, so any text in any script can be encoded. An emoji is 4 bytes and a Korean syllable 3, which means non-Latin text often takes more tokens, and costs more, than English
 - **WordPiece** chooses merges by likelihood rather than raw count, used by BERT
-- **SentencePiece**, by Kudo and Richardson, trains directly on raw text, including spaces, which suits languages written without spaces between words
+- **SentencePiece** trains directly on raw text, including spaces, which suits languages written without spaces between words
 - **Special tokens** mark the start, end and roles in a conversation
 
 ## Effects You Will Meet

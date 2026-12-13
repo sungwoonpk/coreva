@@ -6,7 +6,7 @@ A model needs numbers, and a text is a string. The oldest answer is to count wor
 
 Build a vocabulary of all words. Each document becomes a long vector with one position per word, holding its count. Most positions are zero, so the vector is **sparse**. The order is thrown away: "the buyer cheated the seller" and "the seller cheated the buyer" have identical bags.
 
-We tried this on a real collection: 477 articles of this site, 675,596 words and 12,547 distinct words or punctuation marks.
+We tried this on a real collection: the 477 articles this site had when this page was written, with 675,596 words and 12,547 distinct words or punctuation marks.
 
 ## Not All Words Are Equal
 
