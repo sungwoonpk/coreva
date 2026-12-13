@@ -15,7 +15,7 @@ For a weight matrix W of size d × k, keep it frozen and learn W + A·B, where A
 <figcaption>Two thin matrices carry the adaptation</figcaption>
 </figure>
 
-Hu and colleagues report that compared with full fine-tuning of GPT-3 175B, LoRA can reduce the trainable parameters by 10,000 times, with similar or better quality on their tasks.
+On GPT-3 175B, LoRA was reported to cut the trainable parameters by 10,000 times compared with full fine-tuning, with similar or better quality on the tasks tested.
 
 ## A Test
 
@@ -36,7 +36,7 @@ LoRA matched or beat full fine-tuning with a small fraction of the trained weigh
 
 - **Adapters**: small layers inserted between existing ones
 - **Prompt and prefix tuning**: learn a few input vectors
-- **QLoRA**: Dettmers and colleagues run the frozen model in 4-bit and train LoRA weights, fine-tuning a 65 billion parameter model on one 48 GB graphics card
+- **QLoRA**: run the frozen model in 4-bit and train LoRA weights, which made fine-tuning a 65 billion parameter model on one 48 GB graphics card possible
 - **Merging**: A·B can be added into W after training, so inference is no slower
 
 ## When It Falls Short
