@@ -31,7 +31,7 @@ At temperature 2 the words rarely repeat and the text stops making sense: "other
 
 ## Why Greedy Fails
 
-Holtzman and colleagues showed that maximizing probability, with greedy or beam search, leads large language models into bland and repetitive text, and proposed nucleus sampling, which cuts off the unreliable tail while keeping the choice among plausible words.
+Maximizing probability, with greedy or beam search, leads large language models into bland and repetitive text. Nucleus sampling cuts off the unreliable tail while keeping the choice among plausible words.
 
 ## Choosing
 

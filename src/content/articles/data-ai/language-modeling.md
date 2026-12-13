@@ -1,4 +1,4 @@
-> A **language model** assigns a probability to each next token given the ones before. Multiplying them gives the probability of a text, and **perplexity** turns that into a score: how many equally likely choices the model is effectively choosing among. Counting n-grams works only with smoothing, which is why neural models took over.
+> A **language model** assigns a probability to each next token given the ones before. Multiplying them gives the probability of a text, and **perplexity** turns that into a score: how many equally likely choices the model is effectively choosing among. Counting n-grams works only with smoothing, and it shares nothing between similar histories, which is why neural models took over.
 
 Predicting the next word sounds modest. A model that does it well must know grammar, facts and some reasoning, which is why this one task underlies today's large models.
 
@@ -12,7 +12,7 @@ For a test text of N tokens, the perplexity is exp of the average negative log p
 
 ## Zero Counts
 
-We trained on 606,320 words of this site's articles and tested on 69,276:
+We trained on 606,320 words of this site's articles, as they were when this page was written, and tested on 69,276:
 
 | n | No Smoothing | Add 0.1 to Every Count | Interpolated |
 | --- | --- | --- | --- |
