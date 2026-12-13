@@ -11,7 +11,7 @@ A leaderboard looks precise. It is a noisy measurement of one thing under one se
 | Broad suites | HELM, 16 scenarios with 7 metrics each | Accuracy plus calibration, robustness, bias, toxicity and efficiency |
 | Human preference | Chatbot Arena | Which of two answers people prefer |
 
-TruthfulQA's authors found the best model of the time truthful on 58 percent of questions, against 94 percent for people, and that larger models were generally less truthful. HELM's authors argue for reporting many metrics, so tradeoffs show. Chatbot Arena turns pairwise votes into ratings with a Bradley-Terry model, the logistic form used in [Reinforcement Learning from Human Feedback](/data-ai/rlhf).
+On TruthfulQA, the best model of the time was truthful on 58 percent of questions, against 94 percent for people, and larger models were generally less truthful. HELM reports many metrics, so tradeoffs show. Chatbot Arena turns pairwise votes into ratings with a Bradley-Terry model, the logistic form used in [Reinforcement Learning from Human Feedback](/data-ai/rlhf).
 
 ## Noise
 
