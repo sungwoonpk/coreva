@@ -45,7 +45,7 @@ We retrained the model on 30 bootstrap resamples of the training data. Their err
 
 The rank order of importances agreed closely: the average rank correlation between pairs of models was 0.98, and the lowest was 0.95. New edition was always first and age always second. Importance of the small inputs moved around more, such as list price between ranks 9 and 11.
 
-Fisher, Rudin and Dominici turn this into a method, **model class reliance**, which reports the range of an input's importance across all models in a class that perform well. A narrow range, like ours for the top inputs, is a sign the ranking reflects the data and not the luck of one training run.
+**Model class reliance** turns this into a method: it reports the range of an input's importance across all models in a class that perform well. A narrow range, like ours for the top inputs, is a sign the ranking reflects the data and not the luck of one training run.
 
 ## Partial Dependence and ICE
 

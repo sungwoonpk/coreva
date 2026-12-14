@@ -6,9 +6,7 @@ The last three pages gave tools that produce neat output: ranked bars, contribut
 
 An explanation is **faithful** if it reflects what the model really does, and **plausible** if it looks sensible to a person. They are different. A bar chart that puts "age" and "new edition" at the top looks plausible for any price model, including one that doesn't use them.
 
-Adebayo and colleagues tested this for saliency maps, which highlight the pixels an image classifier supposedly used.
-
-In their words, reliance solely on visual assessment can be misleading. They found that some existing saliency methods are independent both of the model and of the data generating process, so they would give the same pictures for a model with randomized weights. Such methods are inadequate for tasks that are sensitive to the model or the data. They proposed sanity checks, such as randomizing the model's parameters and confirming that the explanation changes.
+This was tested for saliency maps, which highlight the pixels an image classifier supposedly used. Judging them by eye can be misleading: some saliency methods turned out to be independent both of the model and of the data generating process, so they give the same pictures for a model with randomized weights. Such methods are inadequate for tasks that are sensitive to the model or the data. The proposed remedy is a sanity check, such as randomizing the model's parameters and confirming that the explanation changes.
 
 The same test can be run for any explanation: break the model on purpose, then see whether the explanation notices. An explanation that cannot distinguish a trained model from a broken one tells you about the data or the method, not the model.
 
@@ -24,9 +22,7 @@ We trained one price model with the book's age and another with a noisy measure 
 
 ## Explanations Can Be Manipulated
 
-LIME and SHAP work by querying the model on artificial inputs made by perturbing real ones. Slack, Hilgard, Jia, Singh and Lakkaraju pointed out that this can be exploited.
-
-They wrote that post hoc explanation techniques relying on input perturbations are not reliable, and proposed a scaffolding technique that hides the biases of any given classifier. A scaffolded classifier's explanations look innocuous while its predictions remain biased, and they showed it on real datasets including COMPAS.
+LIME and SHAP work by querying the model on artificial inputs made by perturbing real ones. Researchers have shown that this can be exploited: post hoc explanation techniques that rely on input perturbations are not reliable, and a scaffolding technique can hide the biases of any given classifier. A scaffolded classifier's explanations look innocuous while its predictions remain biased, which was demonstrated on real datasets including COMPAS.
 
 The trick is that perturbed inputs look different from real ones.
 
@@ -47,7 +43,7 @@ Checks that don't depend on perturbation help: look at the model's actual output
 
 ## What the Math Can't Do
 
-Kumar and colleagues showed that Shapley values face mathematical problems when used as feature importance, that fixes bring in further complexity such as causal reasoning, and that the values don't provide explanations suited to human goals. Even a perfect attribution answers "how was this number computed" and not "why did the world give this outcome".
+Shapley values face mathematical problems when used as feature importance, fixes bring in further complexity such as causal reasoning, and the values don't provide explanations suited to human goals. Even a perfect attribution answers "how was this number computed" and not "why did the world give this outcome".
 
 ## Using Explanations Responsibly
 

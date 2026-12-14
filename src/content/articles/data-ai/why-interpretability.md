@@ -33,7 +33,7 @@ This failure has a name, a **shortcut**, and it is the same family as the leakag
 | Safety and legal review | A reviewer or regulator asks what the model relies on, as in [AI Regulation and the EU AI Act](/data-ai/ai-regulation) |
 | Science and insight | A pricing model that shows how age and edition move prices teaches the team something |
 
-Wachter, Mittelstadt and Russell argued in a legal paper that explanations should give grounds to contest an automated decision, and that they can be given without opening the black box. Not every use needs the same kind of explanation. A developer wants to see the whole model, and a seller wants one sentence about one listing.
+Legal scholarship has argued that explanations should give grounds to contest an automated decision, and that they can be given without opening the black box. Not every use needs the same kind of explanation. A developer wants to see the whole model, and a seller wants one sentence about one listing.
 
 ## Kinds of Explanation
 
@@ -45,11 +45,9 @@ Wachter, Mittelstadt and Russell argued in a legal paper that explanations shoul
 
 ## The Debate
 
-Rudin argues in a 2019 paper that, for high-stakes decisions, explaining a black box is the wrong approach.
+One side holds that, for high-stakes decisions, explaining a black box is the wrong approach. It is likely to perpetuate bad practices and can potentially cause catastrophic harm, and the way forward is to design models that are inherently interpretable.
 
-She says it is likely to perpetuate bad practices and can potentially cause catastrophic harm, and that the way forward is to design models that are inherently interpretable. 
-
-Others hold that explanations of complex models are useful for debugging and for oversight where accuracy gains matter. The pages ahead show evidence for both sides: simple models can match complex ones on tabular data, and explanations of complex models have real limits, as [The Limits of Explanations](/data-ai/explanation-limits) shows.
+The other side holds that explanations of complex models are useful for debugging and for oversight where accuracy gains matter. The pages ahead show evidence for both sides: simple models can match complex ones on tabular data, and explanations of complex models have real limits, as [The Limits of Explanations](/data-ai/explanation-limits) shows.
 
 ## A Practical Stance
 
