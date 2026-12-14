@@ -1,6 +1,6 @@
 # Coreva
 
-A text-first study guide with one ordered roadmap per subject: **System Design** (fundamentals, building blocks, distributed systems, patterns and the classic papers), **Algorithms** (the data structures, techniques and strategies behind coding problems) and **Data & AI** (from data and math through machine learning and language models to the landmark papers). It is for learning concepts, not for practicing exercises. The site name is **Coreva** and lives in `src/config.ts`.
+A text-first study guide with one ordered roadmap per subject: **System Design** (fundamentals, building blocks, distributed systems, patterns and the classic papers), **Algorithms** (the data structures, techniques and strategies behind coding problems) and **Data & AI** (from data and math through machine learning and language models to the landmark papers). It is for learning concepts, not for practicing exercises.
 
 ## Status
 
