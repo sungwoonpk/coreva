@@ -17,7 +17,7 @@
 <figcaption>Each stage sees fewer items and spends more on each</figcaption>
 </figure>
 
-Covington, Adams and Sargin described this design for YouTube recommendations: two neural networks, one for candidate generation and one for ranking, where the first retrieves a small subset of hundreds of videos from a large corpus.
+YouTube's published recommendation design is an example: two neural networks, one for candidate generation and one for ranking, where the first retrieves a small subset of hundreds of videos from a large corpus.
 
 ## Why Not Rank Everything
 
