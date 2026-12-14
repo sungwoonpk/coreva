@@ -31,13 +31,13 @@ Voting helps and the returns shrink. Five labelers on a vague guideline, at five
 
 ## Labels Are Never Perfect
 
-Even carefully built public datasets contain mistakes. Northcutt, Athalye and Mueller used a method for finding label errors and then had people check the candidates. They estimated an average of at least 3.3% label errors across the test sets of 10 widely used datasets, and at least 6% in the ImageNet validation set. The next page, [Label Noise and Weak Supervision](/data-ai/weak-supervision), looks at what such errors do to a model.
+Even carefully built public datasets contain mistakes. A study that used an automatic method to find label errors, and then had people check the candidates, estimated an average of at least 3.3% errors across the test sets of 10 widely used datasets, and at least 6% in the ImageNet validation set. The next page, [Label Noise and Weak Supervision](/data-ai/weak-supervision), looks at what such errors do to a model.
 
 The practical lesson is to measure agreement on a sample, set aside a small set labeled by the most careful people as a gold set, and use it to score both the model and the labelers.
 
 ## Spending a Small Budget Well
 
-Labels cost money, so the order in which items are labeled matters. **Active learning** picks the items most useful to label next. Settles's survey of the field describes strategies such as uncertainty sampling, which asks for the label where the current model is least sure, and query by committee, which asks where several models disagree.
+Labels cost money, so the order in which items are labeled matters. **Active learning** picks the items most useful to label next. Common strategies include uncertainty sampling, which asks for the label where the current model is least sure, and query by committee, which asks where several models disagree.
 
 We tried uncertainty sampling on a pool of 4,000 simulated examples with a plain classifier, averaged over 30 runs. The best possible accuracy on this data is 86.1%.
 
