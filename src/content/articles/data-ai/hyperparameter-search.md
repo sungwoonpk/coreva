@@ -26,9 +26,7 @@ Grid search picks a few values per setting and tries every combination. With thr
 | Minimum per leaf 10, 40, 100 | $4.93, $4.92, $4.97 |
 | L2 penalty 0.01, 1, 50 | $4.86, $4.87, $5.09 |
 
-One setting dominates. A learning rate of 0.01 was too slow to fit anything in 90 trees and cost over two dollars, while the other three settings moved the average by 5 to 23 cents. Bergstra and Bengio observed this pattern across data sets: for most, only a few of the hyperparameters really matter, and which ones differ from data set to data set.
-
-Their conclusion was that randomly chosen trials are more efficient than trials on a grid. The reason is visible in the table. A grid with three values per setting tests only three learning rates, however many runs are spent, because every combination repeats the same three. If the best rate lies between them, no run finds it.
+One setting dominates. A learning rate of 0.01 was too slow to fit anything in 90 trees and cost over two dollars, while the other three settings moved the average by 5 to 23 cents. The same pattern shows up across data sets in published studies: for most, only a few of the hyperparameters really matter, and which ones differ from data set to data set. The conclusion drawn from that is that randomly chosen trials are more efficient than trials on a grid. The reason is visible in the table. A grid with three values per setting tests only three learning rates, however many runs are spent, because every combination repeats the same three. If the best rate lies between them, no run finds it.
 
 ## Random Search
 
@@ -45,7 +43,7 @@ Nine random runs got within six cents of 81 grid runs. The gap is small here for
 
 ## Stopping Weak Runs Early
 
-Most candidates are clearly bad after a short time. **Successive halving**, the core of the Hyperband method of Li and colleagues, gives many candidates a small budget, keeps the best third, gives the survivors three times more, and repeats. The paper describes it as speeding up random search through adaptive resource allocation and early stopping, and reports speedups of over an order of magnitude on deep learning and kernel problems.
+Most candidates are clearly bad after a short time. **Successive halving**, the core of the Hyperband method, gives many candidates a small budget, keeps the best third, gives the survivors three times more, and repeats. Its authors describe it as speeding up random search through adaptive resource allocation and early stopping, and report speedups of over an order of magnitude against Bayesian optimization on deep learning and kernel problems.
 
 We tried it on 27 random settings, with the number of trees as the resource: all 27 got 10 trees, the best 9 got 30, the best 3 got 90.
 
