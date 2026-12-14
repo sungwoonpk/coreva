@@ -50,7 +50,7 @@ Three things stand out.
 
 **Estimates matter most as problems grow.** Counting unmet goals cut the states expanded about 3.5 times with four books and about 11 times with seven.
 
-**A better heuristic is not always a faster one.** The relaxed maximum expanded more states than counting unmet goals on six and seven books, and took much longer per state to compute. In our code, the eight seven-book problems took 16.7 seconds in total with it and 0.2 seconds with the simple count, since computing the relaxed problem is expensive in Python.
+**A better heuristic is not always a faster one.** The relaxed maximum expanded more states than counting unmet goals on six and seven books, and took much longer per state to compute. In our code, the eight seven-book problems took about 80 times longer in total with it than with the simple count, since computing the relaxed problem is expensive in Python.
 
 **Greedy search is far faster and gives longer plans.** It expanded 32 states against 23,146 and returned plans of 17 steps where 14 was possible. For many applications, such as a warehouse robot that replans often, a good plan soon is worth more than the best plan later.
 
