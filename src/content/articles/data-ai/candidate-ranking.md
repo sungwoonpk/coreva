@@ -61,11 +61,10 @@ We trained a small logistic regression to combine the four scores, on a validati
 | --- | --- |
 | Best single source, BPR | 0.230 |
 | Combined ranker scoring all 500 books | 0.234 |
-| Same ranker on only 50 candidates | 0.233 |
-| Same ranker on only 100 candidates | 0.236 |
-| Same ranker on only 200 candidates | 0.235 |
+| Same ranker on only 50 candidates | 0.234 |
+| Same ranker on only 100 or 200 candidates | 0.234 |
 
-The ranker gave a small gain over the best source, and restricting it to 50 candidates lost almost nothing, because its top picks were already among them. It put the most weight on the BPR score and a negative weight on popularity, correcting the source's tendency to push popular books.
+The ranker gave a small gain over the best source, and restricting it to 50 candidates lost nothing, because its top picks were already among them. It put the most weight on the BPR score and a negative weight on popularity, correcting the source's tendency to push popular books.
 
 ## After Ranking
 
