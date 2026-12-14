@@ -24,9 +24,9 @@ Given the facts "new seller", "price far below market" and "reported by a buyer"
 
 To check a general set of sentences, write them as a list of **clauses**, each an "or" of symbols or negated symbols, and ask whether some assignment makes every clause true. The classic search procedure, **DPLL**, backtracks over assignments with three shortcuts: stop early when the answer is settled, assign a symbol that appears in only one sign, and assign any clause with a single remaining literal at once.
 
-Modern solvers add **conflict-driven** learning: when a branch fails, they record a new clause that blocks the same mistake elsewhere, as the MiniSat solver describes.
+Modern solvers add **conflict-driven** learning: when a branch fails, they record a new clause that blocks the same mistake elsewhere, as in the MiniSat solver.
 
-SAT is NP-complete, yet solvers handle huge industrial instances. The difficulty depends on structure. Selman, Mitchell and Levesque showed that random formulas are easy at the extremes and hard in between. We ran a simple DPLL on random formulas with 75 symbols and three literals per clause, 100 formulas per ratio of clauses to symbols.
+SAT is NP-complete, yet solvers handle huge industrial instances. The difficulty depends on structure. A classic study showed that random formulas are easy at the extremes and hard in between. We ran a simple DPLL on random formulas with 75 symbols and three literals per clause, 100 formulas per ratio of clauses to symbols.
 
 | Clauses per Symbol | Formulas Satisfiable | Median Search Calls |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ SAT is NP-complete, yet solvers handle huge industrial instances. The difficulty
 <figcaption>Search peaks where about half the formulas are satisfiable, near 4.3 clauses per symbol</figcaption>
 </figure>
 
-With few clauses there are many solutions, so one is found quickly. With many, contradictions appear fast. In between, near 4.3, half the formulas are satisfiable and search works hardest, matching the paper's observation of a peak around that ratio.
+With few clauses there are many solutions, so one is found quickly. With many, contradictions appear fast. In between, near 4.3, half the formulas are satisfiable and search works hardest, matching the known peak around that ratio.
 
 ## Richer Languages
 

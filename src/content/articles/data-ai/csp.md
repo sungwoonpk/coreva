@@ -21,7 +21,7 @@ This is graph coloring: sellers are nodes, shared routes are edges, slots are co
 Plain **backtracking** assigns variables one at a time and undoes the last choice when a constraint breaks, as in [Backtracking](/algorithms/backtracking). It finds problems late. Three ideas find them early:
 
 - **Forward checking.** After assigning a variable, remove the conflicting value from each unassigned neighbor. If any neighbor runs out of values, backtrack now
-- **Arc consistency.** Go further: for every pair of linked variables, require that each remaining value of one has a compatible value in the other, and repeat until nothing changes. Mackworth's 1977 paper on consistency in networks of relations set out the idea of removing such inconsistencies before and during search. The well-known AC-3 algorithm takes at most about e × d³ steps, for e constraints and domains of size d
+- **Arc consistency.** Go further: for every pair of linked variables, require that each remaining value of one has a compatible value in the other, and repeat until nothing changes. The idea of removing such inconsistencies before and during search goes back to a 1977 paper on consistency in networks of relations. The well-known AC-3 algorithm takes at most about e × d³ steps, for e constraints and domains of size d
 - **Ordering.** Assign the **most constrained variable** first, the one with the fewest remaining values, called MRV. Break ties by the variable with the most unassigned neighbors. When choosing a value, try the one that rules out the fewest options for neighbors
 
 ## What They Buy
@@ -40,7 +40,7 @@ The effect is not small. Plain backtracking failed on 18 of 20 problems after tw
 
 ## Local Search
 
-A different approach starts with a complete but broken assignment and repairs it. The **min-conflicts** method picks a variable that violates a constraint and gives it the value that violates the fewest. Minton and colleagues showed that it solved the million queens problem rapidly and applied the idea to scheduling for the Hubble Space Telescope.
+A different approach starts with a complete but broken assignment and repairs it. The **min-conflicts** method picks a variable that violates a constraint and gives it the value that violates the fewest. It solved the million queens problem rapidly, and the idea was applied to scheduling for the Hubble Space Telescope.
 
 We placed queens one per column, using a greedy first guess, and counted repair steps over 10 runs.
 

@@ -16,11 +16,11 @@ A **state** is the set of facts that are true. An action applies when its precon
 
 ## Why It Is Hard
 
-The number of states grows explosively with the number of objects, and deciding whether a plan exists is PSPACE-complete even in its simplest form, as the planning literature notes, citing Bylander. That is believed to be harder than NP. Yet practical planners solve large problems, because most real problems have structure that an estimate can exploit.
+The number of states grows explosively with the number of objects, and deciding whether a plan exists is PSPACE-complete even in its simplest form, as is known from the planning literature. That is believed to be harder than NP. Yet practical planners solve large problems, because most real problems have structure that an estimate can exploit.
 
 ## Heuristics From the Description
 
-The trick is to derive an estimate automatically. Solve a **relaxed** problem where actions never delete anything. Facts then only accumulate, which is much easier to reason about. The FF planner of Hoffmann and Nebel uses forward search with an estimate of goal distance obtained by ignoring delete lists, and it was the most successful automatic planner at the AIPS-2000 competition, according to its authors.
+The trick is to derive an estimate automatically. Solve a **relaxed** problem where actions never delete anything. Facts then only accumulate, which is much easier to reason about. The FF planner uses forward search with an estimate of goal distance obtained by ignoring delete lists, and it was the most successful automatic planner at the AIPS-2000 competition.
 
 We built a small planner for the classic blocks world, stacking books into target towers, and compared four search strategies on eight random problems at each size.
 
