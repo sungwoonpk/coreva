@@ -4,7 +4,7 @@ The price model returns a number, and a wrong number is easy to see. Suppose the
 
 ## A Map of Harms
 
-Weidinger and colleagues reviewed 21 risks of harm from language models in depth and grouped them into six areas. For each, we give an example from the description writer.
+A detailed review of 21 risks of harm from language models grouped them into six areas. For each, we give an example from the description writer.
 
 | Area | What It Covers | Example in the App |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ These are arithmetic from the formula 1 − (1 − p)^n and assume independent o
 
 ## Finding Harms
 
-**Human testing.** People try to break the system, known as red teaming. Perez and colleagues used a second language model to write test inputs for a 280 billion parameter chatbot, and uncovered tens of thousands of offensive replies, which shows how many a hand-written test set can miss. Their automatic approach reaches wide, and people reach creative attacks that no model proposes.
+**Human testing.** People try to break the system, known as red teaming. In one study a second language model wrote test inputs for a 280 billion parameter chatbot and uncovered tens of thousands of offensive replies, which shows how many a hand-written test set can miss. Their automatic approach reaches wide, and people reach creative attacks that no model proposes.
 
 **Structured audits.** Write test prompts for each row of the table above, across the groups and topics that matter. For discrimination, fill templates with different names, groups and contexts and compare tone and content. For leakage, probe for text that looks like memorized training data, as [Memorization and Privacy Attacks](/data-ai/privacy-attacks) shows.
 
