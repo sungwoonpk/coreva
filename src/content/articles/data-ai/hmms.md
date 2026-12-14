@@ -12,7 +12,7 @@ Suppose demand for textbooks is either **quiet** or **busy**, which no one recor
 | Transitions | Quiet stays quiet 90% of days, busy stays busy 80% |
 | Observations | Quiet days are low, medium or high 60%, 30%, 10% of the time, busy days 10%, 35%, 55% |
 
-The **Markov assumption** says tomorrow's state depends only on today's, not on the whole past. **Output independence** says today's sales depend only on today's state. Jurafsky and Martin name three problems for such a model: computing the likelihood of an observation sequence, decoding the most likely hidden states, and learning the probabilities.
+The **Markov assumption** says tomorrow's state depends only on today's, not on the whole past. **Output independence** says today's sales depend only on today's state. Three standard problems for such a model are computing the likelihood of an observation sequence, decoding the most likely hidden states, and learning the probabilities.
 
 ## The Forward Algorithm
 

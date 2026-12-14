@@ -16,11 +16,11 @@ A **state** is the set of facts that are true. An action applies when its precon
 
 ## Why It Is Hard
 
-The number of states grows explosively with the number of objects, and deciding whether a plan exists is PSPACE-complete even in its simplest form, as the planning literature notes, citing Bylander. That is believed to be harder than NP. Yet practical planners solve large problems, because most real problems have structure that an estimate can exploit.
+The number of states grows explosively with the number of objects, and deciding whether a plan exists is PSPACE-complete even in its simplest form, as is known from the planning literature. That is believed to be harder than NP. Yet practical planners solve large problems, because most real problems have structure that an estimate can exploit.
 
 ## Heuristics From the Description
 
-The trick is to derive an estimate automatically. Solve a **relaxed** problem where actions never delete anything. Facts then only accumulate, which is much easier to reason about. The FF planner of Hoffmann and Nebel uses forward search with an estimate of goal distance obtained by ignoring delete lists, and it was the most successful automatic planner at the AIPS-2000 competition, according to its authors.
+The trick is to derive an estimate automatically. Solve a **relaxed** problem where actions never delete anything. Facts then only accumulate, which is much easier to reason about. The FF planner uses forward search with an estimate of goal distance obtained by ignoring delete lists, and it was the most successful automatic planner at the AIPS-2000 competition.
 
 We built a small planner for the classic blocks world, stacking books into target towers, and compared four search strategies on eight random problems at each size.
 
@@ -50,7 +50,7 @@ Three things stand out.
 
 **Estimates matter most as problems grow.** Counting unmet goals cut the states expanded about 3.5 times with four books and about 11 times with seven.
 
-**A better heuristic is not always a faster one.** The relaxed maximum expanded more states than counting unmet goals on six and seven books, and took much longer per state to compute. In our code, the eight seven-book problems took 16.7 seconds in total with it and 0.2 seconds with the simple count, since computing the relaxed problem is expensive in Python.
+**A better heuristic is not always a faster one.** The relaxed maximum expanded more states than counting unmet goals on six and seven books, and took much longer per state to compute. In our code, the eight seven-book problems took about 80 times longer in total with it than with the simple count, since computing the relaxed problem is expensive in Python.
 
 **Greedy search is far faster and gives longer plans.** It expanded 32 states against 23,146 and returned plans of 17 steps where 14 was possible. For many applications, such as a warehouse robot that replans often, a good plan soon is worth more than the best plan later.
 

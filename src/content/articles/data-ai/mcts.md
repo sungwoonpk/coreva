@@ -4,7 +4,7 @@
 
 ## The Four Steps
 
-Each iteration does four things, in the order that Browne and colleagues list in their survey.
+Each iteration does four things, in the order that is standard in the literature.
 
 <figure class="diagram">
 <div class="flow">
@@ -23,7 +23,7 @@ After the budget runs out, play the move that was visited most. The tree is lops
 
 ## Which Child to Walk To
 
-Selection is a bandit problem, as in [Adaptive Experiments and Bandits](/data-ai/bandits): each child has an observed win rate and an uncertainty. Kocsis and Szepesvári applied bandit ideas to tree search in the algorithm **UCT**, and showed it is consistent, meaning the chance of picking the best move approaches one as sampling continues. The usual rule picks the child maximizing
+Selection is a bandit problem, as in [Adaptive Experiments and Bandits](/data-ai/bandits): each child has an observed win rate and an uncertainty. The algorithm **UCT** applies bandit ideas to tree search and is consistent, meaning the chance of picking the best move approaches one as sampling continues. The usual rule picks the child maximizing
 
 wins / visits + C × √(ln(parent visits) / child visits).
 
@@ -74,7 +74,7 @@ After 20,000 iterations from the empty board, the center column received 13,432 
 ## Making It Stronger
 
 - **Better sample games.** Choosing sensible moves in the playouts, such as taking a win or blocking one, removes much of the blind spot, at a cost per game
-- **Learned guidance.** Replace random playouts with a network that estimates the value of a position and which moves to try. AlphaGo combined search with neural networks, as [A Short History of AI](/data-ai/ai-history) describes, and the AlphaZero paper reports reaching superhuman play in chess, shogi and Go within 24 hours starting from random play, given no domain knowledge except the rules
+- **Learned guidance.** Replace random playouts with a network that estimates the value of a position and which moves to try. AlphaGo combined search with neural networks, as [A Short History of AI](/data-ai/ai-history) describes, and AlphaZero reached superhuman play in chess, shogi and Go within 24 hours starting from random play, given no domain knowledge except the rules
 - **Reuse the tree** between moves
 - **Parallel search**
 
