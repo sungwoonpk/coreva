@@ -48,7 +48,7 @@ The accuracy depends on how many are still at risk. Repeating the study many tim
 
 ## The Effect of Price
 
-To ask how factors change the timing, use the **Cox proportional hazards** model, which Bradburn and colleagues describe as the most commonly used multivariate approach in medical survival data. The **hazard** is the rate of the event at time t among those who haven't had it yet. The model says each factor multiplies a baseline hazard by a constant, without assuming the baseline's shape.
+To ask how factors change the timing, use the **Cox proportional hazards** model, the most commonly used multivariate approach in medical survival data. The **hazard** is the rate of the event at time t among those who haven't had it yet. The model says each factor multiplies a baseline hazard by a constant, without assuming the baseline's shape.
 
 We fitted it with the asking price relative to a fair price, and whether the book was in good condition. The simulator's true effects were −2.5 and +0.4.
 

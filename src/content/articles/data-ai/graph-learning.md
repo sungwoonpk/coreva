@@ -10,11 +10,11 @@ A graph has **nodes**, each with a feature vector, and **edges** between them. A
 2. **Aggregate** them with an order-independent operation, such as a sum or mean
 3. **Update** the node's vector from the aggregate and its own previous vector, through learned weights
 
-Gilmer and colleagues showed that several earlier models fit this framework, which they called message passing neural networks. Because aggregation ignores order, the result doesn't depend on how the neighbors are listed, a property a graph model must have since a graph has no natural order.
+Several earlier models fit this framework, which is called message passing neural networks. Because aggregation ignores order, the result doesn't depend on how the neighbors are listed, a property a graph model must have since a graph has no natural order.
 
 ## Graph Convolutions and Cousins
 
-- **GCN**, by Kipf and Welling, averages neighbor vectors, including the node itself, with weights based on node degrees, then applies a linear map and a nonlinearity. They motivated it from a first-order approximation of spectral graph convolutions and used it for semi-supervised learning, where a few nodes are labeled
+- **GCN** averages neighbor vectors, including the node itself, with weights based on node degrees, then applies a linear map and a nonlinearity. It is motivated by a first-order approximation of spectral graph convolutions and was used for semi-supervised learning, where a few nodes are labeled
 - **GraphSAGE** samples a fixed number of neighbors and learns the aggregation, so it can handle nodes that weren't there during training
 - **Graph attention networks** let each node weigh its neighbors differently, learning which ones matter
 
@@ -45,7 +45,7 @@ More layers did not keep helping.
 | 12 | 32.6% |
 | 16 | 34.6% |
 
-Li, Han and Wu showed that graph convolution is a form of Laplacian smoothing, which mixes each node's features with its neighbors'. That is why it works, and why a deep GCN can make node features indistinguishable, called **over-smoothing**. To see it alone, we averaged the features over neighbors k times with no learned weights between, then classified.
+Graph convolution is a form of Laplacian smoothing, which mixes each node's features with its neighbors'. That is why it works, and why a deep GCN can make node features indistinguishable, called **over-smoothing**. To see it alone, we averaged the features over neighbors k times with no learned weights between, then classified.
 
 | Averaging Steps k | Accuracy | Average Similarity Between Any Two Nodes |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ We made a graph where links ignore the program, with the same number of links. F
 
 ## Limits and Practice
 
-- Xu and colleagues showed that message passing networks of the common kind are at most as powerful as the Weisfeiler-Lehman graph isomorphism test, so they can't tell some different graphs apart
+- Message passing networks of the common kind are at most as powerful as the Weisfeiler-Lehman graph isomorphism test, so they can't tell some different graphs apart
 - Predictions can be about a node, an edge, such as whether two students will exchange a book, or a whole graph, using a **pooling** step
 - Large graphs need neighbor sampling, since a few layers can reach most of the graph
 - Split carefully: test nodes linked to training nodes leak information, as in [Data Leakage](/data-ai/data-leakage)
