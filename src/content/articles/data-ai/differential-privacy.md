@@ -4,7 +4,7 @@ Removing names from a table is not enough, since patterns in what remains can po
 
 ## The Definition
 
-Dwork and Roth define it as follows. A randomized algorithm M is (ε, δ)-differentially private if, for every set of outputs S and every pair of datasets x and y that differ in one person's record,
+The standard definition is as follows. A randomized algorithm M is (ε, δ)-differentially private if, for every set of outputs S and every pair of datasets x and y that differ in one person's record,
 
 Pr[M(x) ∈ S] ≤ exp(ε) × Pr[M(y) ∈ S] + δ.
 
@@ -16,7 +16,7 @@ Read it as a bet: an observer looking at the output cannot tell much better than
 
 Some properties of this definition make it practical.
 
-- **Composition.** The guarantees add up: two ε-private analyses are 2ε-private together. Dwork and Roth summarize it as the epsilons and the deltas add up. A privacy budget is spent query by query
+- **Composition.** The guarantees add up: two ε-private analyses are 2ε-private together. Both the epsilons and the deltas add up. A privacy budget is spent query by query
 - **Group privacy.** For a group of k people the guarantee weakens linearly, to kε
 - **Post-processing.** Whatever is done with a private output afterward doesn't weaken the guarantee
 - **No assumptions about the attacker.** The bound holds whatever other data they have
@@ -50,7 +50,7 @@ Each person's answer is deniable, since a "yes" may be a coin flip, and the over
 
 ## Private Model Training
 
-Abadi and colleagues showed how to train neural networks with non-convex objectives under a modest privacy budget, with an algorithm now called DP-SGD. Each step does three things: compute each example's gradient separately, clip each to a maximum length C so no example can dominate, and add Gaussian noise to the sum before updating the model. An accountant tracks how ε grows over steps.
+An algorithm called DP-SGD trains neural networks with non-convex objectives under a modest privacy budget. Each step does three things: compute each example's gradient separately, clip each to a maximum length C so no example can dominate, and add Gaussian noise to the sum before updating the model. An accountant tracks how ε grows over steps.
 
 We trained a logistic regression for "will this listing sell within two weeks" with clipping at 1, a random 1% of examples per step, 500 steps and δ = 10⁻⁵. ε was computed with Google's open-source dp-accounting library. The non-private model scored 76.65%.
 
