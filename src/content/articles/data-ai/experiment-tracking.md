@@ -15,7 +15,7 @@ A run's result depends on far more than the model's name:
 | Libraries and hardware | A new library version changes a default, and a different chip changes a rounding |
 | Metrics, on which test set | A number with no test set attached cannot be compared |
 
-Pineau and colleagues, reporting on the reproducibility program at NeurIPS 2019, describe three parts: a code submission policy, a community-wide reproducibility challenge, and a reproducibility checklist for authors. Each part pushes authors to supply items like those in the table.
+Research conferences have made the same point in their own process. The NeurIPS 2019 reproducibility program had three parts: a code submission policy, a community-wide reproducibility challenge, and a reproducibility checklist for authors. Each part pushes authors to supply items like those in the table.
 
 ## What a Record Looks Like
 
