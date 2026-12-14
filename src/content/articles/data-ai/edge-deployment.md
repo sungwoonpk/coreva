@@ -42,15 +42,15 @@ Before shrinking anything, ask whether a smaller kind of model does the job. On 
 
 | Model | Average Error | Size When Saved |
 | --- | --- | --- |
-| Ridge regression | $3.22 | 521 bytes |
-| Gradient boosted trees, 200 trees | $3.30 | 716 KB |
+| Ridge regression | $3.22 | about 520 bytes |
+| Gradient boosted trees, 200 trees | $3.30 | about 710 KB |
 | Neural network, 4,993 parameters | $3.29 | about 20 KB of weights |
 
 The linear model is a thousand times smaller than the trees and just as accurate on this problem. [Baselines and Heuristics](/data-ai/baselines) ran that comparison for accuracy, and the device adds size as a second reason to run it.
 
 ## Quantization
 
-**Quantization** stores each weight with fewer bits, so 32-bit floats become 16, 8 or 4-bit integers. Jacob and colleagues at Google proposed a scheme that allows inference with integer-only arithmetic and a training procedure that keeps accuracy after quantization, evaluated on MobileNets for ImageNet classification and COCO detection. We applied the simplest form, rounding the trained network's weights after training with one scale per layer, to our price network:
+**Quantization** stores each weight with fewer bits, so 32-bit floats become 16, 8 or 4-bit integers. A published scheme from Google allows inference with integer-only arithmetic, together with a training procedure that keeps accuracy after quantization, and was evaluated on MobileNets for ImageNet classification and COCO detection. We applied the simplest form, rounding the trained network's weights after training with one scale per layer, to our price network:
 
 | Bits per Weight | Size Compared With 32-bit | Average Error |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ The linear model is a thousand times smaller than the trees and just as accurate
 
 Down to 4 bits the error did not change beyond noise, and a quarter of the size came free at 8 bits.
 
-Below that it fell apart: 3 bits cost a dollar and 2 bits a catastrophic $7.80. Where the cliff sits depends on the model and data, so measure it. Models with a few large weights lose more when rounded, and training that simulates rounding, as Jacob and colleagues do, moves the cliff lower. [Distillation and Quantization](/data-ai/distillation-quantization) covers the idea.
+Below that it fell apart: 3 bits cost a dollar and 2 bits a catastrophic $7.80. Where the cliff sits depends on the model and data, so measure it. Models with a few large weights lose more when rounded, and training that simulates rounding moves the cliff lower. [Distillation and Quantization](/data-ai/distillation-quantization) covers the idea.
 
 ## Pruning
 
@@ -80,7 +80,7 @@ Below that it fell apart: 3 bits cost a dollar and 2 bits a catastrophic $7.80. 
 
 Cutting weights without retraining is disastrous, since the survivors no longer fit together. Retraining with the mask in place recovers almost all of it: at 90% removed, 1,793 weights matched the dense network. At 95% the error rose.
 
-The dense network was not given the extra epochs, so part of the gain at 50% is simply more training. Han, Mao and Dally combined pruning, quantization and Huffman coding in Deep Compression, and report storage cuts of 35 to 49 times with no loss of accuracy on image networks, such as AlexNet from 240 MB to 6.9 MB.
+The dense network was not given the extra epochs, so part of the gain at 50% is simply more training. The Deep Compression method combined pruning, quantization and Huffman coding, and reported storage cuts of 35 to 49 times with no loss of accuracy on image networks, such as AlexNet from 240 MB to 6.9 MB.
 
 Our network is tiny and the gain smaller, but the shape of the result is the same.
 

@@ -41,7 +41,7 @@ The strength is that labels come with the data and rare cases can be made on dem
 
 ## What Happens When Models Train on Models
 
-If the generator was itself trained on data, the loop closes: models make text, the text enters the web, and the next models train on it. Shumailov and colleagues showed that using model-generated content in training causes irreversible defects, in which the tails of the original distribution disappear, and called it **model collapse**. They saw it in language models, in variational autoencoders and in Gaussian mixture models.
+If the generator was itself trained on data, the loop closes: models make text, the text enters the web, and the next models train on it. Research on this effect found that training on model-generated content causes irreversible defects, in which the tails of the original distribution disappear. It is called **model collapse**, and it has been shown in language models, in variational autoencoders and in Gaussian mixture models.
 
 We reproduced the effect in its simplest form. Real data came from a distribution with heavy tails. Each generation fit a normal distribution to 100 samples and then drew the next generation's 100 samples from it. We ran 500 such chains for 100 generations:
 

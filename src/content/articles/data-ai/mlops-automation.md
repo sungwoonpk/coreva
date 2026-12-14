@@ -81,7 +81,7 @@ The metrics that decide must be ones the pipeline can compute within the canary 
 
 ## Testing the Pipeline Itself
 
-Breck and colleagues at Google published the ML Test Score, a rubric of 28 tests and monitoring needs for production readiness and for reducing ML technical debt. Their point applies to pipelines: the model's behavior is hard to specify in advance, so teams test the surrounding machinery and the data. Useful tests for the pipeline:
+The ML Test Score, a published rubric of 28 tests and monitoring needs for production readiness, makes a point that applies to pipelines: the model's behavior is hard to specify in advance, so teams test the surrounding machinery and the data. Useful tests for the pipeline:
 
 - Training on a tiny dataset runs end to end in minutes
 - A model with deliberately bad inputs is rejected by the gates

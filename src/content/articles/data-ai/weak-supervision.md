@@ -34,7 +34,7 @@ If they pile up in one class or one kind of example, fix the cause and relabel.
 
 ## Finding Bad Labels
 
-Northcutt, Jiang and Chuang's **confident learning** finds likely label errors by letting a model judge the labels. Train on the noisy data, predict each example's class on rows the model didn't train on, and flag examples where the model confidently prefers a different class than the given label. We tried a simple version on 3,000 examples with 20% flipped labels, averaged over eight runs.
+**Confident learning** finds likely label errors by letting a model judge the labels. Train on the noisy data, predict each example's class on rows the model didn't train on, and flag examples where the model confidently prefers a different class than the given label. We tried a simple version on 3,000 examples with 20% flipped labels, averaged over eight runs.
 
 | Step | Result |
 | --- | --- |
@@ -47,13 +47,13 @@ Northcutt, Jiang and Chuang's **confident learning** finds likely label errors b
 
 The filter is rough. About half of what it flags is fine, and a third of the errors escape it. 
 
-Yet dropping the flagged quarter of the data recovered 4.8 of the 5.6 points lost. Flagged items are best sent back to a person, as the authors do when they check candidates by hand. The method assumes the noise depends on the class and not on the example, which our simulation satisfies and real labels may not.
+Yet dropping the flagged quarter of the data recovered 4.8 of the 5.6 points lost. Flagged items are best sent back to a person to check by hand. The method assumes the noise depends on the class and not on the example, which our simulation satisfies and real labels may not.
 
 ## Making Labels From Rules
 
 Sometimes the problem is not noise but cost: nobody can label 100,000 listings. **Weak supervision** writes small programs called labeling functions, each of which votes on some examples and abstains on the rest. In the textbook app, a function might mark a listing "damaged" when its text mentions "water" or "torn". Each is partial and sometimes wrong.
 
-The Snorkel system of Ratner and colleagues combines them: it estimates each function's accuracy from how often they agree and disagree, without ground truth, then trains a model on the combined labels.
+Systems such as Snorkel combine them: they estimate each function's accuracy from how often they agree and disagree, without ground truth, then train a model on the combined labels.
 
 We simulated five functions on 5,000 listings, with coverage and accuracy as follows. The accuracies are our settings, and the estimates are what a simple combiner recovered from agreement alone.
 
@@ -75,7 +75,7 @@ The combiner found which functions to trust, using no true labels. A majority vo
 | 1,000 hand labels | 83.5% |
 | 5,000 hand labels | 83.7% |
 
-Weak labels, though only 81% correct, trained a model as good as 1,000 hand labels, and for 5,000 listings at no labeling cost. Our problem is easy, so the margins are small. The Snorkel paper reports larger effects on real tasks. It says domain experts built models 2.8 times faster using it than by hand labeling for seven hours, and that predictive performance rose by 45.5 percent on average in that study.
+Weak labels, though only 81% correct, trained a model as good as 1,000 hand labels, and for 5,000 listings at no labeling cost. Our problem is easy, so the margins are small. Published results on real tasks show larger effects: in one user study, domain experts built models 2.8 times faster with Snorkel than by hand labeling for seven hours, and predictive performance rose by 45.5 percent on average.
 
 ## Limits
 

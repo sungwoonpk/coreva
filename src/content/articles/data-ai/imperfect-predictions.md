@@ -15,7 +15,7 @@ The same prediction can sit in a product in very different roles. The more the p
 
 The price suggestion belongs in the second row. A seller sees a number and a reason and can type another.
 
-Microsoft Research's guidelines for human-AI interaction, published in 2019 and evaluated with 49 design practitioners on 20 products, state 18 rules for designs like this. Among them are making clear how well the system can do what it does, and supporting efficient correction.
+A published set of 18 guidelines for human-AI interaction, tested by 49 design practitioners on 20 products, covers designs like this. Among them are making clear how well the system can do what it does, and supporting efficient correction.
 
 ## Showing Uncertainty
 
@@ -61,7 +61,7 @@ Checks like these are plain code around the model. They are cheap and catch the 
 
 Every correction is a label. When a seller overrides the suggestion and the book later sells, the final price is a fresh example of what the model should have said, and the size of the override is a signal of where it is weak. Log what was suggested, what the user did and what happened, and the product teaches the next version.
 
-Two cautions apply. The user's final price is shaped by the suggestion they saw, which biases that data, and [Technical Debt in ML Systems](/data-ai/ml-technical-debt) returns to this feedback loop.
+One caution applies. The user's final price is shaped by the suggestion they saw, which biases that data, and [Technical Debt in ML Systems](/data-ai/ml-technical-debt) returns to this feedback loop.
 
 ## A Checklist
 

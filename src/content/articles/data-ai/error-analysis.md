@@ -44,7 +44,7 @@ We added the flag as an input and retrained on the same data:
 | Draft | $7.53 | $8.65 | $7.08 |
 | With the new edition flag | $3.26 | $1.47 | $3.96 |
 
-The average fell by 57%. Zinkevich's "Rules of Machine Learning" has a rule with this title: "Look for patterns in the measured errors, and create new features." What we did is that rule in action. A new feature should earn its place by shrinking a measured error group, and the next round of analysis tells you whether it did.
+The average fell by 57%. What we did is a standard piece of practical advice: look for patterns in the measured errors, and create new features. A new feature should earn its place by shrinking a measured error group, and the next round of analysis tells you whether it did.
 
 ## Round Two
 

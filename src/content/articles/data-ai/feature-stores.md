@@ -44,7 +44,7 @@ A feature that moves quickly, like this index, is the most sensitive to stalenes
 | Data | The inputs differ in time or availability | A lookup that is a week stale, a cache that misses |
 | Definition | Units, encodings or missing value rules differ | Percent versus fraction, "unknown" coded as 0 or as missing |
 
-Zinkevich's "Rules of Machine Learning" has a rule titled "Measure Training/Serving Skew", and elsewhere advises saving the features used at serving time. The reasoning is simple: the only features you can be sure the model will see are the ones you logged when it was serving.
+Skew should be measured, and the features used at serving time should be saved. The reasoning is simple: the only features you can be sure the model saw are the ones you logged when it was serving.
 
 ## What a Feature Store Does
 

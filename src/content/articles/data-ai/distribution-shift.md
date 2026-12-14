@@ -2,7 +2,7 @@
 
 Every model in this phase has been tested on later months, because later months differ. [Splitting Data Over Time](/data-ai/time-splits) showed the effect on one subject, and [Error Analysis](/data-ai/error-analysis) found it in the errors. This page names the kinds of change, shows which ones a monitor can see, and says what to do about each.
 
-Rabanser, Günnemann and Lipton, in a study of methods for detecting dataset shift, begin from the observation that machine learning systems tend to fail silently when it occurs.
+Machine learning systems tend to fail silently when shift occurs, which is why studies of shift detection start from the problem of noticing it at all.
 
 ## Three Kinds
 
@@ -53,13 +53,13 @@ Inputs are available the moment a request arrives, and outcomes may take weeks. 
 
 The PSI compares the share of data in each band between two periods, and a common rule of thumb treats values above about 0.25 as a large change.
 
-The **domain classifier** trains a model to tell training rows from recent rows: if it can, something about the inputs changed. Rabanser and colleagues found that two-sample testing on a reduced version of the data, using pre-trained classifiers for the reduction, performed best of the methods they tried.
+The **domain classifier** trains a model to tell training rows from recent rows: if it can, something about the inputs changed. In one published comparison of detection methods, two-sample testing on a reduced version of the data, using pre-trained classifiers for the reduction, performed best.
 
 The table has a hard lesson. The concept shift left every input signal flat. Age, condition, price and the predictions had the same distribution as before, and one subject's sold prices had moved. Monitoring inputs finds covariate shift and cannot find concept shift. Only the outcomes can, which means comparing predictions with the sold prices as they arrive, sliced by subject as in [Evaluating Beyond Averages](/data-ai/slice-evaluation), and accepting the delay.
 
 ## Label Shift Can Be Estimated Without Labels
 
-If only the share of outcomes changes, a trick helps. Lipton, Wang and Smola's black box shift estimation uses a trained classifier and its error rates measured before deployment to estimate the new share of each outcome from the model's predictions alone. It needs the classifier's confusion matrix to be invertible and does not need the classifier to be accurate or calibrated.
+If only the share of outcomes changes, a trick helps. **Black box shift estimation** uses a trained classifier and its error rates measured before deployment to estimate the new share of each outcome from the model's predictions alone. It needs the classifier's confusion matrix to be invertible and does not need the classifier to be accurate or calibrated.
 
 We tested it on the question "will this listing sell within two weeks?", where we changed the share of listings that sold while leaving each type of listing alone:
 
@@ -71,7 +71,7 @@ We tested it on the question "will this listing sell within two weeks?", where w
 | 75% | 0.65 | 76% | 0.139, 0.124 |
 | 90% | 0.70 | 92% | 0.137, 0.073 |
 
-The model's average probability barely followed the change, since it stayed anchored to what it had learned, while the estimate from predictions alone tracked the true share to within three points. Adjusting the probabilities with the estimate lowered the Brier score, a measure of probability error where lower is better, at every shifted share. The correction assumes only the share changed, which the simulation guarantees and reality seldom does.
+The model's average probability followed the change only partly, since it stayed anchored to what it had learned, while the estimate from predictions alone tracked the true share to within three points. Adjusting the probabilities with the estimate lowered the Brier score, a measure of probability error where lower is better, at every shifted share. The correction assumes only the share changed, which the simulation guarantees and reality seldom does.
 
 ## Responding
 

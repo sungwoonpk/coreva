@@ -1,12 +1,12 @@
-> **Technical debt** is the future cost of a shortcut taken now, and machine learning adds kinds of it that ordinary code does not have: models entangle their inputs, depend on data that others control, feed on their own predictions, and are used by people nobody listed. Sculley and colleagues at Google argued that quick wins in ML are never free, and the debt shows up as maintenance cost long after the model ships.
+> **Technical debt** is the future cost of a shortcut taken now, and machine learning adds kinds of it that ordinary code does not have: models entangle their inputs, depend on data that others control, feed on their own predictions, and are used by people nobody listed. Quick wins in ML are never free, and the debt shows up as maintenance cost long after the model ships.
 
 The price suggestion has been through a lot in this phase: a baseline, labels, a time split, a new feature, a registry and a pipeline. It is now a system with parts that depend on each other, and some of those dependencies are invisible. This page covers the kinds of debt that appear in such systems, with two small experiments that show how quietly they grow.
 
-## What the Paper Says
+## Where the Idea Comes From
 
-In "Hidden Technical Debt in Machine Learning Systems" (NIPS 2015), Sculley and colleagues use the software engineering idea of technical debt and argue that real-world ML systems commonly incur large ongoing maintenance costs. They explore risk factors that are specific to ML, which their abstract lists as boundary erosion, entanglement, hidden feedback loops, undeclared consumers, data dependencies, configuration issues, changes in the external world and a variety of system-level anti-patterns.
+The idea was applied to ML in a 2015 paper, "Hidden Technical Debt in Machine Learning Systems" (NIPS), which borrowed the software engineering term and argued that real-world ML systems commonly incur large ongoing maintenance costs. The risk factors specific to ML that it lists are boundary erosion, entanglement, hidden feedback loops, undeclared consumers, data dependencies, configuration issues, changes in the external world and a variety of system-level anti-patterns.
 
-The paper's point is that the model is a small part of the system, and most of the debt lies in the rest.
+The model is a small part of the system, and most of the debt lies in the rest.
 
 ## Entanglement
 
@@ -74,7 +74,7 @@ Both directions need to be declared, with owners, which is what [Data Contracts 
 | Dead experimental paths | Old code and features kept just in case, so each change must consider them |
 | Missing tests | No check that a retrained model is sane, as [Automating Training and Release](/data-ai/mlops-automation) argues |
 
-Breck and colleagues at Google followed the paper with the ML Test Score, a rubric of 28 tests and monitoring needs for production readiness and for reducing ML technical debt. It is a ready checklist for deciding which of these to pay down first.
+A follow-up rubric, the ML Test Score, lists 28 tests and monitoring needs for production readiness and for reducing ML technical debt. It is a ready checklist for deciding which of these to pay down first.
 
 ## Paying It Down
 
