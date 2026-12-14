@@ -4,15 +4,15 @@ Deep learning won images, speech and text, and it is tempting to assume it wins 
 
 ## What Published Comparisons Found
 
-Grinsztajn, Oyallon and Varoquaux benchmarked neural networks and tree-based models such as XGBoost and random forests on a standard set of 45 datasets. They found that tree-based models remain state of the art on medium-sized data, about 10,000 samples, even without accounting for their speed.
+One large benchmark compared neural networks with tree-based models such as XGBoost and random forests on a standard set of 45 datasets. Tree-based models stayed ahead on medium-sized data, about 10,000 samples, even without counting their speed.
 
-Shwartz-Ziv and Armon compared recent deep models for tabular data with XGBoost and found that XGBoost outperformed them across the datasets, including those used in the papers that proposed the deep models, and needed much less tuning. They also found that an ensemble of deep models and XGBoost did better than XGBoost alone.
+A second comparison pitted recent deep models for tabular data against XGBoost. XGBoost came out ahead across the datasets, including those used in the papers that proposed the deep models, and needed much less tuning. An ensemble of deep models and XGBoost did better than XGBoost alone.
 
-The first paper also names three properties a tabular neural network should have: robustness to uninformative features, preserving the orientation of the data, and learning irregular functions easily. We tested each on a controlled problem.
+The first study also names three properties a tabular neural network should have: robustness to uninformative features, preserving the orientation of the data, and learning irregular functions easily. We tested each on a controlled problem.
 
 ## Three Tests
 
-We built a problem with six informative features and 3,000 training and 3,000 test rows, and compared gradient boosted trees with a neural network of two layers of 64 units. Scores are R squared on the test rows, where 1 is perfect, averaged over four runs. The setup is ours, not the paper's.
+We built a problem with six informative features and 3,000 training and 3,000 test rows, and compared gradient boosted trees with a neural network of two layers of 64 units. Scores are R squared on the test rows, where 1 is perfect, averaged over four runs. The setup is ours, not the benchmark's.
 
 **Test 1: smooth versus irregular patterns.** In one version the target is a smooth curve of the features. In the other it is a sum of jumps, such as "above this price" and "newer than this", which real tables are full of.
 
