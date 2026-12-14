@@ -29,7 +29,7 @@ Popularity's recall was close behind the others, yet the books it recommended we
 
 ## Correcting for What Was Shown
 
-The ratings we observe are not a random sample. Schnabel and colleagues note that most data for evaluating and training recommenders is subject to selection biases, and adapt methods from causal inference. The basic one is **inverse propensity scoring**: weight each observation by one over the probability that it was observed, so rarely seen items count for more.
+The ratings we observe are not a random sample. Most data for evaluating and training recommenders is subject to selection biases, and methods from causal inference have been adapted to correct for them. The basic one is **inverse propensity scoring**: weight each observation by one over the probability that it was observed, so rarely seen items count for more.
 
 We estimated the average rating over all student and book pairs, which truly is 3.38, from the logged ratings alone. Propensities came from running the simulator's own logging rule many times.
 
@@ -44,7 +44,7 @@ The plain average overstates by 0.45. Self-normalizing, which divides by the sum
 
 ## Sampled Metrics
 
-To save time, many studies rank each chosen item against only 100 random others instead of the whole catalog. Rendle showed that such sampled metrics are inconsistent with the exact ones and don't preserve statements like "A is better than B", not even in expectation. Our own run shows it.
+To save time, many studies rank each chosen item against only 100 random others instead of the whole catalog. Such sampled metrics have been shown to be inconsistent with the exact ones: they don't preserve statements like "A is better than B", not even in expectation. Our own run shows it.
 
 | Model | Recall at 10, Full Ranking | Recall at 10, 100 Sampled Negatives |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ The full ranking puts BPR first. The sampled version puts weighted ALS first, an
 
 ## The Feedback Loop
 
-A recommender decides what people see, people respond, and the responses train the next model. Chaney, Stewart and Engelhardt showed with simulations that training on data confounded this way homogenizes user behavior without increasing utility.
+A recommender decides what people see, people respond, and the responses train the next model. Simulation studies show that training on data confounded this way homogenizes user behavior without increasing utility.
 
 We simulated 15 rounds. Each round the recommender showed five books to every student, some accepted, and it retrained. A share of slots was filled at random.
 
