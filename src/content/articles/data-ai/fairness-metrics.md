@@ -18,13 +18,13 @@ The model doesn't use campus, yet its decisions differ by campus on every row. W
 
 ## Independence: Equal Rates of Decisions
 
-Barocas, Hardt and Narayanan define **independence** as the prediction R being independent of the group A. For a binary decision this is also called demographic parity, statistical parity or group fairness: the share flagged should be the same in each group. Here it is 8.9% against 19.9%, so independence fails.
+**Independence** means the prediction R is independent of the group A. For a binary decision this is also called demographic parity, statistical parity or group fairness: the share flagged should be the same in each group. Here it is 8.9% against 19.9%, so independence fails.
 
 A natural objection is that campus B has twice as many scams, so it should be flagged about twice as often. Independence ignores that. It is the right lens when the outcome in the data is itself suspect, such as who was hired in the past, and the wrong one when groups really differ in the thing being predicted.
 
 ## Separation: Equal Errors
 
-**Separation** is defined as the prediction being independent of the group given the true outcome. For a binary classifier it means equal true positive rates and equal false positive rates. Hardt, Price and Srebro called the requirement of equal true positive rates alone equality of opportunity: people who deserve the positive outcome should have the same chance of getting it regardless of group.
+**Separation** is defined as the prediction being independent of the group given the true outcome. For a binary classifier it means equal true positive rates and equal false positive rates. Requiring equal true positive rates alone is called equality of opportunity: people who deserve the positive outcome should have the same chance of getting it regardless of group.
 
 | Criterion | Campus A | Campus B | Gap |
 | --- | --- | --- | --- |

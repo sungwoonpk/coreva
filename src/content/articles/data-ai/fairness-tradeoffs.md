@@ -1,4 +1,4 @@
-> The common fairness definitions cannot all hold at once when groups differ in how often the outcome occurs. Chouldechova and, separately, Kleinberg, Mullainathan and Raghavan proved this: a score that is equally well calibrated in every group must give unequal error rates, and equalizing error rates makes the score mean different things in different groups. So fairness always involves choosing which definition to satisfy, and what you give up.
+> The common fairness definitions cannot all hold at once when groups differ in how often the outcome occurs. Two independent proofs, published in 2016 and 2017, show this: a score that is equally well calibrated in every group must give unequal error rates, and equalizing error rates makes the score mean different things in different groups. So fairness always involves choosing which definition to satisfy, and what you give up.
 
 [Group Fairness Metrics](/data-ai/fairness-metrics) ended with an apparent puzzle. The review model's scores were close to calibrated in both campuses, and its false positive rate was still twice as high for campus B. This page explains why that was no accident and shows what each fix costs.
 
@@ -19,9 +19,9 @@ The identity holds in any group.
 
 Now suppose we want the two groups to have the same PPV, which is a calibration-like requirement, and the same TPR.
 
-The identity then forces FPR to be proportional to p / (1 − p). If the share of scams differs between campuses, the false positive rates must too. Chouldechova demonstrated that the criteria cannot all be simultaneously satisfied when prevalence differs across groups, and that disparate impact can arise when an instrument fails to satisfy error rate balance.
+The identity then forces FPR to be proportional to p / (1 − p). If the share of scams differs between campuses, the false positive rates must too. One proof shows that the criteria cannot all be satisfied at once when prevalence differs across groups, and that disparate impact can arise when an instrument fails to satisfy error rate balance.
 
-Kleinberg and colleagues proved a related result for risk scores: except in highly constrained special cases, no method can satisfy their three conditions together, calibration within groups and balance for the positive and the negative class. The special cases are perfect prediction and equal base rates.
+The other proof covers risk scores: except in highly constrained special cases, no method can satisfy three conditions together, calibration within groups and balance for the positive and the negative class. The special cases are perfect prediction and equal base rates.
 
 So in the review system, with 8% and 16% scam rates, a calibrated model must make unequal errors. That is a fact about the data, not a flaw in the model or the training.
 
