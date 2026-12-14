@@ -1,6 +1,6 @@
 > A **counterfactual explanation** answers "what would have to change for the outcome to be different?" It names a nearby input that the model treats differently, such as "if the asking price were $34.60, this listing would likely sell within two weeks". It gives a person something to act on, which feature scores do not, but it is only useful if the change is possible and if the model's link to the outcome is real.
 
-[Local Explanations with LIME and SHAP](/data-ai/local-explanations) says how a model computed a prediction. A seller who is told their listing is unlikely to sell usually asks something else: what should I do? Wachter, Mittelstadt and Russell proposed counterfactuals for exactly this. In their words, such explanations describe the smallest change to the world that can be made to obtain a desirable outcome, and they can be given without opening the black box.
+[Local Explanations with LIME and SHAP](/data-ai/local-explanations) says how a model computed a prediction. A seller who is told their listing is unlikely to sell usually asks something else: what should I do? Counterfactuals were proposed for exactly this. Such an explanation describes the smallest change to the world that can be made to obtain a desirable outcome, and it can be given without opening the black box.
 
 ## An Example
 
@@ -22,7 +22,7 @@ A counterfactual is the solution to a small search: find the input closest to th
 
 - **Which inputs may change.** Age and edition are facts. Price, photos and shipping are choices. Only the second kind should appear in an explanation
 - **How distance is measured.** Changing one input a lot or three inputs a little can be the same distance. Preferring fewer changes gives shorter advice, and preferring small changes to each gives more realistic advice
-- **Which direction counts as better.** Wachter and colleagues set out three aims for explanations, including to provide grounds to contest the decision if the outcome is undesired. The counterfactual should lead toward the outcome the person wants
+- **Which direction counts as better.** One stated aim of explanations is to provide grounds to contest the decision if the outcome is undesired. The counterfactual should lead toward the outcome the person wants
 
 ## What the Choices Do
 

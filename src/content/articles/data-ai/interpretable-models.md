@@ -18,7 +18,7 @@ We trained several models on 4,800 simulated listings and scored them on 1,200 l
 
 The readable options span a wide range. A tree small enough to read in a minute was much worse, at $5.33 against $3.30, because a tree must spend its few splits on the biggest effects and can't express a smooth trend in age or a ratio. The linear model, however, matched the complex one, and the additive model came within 13 cents.
 
-The linear model won because this simulated price is nearly linear in the logs of its inputs. A real market is rarely so tidy, but the pattern in the literature is similar for many tabular problems, which is Rudin's point about not assuming that accuracy requires opacity.
+The linear model won because this simulated price is nearly linear in the logs of its inputs. A real market is rarely so tidy, but the pattern in the literature is similar for many tabular problems, which is the case for not assuming that accuracy requires opacity.
 
 ## Types of Readable Model
 

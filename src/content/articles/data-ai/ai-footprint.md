@@ -4,7 +4,7 @@ Every earlier page in this book trained models in seconds on a laptop, and none 
 
 ## Published Measurements
 
-Strubell, Ganesh and McCallum quantified the financial and environmental costs of training NLP models in 2019. In their table of estimated CO2 emissions, in pounds of CO2 equivalent:
+A 2019 study quantified the financial and environmental costs of training NLP models. Its table of estimated CO2 emissions, in pounds of CO2 equivalent, includes:
 
 | Item | Pounds of CO2e |
 | --- | --- |
@@ -17,13 +17,13 @@ Strubell, Ganesh and McCallum quantified the financial and environmental costs o
 
 The first model's emissions are small, about a tenth of a round trip flight. The lesson of the table is the last row: the search that found the model took about 3,000 times more than training the final model once. Cost came from repeating training, not from the model.
 
-Patterson and colleagues analysed T5, Meena, GShard, Switch Transformer and GPT-3 and drew conclusions about the levers.
+A later analysis of T5, Meena, GShard, Switch Transformer and GPT-3 drew conclusions about the levers.
 
-They reported that large but sparsely activated networks can consume less than a tenth of the energy of large dense ones, that CO2e varies by about 5 to 10 times with geographic location, that cloud datacenters can be about 1.4 to 2 times more energy efficient than typical ones, and that accelerators are about 2 to 5 times more effective.
+It reported that large but sparsely activated networks can consume less than a tenth of the energy of large dense ones, that CO2e varies by about 5 to 10 times with geographic location, that cloud datacenters can be about 1.4 to 2 times more energy efficient than typical ones, and that accelerators are about 2 to 5 times more effective.
 
-They concluded that the choice of model, datacenter and processor can reduce the carbon footprint by up to about 100 to 1000 times.
+It concluded that the choice of model, datacenter and processor can reduce the carbon footprint by up to about 100 to 1000 times.
 
-Luccioni, Viguier and Ligozat estimated the footprint of BLOOM, a 176 billion parameter language model. The final training run emitted about 24.7 tonnes of CO2 equivalent counting only the dynamic power consumption of the chips, and 50.5 tonnes counting all processes, from equipment manufacturing to energy-based operational use. Which accounting you use roughly doubles the answer.
+A published estimate of the footprint of BLOOM, a 176 billion parameter language model, found that the final training run emitted about 24.7 tonnes of CO2 equivalent counting only the dynamic power consumption of the chips, and 50.5 tonnes counting all processes, from equipment manufacturing to energy-based operational use. Which accounting you use roughly doubles the answer.
 
 ## The Arithmetic of a Training Run
 
@@ -51,7 +51,7 @@ The same electricity gives very different emissions depending on the grid. For t
 | 0.4 kg per kWh | A mixed grid | 29.7 tonnes |
 | 0.8 kg per kWh | Mostly coal | 59.5 tonnes |
 
-A 16-fold range, from picking where and when to run, compares with Patterson and colleagues' 5 to 10 times. These intensities are round assumed values. Real grids vary by hour, so scheduling flexible training for low-carbon hours is also a lever.
+A 16-fold range, from picking where and when to run, compares with the published 5 to 10 times. These intensities are round assumed values. Real grids vary by hour, so scheduling flexible training for low-carbon hours is also a lever.
 
 ## Training Is Not the Whole Story
 

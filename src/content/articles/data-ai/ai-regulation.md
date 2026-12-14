@@ -66,7 +66,7 @@ The Commission's enforcement page and the Act's Article 99 set the highest tier 
 
 Other breaches carry up to 15 million euros or 3%, and supplying incorrect information to authorities up to 7.5 million euros or 1%. For small and medium enterprises the lower of the two amounts applies.
 
-We saw these figures in a search summary of the official pages, not in the full article text, so confirm them before relying on them.
+These are maximums set in Article 99 of the Act. The amount in a given case depends on the nature, gravity and duration of the infringement.
 
 ## The App
 

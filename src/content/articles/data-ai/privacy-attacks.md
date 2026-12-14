@@ -10,7 +10,7 @@ Sellers entrust the app with names, phone numbers and addresses. A model trained
 | Training data extraction | Can the model be made to output training examples? | Prompting a text model until it recites a seller's phone number |
 | Attribute inference | Can a hidden attribute be inferred from the model's behavior? | Guessing a seller's campus from how the price model reacts to their listing |
 
-The attacker needs far less than the training set. Shokri, Stronati, Song and Shmatikov studied the black-box case, where the attacker can only submit inputs and see outputs, and tested models trained by commercial machine learning services from Google and Amazon, finding that they can be vulnerable to membership inference attacks.
+The attacker needs far less than the training set. Studies of the black-box case, where the attacker can only submit inputs and see outputs, tested models trained by commercial machine learning services from Google and Amazon and found that they can be vulnerable to membership inference attacks.
 
 ## Membership Inference by Confidence
 
@@ -39,7 +39,7 @@ An attack AUC near 0.5 is the goal. The aggregate hides individuals, since an at
 
 ## Extraction From Language Models
 
-Language models are trained on text that may contain private data, and they can reproduce some of it. Carlini and colleagues attacked GPT-2 and extracted hundreds of verbatim text sequences from its training data, including personal information, chat logs, code and 128-bit UUIDs. They also found that larger models were more vulnerable than smaller models.
+Language models are trained on text that may contain private data, and they can reproduce some of it. A published attack on GPT-2 extracted hundreds of verbatim text sequences from its training data, including personal information, chat logs, code and 128-bit UUIDs. It also found that larger models were more vulnerable than smaller models.
 
 This follows from memorization: a bigger model has the capacity to store more specific strings, and a string repeated in the training set or unusual enough to be easily identifiable is the likeliest to be stored. For the app, if raw listings including phone numbers were in a text model's training data, a prompt that begins like a listing could bring a number back.
 

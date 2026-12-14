@@ -4,7 +4,7 @@ Many of the pages in this part end with the same sentence: keep a person in the 
 
 ## Automation Bias
 
-A reviewer who sees a model's recommendation is influenced by it. When the model is usually right, checking each case feels wasteful, and accepting becomes the habit. Goddard, Roudsari and Wyatt published a systematic review of automation bias, covering its frequency, the factors that mediate its effect and ways to mitigate it, which is a widely cited starting reference for the subject.
+A reviewer who sees a model's recommendation is influenced by it. When the model is usually right, checking each case feels wasteful, and accepting becomes the habit. A systematic review of automation bias, covering its frequency, the factors that mediate its effect and ways to mitigate it, is a widely cited starting reference for the subject.
 
 The effect can be put in numbers with a small model. Suppose a model's suggestions are right 90% of the time. A reviewer sees each suggestion and either checks independently or simply accepts it.
 

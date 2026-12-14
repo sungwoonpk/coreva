@@ -4,9 +4,9 @@ A model that is 98% accurate on test data is accurate on data that behaves like 
 
 ## The Surprise
 
-Szegedy and colleagues reported that neural networks learn input-output mappings that are fairly discontinuous, and that a perturbation imperceptible to humans can cause misclassification. The same perturbation also fooled a network trained on a different subset of the data, so the flaw wasn't a quirk of one trained model.
+The first reports found that neural networks learn input-output mappings that are fairly discontinuous, and that a perturbation imperceptible to humans can cause misclassification. The same perturbation also fooled a network trained on a different subset of the data, so the flaw wasn't a quirk of one trained model.
 
-Goodfellow, Shlens and Szegedy argued that the primary cause is the networks' linear nature. Consider a classifier that computes a weighted sum of d inputs. Change every input by a tiny amount ε in the direction that raises the sum, and the sum rises by ε times the total size of the weights, which grows with the number of inputs. Each input barely changes, and the output changes a lot.
+A later explanation puts the primary cause in the networks' linear nature. Consider a classifier that computes a weighted sum of d inputs. Change every input by a tiny amount ε in the direction that raises the sum, and the sum rises by ε times the total size of the weights, which grows with the number of inputs. Each input barely changes, and the output changes a lot.
 
 ## The Fast Gradient Sign Method
 
@@ -36,13 +36,13 @@ Three results matter.
 
 **Direction beats size.** At ε = 0.15, a change of 15% of the pixel range, random noise lowered the network's accuracy by under 3 points and the aimed change by 84.
 
-**Transfer.** Images crafted against the logistic regression, which the network never touched, still cut the network's accuracy to 27.5%. An attacker who can't see your model can build their own and rely on this, as Szegedy and colleagues found.
+**Transfer.** Images crafted against the logistic regression, which the network never touched, still cut the network's accuracy to 27.5%. An attacker who can't see your model can build their own and rely on this, as that early finding showed.
 
 **Linearity at work.** The logistic regression's weights for one class sum in absolute value to 28.1. A change of 0.1 per pixel can therefore move that class's score by as much as 2.8, a large swing for a classifier whose scores usually differ by a few units.
 
 ## Training Against Attacks
 
-Madry and colleagues framed defense as robust optimization, training the network to do well against the worst change inside a small ball around each input, which gave networks with significantly improved resistance to a wide range of attacks against a first-order adversary. A simple version is **adversarial training**: craft attacks against the current model, add them to the training data with their correct labels, and retrain.
+Defense can be framed as robust optimization: train the network to do well against the worst change inside a small ball around each input. This gave networks with significantly improved resistance to a wide range of attacks by a first-order adversary. A simple version is **adversarial training**: craft attacks against the current model, add them to the training data with their correct labels, and retrain.
 
 We tried a crude version for ten rounds at ε = 0.15, accumulating attacked images across rounds.
 
@@ -50,7 +50,7 @@ We tried a crude version for ten rounds at ε = 0.15, accumulating attacked imag
 | --- | --- | --- | --- | --- | --- |
 | Neural network, ordinary | 98.3% | 82.1% | 46.2% | 14.1% | 1.0% |
 | Neural network, adversarially trained | 98.7% | 91.3% | 66.8% | 34.2% | 15.2% |
-| Logistic regression, adversarially trained | 95.0% | 84.6% | 62.8% | 36.3% | 11.9% |
+| Logistic regression, adversarially trained | 95.0% | 84.6% | 62.6% | 35.8% | 11.6% |
 
 The trained network gained 20 points at ε = 0.1 and kept its clean accuracy. The logistic regression, a linear model with no room to bend, gained nothing, and lost 2.8 points of clean accuracy. Three cautions:
 

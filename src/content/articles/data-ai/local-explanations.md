@@ -10,7 +10,7 @@ One test listing: a book with a list price of $51, age 5.1 years, condition 3 an
 
 The Shapley value comes from cooperative game theory, which asks how to share a team's payoff fairly among its members. Treat each input as a player and the prediction as the payoff. The value for an input is its average contribution over all the orders in which inputs could be added to the prediction.
 
-Lundberg and Lee's SHAP assigns each feature an importance value for a particular prediction, and they show it is the unique solution in a class of additive measures with desirable properties, unifying six existing methods.
+SHAP assigns each feature an importance value for a particular prediction. It is the unique solution in a class of additive measures with desirable properties, and it unifies six earlier methods.
 
 "Adding an input" needs a definition of what the model sees when an input is absent. A common choice fills absent inputs with values from a background set of real listings. We used 100 background listings and computed the exact values over the six inputs: list price, age, condition, subject, new edition and season. Six inputs have only 64 combinations, so no approximation was needed.
 
@@ -30,7 +30,7 @@ A sentence for the seller writes itself: the largest factor is that a newer edit
 
 ## LIME
 
-LIME, from Ribeiro, Singh and Guestrin, explains a prediction by learning an interpretable model locally around it. It makes many variations of the listing, asks the black box about each, weights them by closeness to the real listing and fits a simple linear model to the answers. The simple model's weights are the explanation.
+LIME explains a prediction by learning an interpretable model locally around it. It makes many variations of the listing, asks the black box about each, weights them by closeness to the real listing and fits a simple linear model to the answers. The simple model's weights are the explanation.
 
 We built a simplified version, not the published package: it randomly keeps each of the six inputs from this listing or replaces it with a value from a background listing, queries the model, and fits a weighted ridge regression. We ran it with different random seeds on the same listing.
 
@@ -60,7 +60,7 @@ With 50 samples, the "top reason" was a coin flip. With 200 or more it settled. 
 | Units | Contributions in logs, probabilities or dollars tell different stories |
 | What is explained | The model's raw score or the final product output |
 
-Kumar, Venkatasubramanian, Scheidegger and Friedler argue that mathematical problems arise when Shapley values are used for feature importance, that fixes need further complexity such as causal reasoning, and that Shapley values do not provide explanations suited to human-centric goals. The last point matters in practice: a table of contributions answers "how did the model compute this", and a seller usually wants "what can I do about it", which [Counterfactual Explanations](/data-ai/counterfactuals) address.
+Critics point out that mathematical problems arise when Shapley values are used for feature importance, that fixes need further complexity such as causal reasoning, and that Shapley values do not provide explanations suited to human-centric goals. The last point matters in practice: a table of contributions answers "how did the model compute this", and a seller usually wants "what can I do about it", which [Counterfactual Explanations](/data-ai/counterfactuals) address.
 
 ## Practical Use
 

@@ -27,7 +27,7 @@ This result is a reminder that a method is a tool for a particular cause. If the
 
 ## Post-Processing: Adjust the Decisions
 
-Hardt, Price and Srebro showed how to optimally adjust any learned predictor to satisfy equality of opportunity or equalized odds. It treats the model as a black box and chooses a threshold for each group, sometimes randomizing between two thresholds. We used the fairlearn library's implementation.
+A known post-processing method optimally adjusts any learned predictor to satisfy equality of opportunity or equalized odds. It treats the model as a black box and chooses a threshold for each group, sometimes randomizing between two thresholds. We used the fairlearn library's implementation.
 
 | Approach | Gap in True Positive Rates | Gap in False Positive Rates | Gap in Flag Rates | Cost |
 | --- | --- | --- | --- | --- |
@@ -39,9 +39,9 @@ It worked as designed. Equalized odds nearly eliminated both error gaps, and dem
 
 ## In-Processing: Fairness During Training
 
-Agarwal and colleagues' reductions approach reduces fair classification to a sequence of cost-sensitive classification problems, which lets any standard learner be used with a fairness constraint.
+The reductions approach turns fair classification into a sequence of cost-sensitive classification problems, which lets any standard learner be used with a fairness constraint.
 
-We ran it with default settings on the review task. It flagged only 2 to 5% of sellers and had a cost of 0.444, because its default objective is accuracy and not our five-to-one cost, so the run isn't comparable and we don't count it as a result. Fitting the method's objective to the product's real costs is part of using it, and a team applying any such tool has to do that work.
+We ran it with default settings on the review task. It flagged only 2 to 5% of sellers and had a cost of 0.446, because its default objective is accuracy and not our five-to-one cost, so the run isn't comparable and we don't count it as a result. Fitting the method's objective to the product's real costs is part of using it, and a team applying any such tool has to do that work.
 
 Other in-processing methods add a penalty to the loss for a gap, or train an adversary that tries to guess the group from the model's internal representation. They need more tuning than post-processing and can give a single model without group labels at decision time, which post-processing can't.
 

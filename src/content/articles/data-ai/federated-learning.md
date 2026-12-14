@@ -1,6 +1,6 @@
 > **Federated learning** trains a shared model without collecting raw data in one place. Each device or organization trains on its own data and sends only model updates, which a server combines, typically by averaging. It keeps raw data local, which helps with privacy and data ownership, but updates can still leak information, and when clients' data differ a single shared model fits no one perfectly.
 
-Sellers' phones hold their own listing drafts, photos and price history. Collecting everything on a server is simple and also a risk: more to protect, more to be breached and more people who never agreed to share. Federated learning trains on the phones. McMahan and colleagues, who named the approach, described it as the federated learning of deep networks based on iterative model averaging.
+Sellers' phones hold their own listing drafts, photos and price history. Collecting everything on a server is simple and also a risk: more to protect, more to be breached and more people who never agreed to share. Federated learning trains on the phones. The approach was named federated learning and first described as training deep networks by iterative model averaging.
 
 ## The Loop
 
@@ -10,7 +10,7 @@ Sellers' phones hold their own listing drafts, photos and price history. Collect
 4. The server averages the updates, weighted by how much data each client has, to form the new model
 5. Repeat
 
-This is **federated averaging**, or FedAvg. The server never sees a listing, only weights. In McMahan and colleagues' experiments, covering five model architectures and four datasets, it cut the required communication rounds by 10 to 100 times compared with synchronized SGD, because each client does many local steps per round.
+This is **federated averaging**, or FedAvg. The server never sees a listing, only weights. In the original experiments, covering five model architectures and four datasets, it cut the required communication rounds by 10 to 100 times compared with synchronized SGD, because each client does many local steps per round.
 
 Two settings are common. **Cross-device** federated learning involves millions of phones, each with little data and unreliable connections, of which a small fraction take part in any round. **Cross-silo** involves a few organizations, such as hospitals or campuses, each with a lot of data and reliable servers.
 

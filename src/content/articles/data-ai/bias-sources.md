@@ -1,6 +1,6 @@
 > **Bias** in machine learning is a systematic difference in how a system treats or serves groups of people, and it can enter at every step: in the world the data describes, in who is in the data, in how outcomes are measured, in how the model is built and judged, and in how it is used. Finding bias starts with asking where it could have entered, since no single test covers all the ways.
 
-A model that is accurate on average can be much worse for some people, and the cause is rarely a bad algorithm. Suresh and Guttag's framework names seven distinct potential sources of downstream harm, spanning data collection, development and deployment. This page follows the stages of a project and shows, with a small simulation, what some of them look like in numbers.
+A model that is accurate on average can be much worse for some people, and the cause is rarely a bad algorithm. A widely used framework names seven distinct potential sources of downstream harm, spanning data collection, development and deployment. This page follows the stages of a project and shows, with a small simulation, what some of them look like in numbers.
 
 ## The Running Example
 
@@ -10,7 +10,7 @@ Sellers come from two campuses. Campus A supplies 70% of listings and campus B 3
 
 ## Seven Places Bias Enters
 
-The names below follow Suresh and Guttag.
+The names below follow that framework.
 
 | Source | What Goes Wrong | Example in the App |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Suppose campus B's sellers show the scam pattern differently: one of the three s
 
 With 2% representation, the model served campus B much worse, and the shortfall of 12 points would not show in an overall number dominated by campus A. More campus B data helped, and it cost campus A little. When groups differ in the pattern itself, a single model is a compromise, and more data from the scarce group moves the compromise.
 
-Gender Shades by Buolamwini and Gebru is the best-known case in practice. They evaluated commercial gender classifiers and found that darker-skinned females were the most misclassified group, with error rates of up to 34.7%, while the maximum error rate for lighter-skinned males was 0.8%. They also reported that the common benchmarks were mostly lighter-skinned subjects, 79.6% in one and 86.2% in the other, which is a representation and evaluation problem at once.
+The best-known case in practice is the Gender Shades audit of commercial gender classifiers, which found that darker-skinned females were the most misclassified group, with error rates of up to 34.7%, while the maximum error rate for lighter-skinned males was 0.8%. It also reported that the common benchmarks were mostly lighter-skinned subjects, 79.6% in one and 86.2% in the other, which is a representation and evaluation problem at once.
 
 ## Measurement
 
