@@ -40,7 +40,7 @@ Rules differ. The EU's AI Act requires providers of general-purpose AI models to
 
 ## The State of Dataset Records
 
-Longpre and colleagues audited more than 1,800 text datasets for licensing and attribution, as the Data Provenance Initiative. They found license omission above 70% and error rates above 50% on widely used dataset hosting sites. A license field copied from a hosting site is therefore weak evidence. For a team gathering data, the work is to trace each dataset to its original source and read the terms there.
+The Data Provenance Initiative audited more than 1,800 text datasets for licensing and attribution. It found license omission above 70% and error rates above 50% on widely used dataset hosting sites. A license field copied from a hosting site is therefore weak evidence. For a team gathering data, the work is to trace each dataset to its original source and read the terms there.
 
 If an organization trains on a catalog of 1,000 datasets and 70% lack a license, then 700 datasets need manual review. At 30 minutes each, that is 350 hours of work. The number is arithmetic from the audit's headline rate and our assumed review time, and it explains why provenance is cheapest to record at the time data is collected.
 
