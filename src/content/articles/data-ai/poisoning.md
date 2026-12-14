@@ -31,9 +31,9 @@ Six poisoned images, half a percent of the data, taught the network a rule that 
 
 ## The Attack Surface
 
-Gu, Dolan-Gavitt and Garg called this the machine learning model supply chain. They built a backdoored network, which they named BadNets, and showed an example in which a street sign classifier identifies stop signs as speed limits when a sticker is added.
+This is the machine learning model supply chain. A backdoored network known as BadNets showed an example in which a street sign classifier identifies stop signs as speed limits when a sticker is added.
 
-The backdoor persisted even after the network was retrained for a new task, which they reported as causing an average accuracy drop of 25% when the trigger was present. The point is that a model, or a dataset, you download may not be what its description claims.
+The backdoor persisted even after the network was retrained for a new task, causing an average accuracy drop of 25% when the trigger was present. The point is that a model, or a dataset, you download may not be what its description claims.
 
 | Where Poison Enters | Example in the App |
 | --- | --- |
@@ -44,9 +44,9 @@ The backdoor persisted even after the network was retrained for a new task, whic
 | Labeling vendors | Labelers, or a compromised labeling tool, flip a pattern of labels |
 | Dependencies and model files | Code or files in the training environment are altered |
 
-Carlini and colleagues studied the web-scale case and argued that poisoning web-scale datasets is practical. They showed that an attacker could, at the time of the study, poison 10 popular datasets.
+A study of the web-scale case argued that poisoning web-scale datasets is practical: at the time of the study, an attacker could have poisoned 10 popular datasets.
 
-In one attack, "split-view poisoning", the content a dataset index lists is later swapped, since the index stores links and the content behind a link can change; they estimated that poisoning 0.01% of the LAION-400M or COYO-700M datasets would cost about 60 US dollars.
+In one attack, "split-view poisoning", the content a dataset index lists is later swapped, since the index stores links and the content behind a link can change; the study estimated that poisoning 0.01% of the LAION-400M or COYO-700M datasets would cost about 60 US dollars.
 
 A second attack times edits to appear in the periodic snapshots of sources such as Wikipedia.
 

@@ -6,7 +6,7 @@ If that knowledge lives only in the heads of the people who built it, the next o
 
 ## Model Cards
 
-Mitchell and colleagues proposed model cards as short documents accompanying trained machine learning models, to encourage transparent model reporting. Their framework has a standard layout, which we fill in for the price suggestion with figures from this book.
+Model cards were proposed as short documents accompanying trained machine learning models, to encourage transparent model reporting. The framework has a standard layout, which we fill in for the price suggestion with figures from this book.
 
 | Section | What It Holds | Price Suggestion |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Mitchell and colleagues proposed model cards as short documents accompanying tra
 
 ## The Numbers Section
 
-The quantitative analysis is the section that does the most work. Mitchell and colleagues ask for results broken down by the factors in the card, not one overall figure, because that is where unequal performance appears, as in [Evaluating Beyond Averages](/data-ai/slice-evaluation).
+The quantitative analysis is the section that does the most work. The framework asks for results broken down by the factors in the card, not one overall figure, because that is where unequal performance appears, as in [Evaluating Beyond Averages](/data-ai/slice-evaluation).
 
 | Slice | Average Error | Notes |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ Two details make this useful and not decorative. The percent column shows that l
 
 ## Datasheets for Datasets
 
-Gebru and colleagues observed that the machine learning community had no standardized process for documenting datasets, and proposed that each dataset be accompanied by a datasheet documenting its motivation, composition, collection process and recommended uses, among other things. The questions work as a checklist before and after collecting data.
+The machine learning community had no standardized process for documenting datasets, and datasheets were proposed to fill the gap: each dataset is accompanied by a document covering its motivation, composition, collection process and recommended uses, among other things. The questions work as a checklist before and after collecting data.
 
 | Topic | Questions, Answered for Our Simulated Listings |
 | --- | --- |

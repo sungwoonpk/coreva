@@ -50,7 +50,7 @@ We tried a crude version for ten rounds at ε = 0.15, accumulating attacked imag
 | --- | --- | --- | --- | --- | --- |
 | Neural network, ordinary | 98.3% | 82.1% | 46.2% | 14.1% | 1.0% |
 | Neural network, adversarially trained | 98.7% | 91.3% | 66.8% | 34.2% | 15.2% |
-| Logistic regression, adversarially trained | 95.0% | 84.6% | 62.8% | 36.3% | 11.9% |
+| Logistic regression, adversarially trained | 95.0% | 84.6% | 62.6% | 35.8% | 11.6% |
 
 The trained network gained 20 points at ε = 0.1 and kept its clean accuracy. The logistic regression, a linear model with no room to bend, gained nothing, and lost 2.8 points of clean accuracy. Three cautions:
 
