@@ -8,7 +8,7 @@
 - **Seasonal**: the pattern that repeats with a fixed period, here 12 months
 - **Remainder**: whatever is left, noise and unusual events
 
-Hyndman and Athanasopoulos write two forms. **Additive**: value = trend + season + remainder. **Multiplicative**: value = trend × season × remainder. The additive form suits seasonal swings of roughly constant size. When the swings grow with the level, the multiplicative form fits, and taking logarithms turns it into an additive one.
+There are two forms. **Additive**: value = trend + season + remainder. **Multiplicative**: value = trend × season × remainder. The additive form suits seasonal swings of roughly constant size. When the swings grow with the level, the multiplicative form fits, and taking logarithms turns it into an additive one.
 
 ## Which Form Is Ours
 

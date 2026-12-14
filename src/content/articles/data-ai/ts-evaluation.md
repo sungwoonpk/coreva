@@ -34,7 +34,7 @@ The same model scored from 0.50 to 2.91 depending on where it started. On averag
 <figcaption>Each test uses only data before its origin</figcaption>
 </figure>
 
-Hyndman and Athanasopoulos call this time series cross-validation, a rolling forecasting origin. Report errors **by horizon**, because the one month and twelve month errors are different problems, and by season, because August may be much harder than June. Decide whether to refit at each origin, as a real system would, and whether the training window grows or slides, as in [Retraining and Continual Learning](/data-ai/continual-learning).
+This is also called time series cross-validation, or a rolling forecasting origin. Report errors **by horizon**, because the one month and twelve month errors are different problems, and by season, because August may be much harder than June. Decide whether to refit at each origin, as a real system would, and whether the training window grows or slides, as in [Retraining and Continual Learning](/data-ai/continual-learning).
 
 ## Leaks That Only Time Series Have
 

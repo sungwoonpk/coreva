@@ -16,7 +16,7 @@ The forecast is the level. The parameter α between 0 and 1 sets how fast old da
 | 0.5 | 0.50, 0.25, 0.125, 0.062, 0.031 | 97% |
 | 0.9 | 0.90, 0.09, 0.009, 0.001, 0.000 | 100% |
 
-A small α smooths heavily and reacts slowly. A large α chases the latest value. Hyndman and Athanasopoulos note that this family was proposed in the late 1950s and has motivated some of the most successful forecasting methods.
+A small α smooths heavily and reacts slowly. A large α chases the latest value. This family was proposed in the late 1950s and has motivated some of the most successful forecasting methods.
 
 **Holt's** method adds a trend that is smoothed too, and **Holt-Winters** adds seasonality with its own smoothing. The seasonal part can be additive, preferred when seasonal swings are roughly constant, or multiplicative, preferred when they change in proportion to the level. Our fitted multiplicative model had α = 0.54 for the level, 0.26 for the trend, and 0 for the season, meaning it found no change worth tracking in the seasonal pattern.
 
