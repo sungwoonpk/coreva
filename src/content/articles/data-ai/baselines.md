@@ -38,13 +38,13 @@ The simulation built that effect in, and real data won't be as clean, but the pa
 
 ## Why Start Simple
 
-Zinkevich's "Rules of Machine Learning", from Google, starts with "Don't be afraid to launch a product without machine learning" and says that if machine learning is not required, don't use it until you have data. Three practical reasons support this.
+A product can often launch without machine learning, and if learning is not required, it is wise to wait until there is data. Three practical reasons support this.
 
 - **A baseline tells you if learning helps at all.** If the best model is close to the best rule, the added cost of training, serving and monitoring has to be justified some other way
 - **It finds problems early.** A broken join or a leaking column shows up when a trivial rule scores suspiciously well
 - **It can be the fallback.** When the model service fails, the rule is what keeps the product working
 
-Rule 3 of the same guide is to choose machine learning over a complex heuristic, because a complex heuristic is unmaintainable. The rungs above show where the line sits: a few readable rules are a fine baseline, and a pile of special cases is the thing learning should replace.
+The opposite also holds: a complex heuristic is hard to maintain, and learning is the better choice there. The rungs above show where the line sits: a few readable rules are a fine baseline, and a pile of special cases is the thing learning should replace.
 
 ## Kinds of Baseline
 

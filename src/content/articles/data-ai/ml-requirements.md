@@ -4,7 +4,7 @@
 
 ## What the Product Needs
 
-Google's "Rules of Machine Learning" has a rule that applies here: "First, design and implement metrics" (Rule 2), before building anything. That guide is a good checklist of what to settle early. For the textbook app, the questions look like this:
+Settle the metrics before building anything, and settle the other requirements with them. For the textbook app, the questions look like this:
 
 | Question | Our Answer for the Price Suggestion |
 | --- | --- |
