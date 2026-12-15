@@ -32,9 +32,10 @@ const { subject, topic } = Astro.props;
             <ul>
               {group.topics.map((t) => (
                 <li>
-                  <a href={`${subject.path}/${t.slug}`} aria-current={t.slug === topic.slug ? 'page' : undefined}>
+                  <a href={`${subject.path}/${t.slug}`} data-path={`${subject.path}/${t.slug}`} aria-current={t.slug === topic.slug ? 'page' : undefined}>
                     <span class="n num">{t.number}</span>
                     <span class="t">{t.title}</span>
+                    <span class="dot" aria-hidden="true"></span>
                   </a>
                 </li>
               ))}
@@ -58,6 +59,14 @@ const { subject, topic } = Astro.props;
     ))
   }
 </nav>
+
+<script>
+  // A small dot after every topic this reader has marked as read.
+  import { onReadChange } from '../lib/read';
+
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.side-nav a[data-path]')];
+  onReadChange((read) => links.forEach((a) => a.toggleAttribute('data-read', read.has(a.dataset.path!))));
+</script>
 
 <style>
   .side-nav {
@@ -83,6 +92,19 @@ const { subject, topic } = Astro.props;
   a[aria-current='page'] {
     color: var(--text);
     font-weight: 600;
+  }
+  .dot {
+    display: none;
+    flex: none;
+    align-self: center;
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  a[data-read] .dot {
+    display: block;
   }
   .n {
     flex: none;

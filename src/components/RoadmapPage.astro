@@ -33,6 +33,12 @@ const { phases } = subject;
     <div class="content">
       <h1>{subject.name}</h1>
 
+      <div class="overall" data-path={subject.path} data-total={subject.topics.length} hidden>
+        <p class="line"><span class="num count-read"></span> of <span class="num">{subject.topics.length}</span> topics read</p>
+        <span class="bar" aria-hidden="true"><span class="fill"></span></span>
+        <button type="button" class="reset">Reset</button>
+      </div>
+
       <label class="search-field">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
@@ -54,7 +60,7 @@ const { phases } = subject;
       {
         phases.map((phase, i) => (
           <section id={phase.slug} data-title={phase.title}>
-            <p class="eyebrow">Phase {i + 1}</p>
+            <p class="eyebrow">Phase {i + 1}<span class="phase-read num" data-total={phase.topics.length}></span></p>
             <h2>{phase.title}</h2>
             <div class="groups">
               {groupTopics(subject.topics, phase).map((group) =>
@@ -62,7 +68,7 @@ const { phases } = subject;
                   <details class="group">
                     <summary>
                       <span class="g">{group.name}</span>
-                      <span class="count num">{group.topics.length}</span>
+                      <span class="count num" data-total={group.topics.length}>{group.topics.length}</span>
                       <svg class="chev" viewBox="0 0 8 14" width="8" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M1 1l6 6-6 6" />
                       </svg>
@@ -70,9 +76,11 @@ const { phases } = subject;
                     <ul class="topics">
                       {group.topics.map((t) => (
                         <li>
-                          <a href={`${subject.path}/${t.slug}`} class="row">
+                          <a href={`${subject.path}/${t.slug}`} class="row" data-path={`${subject.path}/${t.slug}`}>
                             <span class="n num">{t.number}</span>
                             <span class="t" data-title={t.title}>{t.title}</span>
+                            <span class="mark" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2 4.8-5"></path></svg></span>
+                            <span class="sr" hidden>Read</span>
                           </a>
                         </li>
                       ))}
@@ -82,9 +90,11 @@ const { phases } = subject;
                   <ul class="topics ungrouped">
                     {group.topics.map((t) => (
                       <li>
-                        <a href={`${subject.path}/${t.slug}`} class="row">
+                        <a href={`${subject.path}/${t.slug}`} class="row" data-path={`${subject.path}/${t.slug}`}>
                           <span class="n num">{t.number}</span>
                           <span class="t" data-title={t.title}>{t.title}</span>
+                          <span class="mark" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2 4.8-5"></path></svg></span>
+                          <span class="sr" hidden>Read</span>
                         </a>
                       </li>
                     ))}
@@ -154,6 +164,42 @@ const { phases } = subject;
   // The roadmap filter hides and shows phases, which changes what is current.
   document.getElementById('roadmap-search')?.addEventListener('input', schedule);
   update();
+</script>
+
+<script>
+  // Show what has been read: a check on each topic, a count on each group and
+  // phase, and the total under the title. The marks come from this browser only.
+  import { onReadChange, clearRead } from '../lib/read';
+
+  const rows = [...document.querySelectorAll<HTMLAnchorElement>('.row[data-path]')];
+  const overall = document.querySelector<HTMLElement>('.overall')!;
+
+  const countRead = (scope: ParentNode) => scope.querySelectorAll('.row[data-read]').length;
+
+  onReadChange((read) => {
+    for (const row of rows) {
+      const on = read.has(row.dataset.path!);
+      row.toggleAttribute('data-read', on);
+      row.querySelector<HTMLElement>('.sr')!.hidden = !on;
+    }
+    document.querySelectorAll<HTMLElement>('details.group').forEach((g) => {
+      const n = countRead(g);
+      const el = g.querySelector<HTMLElement>('.count')!;
+      el.textContent = n ? `${n} / ${el.dataset.total}` : el.dataset.total!;
+    });
+    document.querySelectorAll<HTMLElement>('.phase-read').forEach((el) => {
+      const n = countRead(el.closest('section')!);
+      el.textContent = n ? ` · ${n} of ${el.dataset.total} read` : '';
+    });
+    const n = countRead(document);
+    overall.hidden = n === 0;
+    overall.querySelector<HTMLElement>('.count-read')!.textContent = String(n);
+    overall.querySelector<HTMLElement>('.fill')!.style.width = `${(100 * n) / Number(overall.dataset.total)}%`;
+  });
+
+  overall.querySelector('.reset')!.addEventListener('click', () => {
+    if (confirm('Clear every read mark in this subject? Other subjects stay as they are.')) clearRead(overall.dataset.path!);
+  });
 </script>
 
 <script>
@@ -470,5 +516,83 @@ const { phases } = subject;
     flex: 1;
     line-height: 1.4;
     transition: color 0.2s var(--ease);
+  }
+
+  /* A topic marked as read gets a small filled check at the end of its row. */
+  .mark {
+    flex: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    align-self: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+  }
+  .row[data-read] .mark {
+    display: inline-flex;
+  }
+  .row[data-read] .t {
+    color: var(--muted);
+  }
+  .row[data-read]:hover .t {
+    color: var(--accent);
+  }
+  .sr:not([hidden]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .phase-read {
+    color: var(--muted);
+  }
+  .overall {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .overall[hidden] {
+    display: none;
+  }
+  .overall .line {
+    margin: 0;
+  }
+  .overall .bar {
+    flex: 1 1 120px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .overall .fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.3s var(--ease);
+  }
+  .reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .reset:hover {
+    color: var(--text);
   }
 </style>

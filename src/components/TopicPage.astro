@@ -41,9 +41,17 @@ const Content = rendered?.Content ?? null;
     <h1>{topic.title}</h1>
     {
       Content ? (
-        <div class="prose">
-          <Content />
-        </div>
+        <>
+          <div class="prose">
+            <Content />
+          </div>
+          <button type="button" class="read-toggle" data-path={`${subject.path}/${topic.slug}`} aria-pressed="false">
+            <span class="box" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2 4.8-5"></path></svg>
+            </span>
+            <span class="label-text">Mark as read</span>
+          </button>
+        </>
       ) : (
         <p class="soon">Coming soon.</p>
       )
@@ -73,6 +81,21 @@ const Content = rendered?.Content ?? null;
   </div>
   </div>
 </Base>
+
+<script>
+  import { onReadChange, readSet, setRead } from '../lib/read';
+
+  const button = document.querySelector<HTMLButtonElement>('.read-toggle');
+  if (button) {
+    const path = button.dataset.path!;
+    onReadChange((read) => {
+      const on = read.has(path);
+      button.setAttribute('aria-pressed', String(on));
+      button.querySelector('.label-text')!.textContent = on ? 'Read' : 'Mark as read';
+    });
+    button.addEventListener('click', () => setRead(path, !readSet().has(path)));
+  }
+</script>
 
 <style>
   /* The contents list sits in the left column; an article without one keeps its
@@ -147,10 +170,46 @@ const Content = rendered?.Content ?? null;
     color: var(--muted);
   }
 
+  .read-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 56px;
+    padding: 9px 16px 9px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border);
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .read-toggle:hover {
+    background: var(--surface-hover);
+  }
+  .read-toggle .box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--muted);
+    color: transparent;
+    transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .read-toggle[aria-pressed='true'] .box {
+    background: var(--accent);
+    box-shadow: none;
+    color: #fff;
+  }
+
   .pager {
     display: grid;
     gap: 16px;
-    margin-top: 96px;
+    margin-top: 48px;
     padding-top: 24px;
     border-top: 1px solid var(--border);
   }
