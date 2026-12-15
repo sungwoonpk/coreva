@@ -10,7 +10,7 @@ rating ≈ average + student bias + book bias + p · q
 
 where p · q is the sum of products of matching entries. It is large when the student's and the book's strong factors line up. The model learns all vectors by minimizing the squared error on the ratings that exist, plus a **regularization** penalty on the size of the vectors, so that students with few ratings don't get extreme ones.
 
-Koren, Bell and Volinsky wrote that the Netflix Prize competition demonstrated matrix factorization models to be superior to classic nearest-neighbor techniques, and that they can also use implicit feedback, temporal effects and confidence levels.
+The Netflix Prize competition demonstrated that matrix factorization models are superior to classic nearest-neighbor techniques. They can also use implicit feedback, temporal effects and confidence levels.
 
 ## Training
 

@@ -21,10 +21,10 @@ Any method that is not clearly better than the second row has learned nothing ab
 
 ## User-Based and Item-Based
 
-The idea of collaborative filtering was put simply by the GroupLens system for netnews: predict scores from the heuristic that people who agreed in the past will probably agree again. Its two common forms:
+The idea was put simply by an early system for netnews: predict scores from the heuristic that people who agreed in the past will probably agree again. Its two common forms:
 
 - **User-based.** To predict a student's rating of a book, find students with similar ratings who rated that book, and average how far they were above or below their baseline, weighted by similarity
-- **Item-based.** Find books rated similarly to this one among those the student has rated, and average the student's own ratings of them. Sarwar and colleagues at GroupLens studied this approach, and Amazon described an **item-to-item** version whose online computation scales independently of the number of customers and items, because the book-to-book similarities are computed in advance
+- **Item-based.** Find books rated similarly to this one among those the student has rated, and average the student's own ratings of them. Early studies examined this approach, and Amazon described an **item-to-item** version whose online computation scales independently of the number of customers and items, because the book-to-book similarities are computed in advance
 
 Similarity is usually the correlation or cosine between two rows or columns, measured on the ratings both share, after removing biases. Two books rated by only two students can look perfectly similar by accident. A **shrinkage** term pulls similarities toward zero when few ratings support them.
 

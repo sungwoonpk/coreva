@@ -13,13 +13,13 @@ So the goal changes from predicting a number to ordering items: put what a stude
 
 ## Weighted Matrix Factorization
 
-Hu, Koren and Volinsky treat the data as an indication of positive and negative preference with vastly varying confidence levels.
+Weighted matrix factorization treats the data as an indication of positive and negative preference with vastly varying confidence levels.
 
 Every student and book pair gets a target, 1 if there was an interaction and 0 if not, and a **confidence** that is higher for interactions, often 1 + α times the strength. The model fits all pairs, including the zeros, with each weighted by its confidence, using alternating least squares with a shortcut that makes the zeros cheap.
 
 ## Learning to Rank
 
-**Bayesian Personalized Ranking** (BPR), from Rendle and colleagues, optimizes ranking directly. It samples triples: a student, a book the student chose and one they did not, and adjusts the vectors so the chosen book scores higher.
+**Bayesian Personalized Ranking** (BPR) optimizes ranking directly. It samples triples: a student, a book the student chose and one they did not, and adjusts the vectors so the chosen book scores higher.
 
 The loss is the negative log of the logistic function of the score difference. Maximizing it relates closely to the area under the ROC curve, as [Thresholds, ROC and Precision-Recall Curves](/data-ai/roc-pr) describes: the probability that a random positive ranks above a random negative.
 
