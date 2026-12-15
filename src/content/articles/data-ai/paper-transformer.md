@@ -34,7 +34,7 @@ BLEU on the 2014 translation benchmarks, higher being better:
 
 The base model trained for 12 hours on eight processors, and the big one for 3.5 days. The paper estimated the base model's training at 3.3 × 10¹⁸ operations, against 9.6 × 10¹⁸ or more for the earlier models on English to German. It also did well on grammatical parsing of English, an early sign that the design wasn't specific to translation.
 
-Note the base model's French score: it trailed the earlier systems there. The clear win in both languages came from the big one.
+Note the base model's French score: it trailed the earlier systems there. Only the big one won in both languages, by about 2 BLEU in German and by half a point in French.
 
 ## A Detail That Changed
 

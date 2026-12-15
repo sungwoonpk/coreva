@@ -33,9 +33,9 @@ The generator is pushed toward kinds scored above one half. The paper showed tha
 
 ## A Practical Fix in the Paper
 
-Early on, fakes are obvious. Suppose the discriminator gives a fake only 0.01 probability of being real. The strength of the signal on the generator depends on which goal it uses:
+Early on, fakes are obvious. Suppose the discriminator gives a fake only 0.01 probability of being real. The strength of the signal on the generator depends on which goal it uses, measured on the raw score before it is squashed into a probability:
 
-| Generator Goal | Slope on the Discriminator's Score |
+| Generator Goal | Size of the Slope on the Discriminator's Raw Score |
 | --- | --- |
 | Make "this is fake" less likely, as in the game | 0.01 |
 | Make "this is real" more likely | 0.99 |
