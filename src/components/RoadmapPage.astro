@@ -37,6 +37,10 @@ const { phases } = subject;
         <p class="line"><span class="num count-read"></span> of <span class="num">{subject.topics.length}</span> topics read</p>
         <span class="bar" aria-hidden="true"><span class="fill"></span></span>
         <button type="button" class="reset">Reset</button>
+        <a class="continue" hidden>
+          Continue with <span class="num next-n"></span> <span class="next-t"></span>
+          <svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6" /></svg>
+        </a>
       </div>
 
       <label class="search-field">
@@ -195,6 +199,19 @@ const { phases } = subject;
     overall.hidden = n === 0;
     overall.querySelector<HTMLElement>('.count-read')!.textContent = String(n);
     overall.querySelector<HTMLElement>('.fill')!.style.width = `${(100 * n) / Number(overall.dataset.total)}%`;
+
+    // Pick up where the reader left off: the first unread topic after the last
+    // one they have read, or the first unread one from the top if nothing
+    // follows it.
+    const last = rows.findLastIndex((r) => r.hasAttribute('data-read'));
+    const next = rows.slice(last + 1).find((r) => !r.hasAttribute('data-read')) ?? rows.find((r) => !r.hasAttribute('data-read'));
+    const link = overall.querySelector<HTMLAnchorElement>('.continue')!;
+    link.hidden = !next;
+    if (next) {
+      link.href = next.href;
+      link.querySelector('.next-n')!.textContent = next.querySelector('.n')!.textContent;
+      link.querySelector('.next-t')!.textContent = next.querySelector<HTMLElement>('.t')!.dataset.title!;
+    }
   });
 
   overall.querySelector('.reset')!.addEventListener('click', () => {
@@ -594,5 +611,26 @@ const { phases } = subject;
   }
   .reset:hover {
     color: var(--text);
+  }
+  .continue {
+    flex-basis: 100%;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .continue[hidden] {
+    display: none;
+  }
+  .continue .num {
+    color: var(--muted);
+  }
+  .continue svg {
+    align-self: center;
+    transition: transform 0.2s var(--ease);
+  }
+  .continue:hover svg {
+    transform: translateX(2px);
   }
 </style>
