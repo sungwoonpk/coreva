@@ -12,7 +12,7 @@ All three subjects are fully written:
 | Algorithms | 11 | 137 |
 | Data & AI | 14 | 260 |
 
-Each subject's front page shows its phases and groups; groups expand to show topics, and a search field filters the page as you type. Home shows a slowly turning planet in the logo's colors, with one moon per subject circling it. The header has search across all subjects, a toggle between the dark theme (the default) and the light one, and a menu for Home and the subjects. A topic without an article says "Coming soon."
+Each subject's front page shows its phases and groups; groups expand to show topics, and a search field filters the page as you type. Home shows a slowly turning planet in the logo's colors, with one moon per subject circling it. The header has search across all subjects, a toggle between the dark theme (the default) and the light one, and a menu for Home and the subjects. Each article ends with a "Mark as read" button; the roadmap then shows a check on that topic and how much of each phase and subject is read, kept in your browser only. A topic without an article says "Coming soon."
 
 ## Why this shape
 
