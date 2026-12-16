@@ -33,7 +33,6 @@ Each subject is one ordered roadmap. Topics are numbered (`4.12`), so you always
 
 | Screen | Dark | Light |
 | --- | --- | --- |
-| **Home** | ![Home, dark](docs/images/home-dark.png) | ![Home, light](docs/images/home-light.png) |
 | **Roadmap** | ![Roadmap, dark](docs/images/roadmap-dark.png) | ![Roadmap, light](docs/images/roadmap-light.png) |
 | **Article** | ![Article, dark](docs/images/article-dark.png) | ![Article, light](docs/images/article-light.png) |
 
