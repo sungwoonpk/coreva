@@ -1,29 +1,43 @@
-# Coreva
+<h1 align="center">Coreva</h1>
 
-A text-first study guide with one ordered roadmap per subject: **System Design** (fundamentals, building blocks, distributed systems, patterns and the classic papers), **Algorithms** (the data structures, techniques and strategies behind coding problems) and **Data & AI** (from data and math through machine learning and language models to the landmark papers). It is for learning concepts, not for practicing exercises.
+Coreva is a personal project, made to help me study: it is a site where I write short articles on system design, algorithms, and data and AI, so I can learn the concepts and look them up again later.
 
-## Status
+## What Is Coreva?
 
-All three subjects are fully written:
+| Subject | What it covers | Phases | Articles |
+| --- | --- | --- | --- |
+| **System Design** | Fundamentals, building blocks, distributed systems, patterns and the classic papers | 9 | 187 |
+| **Algorithms** | The data structures, techniques and strategies behind coding problems | 11 | 137 |
+| **Data & AI** | Data and math, machine learning, language models and the landmark papers | 14 | 260 |
 
-| Subject | Phases | Topics |
-| --- | --- | --- |
-| System Design | 9 | 187 |
-| Algorithms | 11 | 137 |
-| Data & AI | 14 | 260 |
+Each subject is one ordered roadmap. Topics are numbered (`4.12`), so you always know where you are.
 
-Each subject's front page shows its phases and groups; groups expand to show topics, and a search field filters the page as you type. Home shows a slowly turning planet in the logo's colors, with one moon per subject circling it. The header has search across all subjects, a toggle between the dark theme (the default) and the light one, and a menu for Home and the subjects. Each article ends with a "Mark as read" button; the roadmap then shows a check on that topic and how much of each phase and subject is read, kept in your browser only. A topic without an article says "Coming soon."
+## How an Article Reads
 
-## Why this shape
+- It opens with a short summary box.
+- It follows one running example from start to finish.
+- Diagrams and tables appear only where they make a point clearer.
+- It ends with a few Key Points.
 
-| Choice | Why |
+## Features
+
+| Feature | What it does |
 | --- | --- |
-| Few phases, many numbered topics | Easy to see where you are (`4.12`), and topics can grow without reshaping the roadmap. |
-| One topic, one article | Small focused reads, simple progress, simple links between topics. |
-| Static site (Astro) | Fast, no server, writing is plain Markdown. |
-| Roadmap as a data file | The site structure comes from one place, so reordering is a one-line change. |
+| **Roadmap** | Phases, groups and numbered topics for each subject. |
+| **Search** | Finds a phase or topic in every subject as you type. |
+| **Read marks** | A button under each article marks it as read. The roadmap shows a check on it and how much of each phase is done. They are kept in my browser only. |
+| **Continue** | One link on the roadmap to the next topic you have not read. |
+| **Dark and light** | A toggle in the header. Dark is the default. |
 
-## Run it
+## A Look Inside
+
+| Screen | Dark | Light |
+| --- | --- | --- |
+| **Home** | ![Home, dark](docs/images/home-dark.png) | ![Home, light](docs/images/home-light.png) |
+| **Roadmap** | ![Roadmap, dark](docs/images/roadmap-dark.png) | ![Roadmap, light](docs/images/roadmap-light.png) |
+| **Article** | ![Article, dark](docs/images/article-dark.png) | ![Article, light](docs/images/article-light.png) |
+
+## Run It
 
 Needs Node 22.23.4 or newer.
 
@@ -32,26 +46,13 @@ npm install
 npm run dev      # http://localhost:4321
 ```
 
-## Common tasks
-
-| To do this | Do this |
-| --- | --- |
-| Change the site name or description | Edit `SITE` in `src/config.ts`. |
-| Add a subject | Add its data file in `src/data/`, list it in `src/data/subjects.ts`, and add `index.astro` and `[slug].astro` under `src/pages/<subject>/` (copy an existing subject's two files). |
-| Write a topic's article | Add `src/content/articles/<subject>/<slug>.md` and follow [docs/writing.md](docs/writing.md). |
-| Add, rename or move a topic | Edit the subject's file in `src/data/` (`system-design.ts`, `algorithms.ts` or `data-ai.ts`). Numbers follow the order. |
-| Change colors or fonts | Edit the tokens at the top of `src/styles/global.css`. |
-| Check everything | `npm run check` (article rules, type check and a full build). |
-| Check the article rules | `npm run check:articles` (add a path to narrow it, such as `-- data-ai/`). `npm test` runs the tests of the checks themselves. |
-| Check that pages fit every width | `npm run build && npm run check:layout` (needs Google Chrome; set `CHROME_PATH` if Chrome is not in the usual macOS place). |
-| Automatic checks | `.github/workflows/check.yml` runs the tests, `npm run check` and the layout check on every pull request and every push to `main`. |
-
-## Docs
+## More
 
 | Doc | What is in it |
 | --- | --- |
-| [docs/design.md](docs/design.md) | Visual design, tokens, theming, search. |
-| [docs/roadmap.md](docs/roadmap.md) | How the roadmap data works and how topics become articles. |
+| [docs/design.md](docs/design.md) | Visual design, theming, search. |
 | [docs/writing.md](docs/writing.md) | How articles read: voice, shape, sources, diagrams. |
-| [sims/](sims/README.md) | Scripts behind the numbers in the articles, and which ones are missing. |
-| [docs/decisions/](docs/decisions/) | Short records of the decisions that shape the project: static site, roadmap as data, nine phases, distributed data in one phase, our own patterns, subjects and the Algorithms roadmap, its revision, and the Data & AI roadmap. |
+| [docs/roadmap.md](docs/roadmap.md) | How the roadmap data works and how topics become articles. |
+| [docs/development.md](docs/development.md) | Changing the site: adding subjects and topics, checks. |
+| [docs/decisions/](docs/decisions/) | Short records of the decisions behind the project. |
+| [sims/](sims/README.md) | Scripts behind the numbers in the articles. |
