@@ -1,6 +1,6 @@
 <h1 align="center">Coreva</h1>
 
-Coreva is a personal project, made to help me study: it is a site where I write short articles on system design, algorithms, and data and AI, so I can learn the concepts and look them up again later.
+Coreva is a personal project, made to help me study: contains articles on system design, algorithms, and data and AI, so I can learn the concepts and look them up again later.
 
 ## What Is Coreva?
 
