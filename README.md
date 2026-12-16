@@ -1,8 +1,6 @@
 <h1 align="center">Coreva</h1>
 
-<p align="center"><b>How big systems, algorithms and AI work, one short article at a time.</b></p>
-
-Coreva is a study site with 584 articles in three subjects. It is for learning concepts in plain words, not for practicing exercises.
+Coreva is a personal project, made to help me study: it is a site where I write short articles on system design, algorithms, and data and AI, so I can learn the concepts and look them up again later.
 
 ## What Is Coreva?
 
@@ -27,10 +25,9 @@ Each subject is one ordered roadmap. Topics are numbered (`4.12`), so you always
 | --- | --- |
 | **Roadmap** | Phases, groups and numbered topics for each subject. |
 | **Search** | Finds a phase or topic in every subject as you type. |
-| **Read marks** | A button under each article marks it as read. The roadmap shows a check on it and how much of each phase is done. |
+| **Read marks** | A button under each article marks it as read. The roadmap shows a check on it and how much of each phase is done. They are kept in my browser only. |
 | **Continue** | One link on the roadmap to the next topic you have not read. |
 | **Dark and light** | A toggle in the header. Dark is the default. |
-| **No sign-up** | Nothing to create or log into. Read marks stay in your own browser. |
 
 ## A Look Inside
 
