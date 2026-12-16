@@ -26,8 +26,8 @@ function fail(message) {
 }
 
 const pages = readdirSync(dist, { recursive: true })
-  .filter((f) => f.endsWith('index.html'))
-  .map((f) => '/' + relative(dist, join(dist, f, '..')).replaceAll('\\', '/'))
+  .filter((f) => f.endsWith('index.html') || f === '404.html')
+  .map((f) => (f === '404.html' ? '/404.html' : '/' + relative(dist, join(dist, f, '..')).replaceAll('\\', '/')))
   .filter((p) => p.includes(filter))
   .sort();
 if (!pages.length) fail(`No built page matches "${filter}".`);
