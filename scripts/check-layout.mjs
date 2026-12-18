@@ -167,6 +167,10 @@ socket.close();
 const closed = new Promise((resolve) => chrome.once('exit', resolve));
 chrome.kill();
 await closed;
-rmSync(profile, { recursive: true, force: true, maxRetries: 3 });
+// Cleaning up the temporary profile is best effort: Chrome can still be writing
+// to it for a moment, and that must not fail a check that already passed.
+try {
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+} catch {}
 server.close();
 process.exit(found ? 1 : 0);
