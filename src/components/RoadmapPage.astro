@@ -33,12 +33,12 @@ const { phases } = subject;
     <div class="content">
       <h1>{subject.name}</h1>
 
-      <div class="overall" data-path={subject.path} data-total={subject.topics.length} hidden>
-        <p class="line"><span class="num count-read"></span> of <span class="num">{subject.topics.length}</span> topics read</p>
+      <div class="overall" data-path={subject.path} data-total={subject.topics.length}>
+        <p class="line"><span class="num count-read">0</span> of <span class="num">{subject.topics.length}</span> topics read</p>
         <span class="bar" aria-hidden="true"><span class="fill"></span></span>
-        <button type="button" class="reset">Reset</button>
+        <button type="button" class="reset" hidden>Reset</button>
         <a class="continue" hidden>
-          Continue with <span class="num next-n"></span> <span class="next-t"></span>
+          <span class="verb">Continue with</span> <span class="num next-n"></span> <span class="next-t"></span>
           <svg viewBox="0 0 8 14" width="7" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6" /></svg>
         </a>
       </div>
@@ -196,7 +196,7 @@ const { phases } = subject;
       el.textContent = n ? ` · ${n} of ${el.dataset.total} read` : '';
     });
     const n = countRead(document);
-    overall.hidden = n === 0;
+    overall.querySelector<HTMLElement>('.reset')!.hidden = n === 0;
     overall.querySelector<HTMLElement>('.count-read')!.textContent = String(n);
     overall.querySelector<HTMLElement>('.fill')!.style.width = `${(100 * n) / Number(overall.dataset.total)}%`;
 
@@ -209,6 +209,7 @@ const { phases } = subject;
     link.hidden = !next;
     if (next) {
       link.href = next.href;
+      link.querySelector('.verb')!.textContent = n === 0 ? 'Start with' : 'Continue with';
       link.querySelector('.next-n')!.textContent = next.querySelector('.n')!.textContent;
       link.querySelector('.next-t')!.textContent = next.querySelector<HTMLElement>('.t')!.dataset.title!;
     }
@@ -608,6 +609,9 @@ const { phases } = subject;
     cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .reset[hidden] {
+    display: none;
   }
   .reset:hover {
     color: var(--text);
