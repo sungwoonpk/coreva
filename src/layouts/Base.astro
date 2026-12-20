@@ -55,6 +55,7 @@ const pageTitle = title ? (plainTitle ? title : `${title} · ${SITE.name}`) : SI
     </script>
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class:list={['bar', width]}>
         <a href="/" id="home-link" class="home" aria-label={`${SITE.name} home`}><Wordmark /></a>
@@ -65,7 +66,7 @@ const pageTitle = title ? (plainTitle ? title : `${title} · ${SITE.name}`) : SI
         </div>
       </div>
     </header>
-    <main class:list={[width]}>
+    <main id="main" tabindex="-1" class:list={[width]}>
       <slot />
     </main>
     <script>
@@ -102,6 +103,25 @@ const pageTitle = title ? (plainTitle ? title : `${title} · ${SITE.name}`) : SI
 </html>
 
 <style>
+  /* Off screen until a keyboard user tabs to it, then it sits above the header. */
+  .skip {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 20;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    transform: translateY(-200%);
+  }
+  .skip:focus {
+    transform: none;
+  }
+  main:focus {
+    outline: none;
+  }
   header {
     position: sticky;
     top: 0;
