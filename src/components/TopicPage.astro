@@ -61,7 +61,7 @@ const Content = rendered?.Content ?? null;
   <nav class="pager" aria-label="Previous and next topic">
     {
       prev ? (
-        <a href={`${subject.path}/${prev.slug}`}>
+        <a href={`${subject.path}/${prev.slug}`} rel="prev">
           <span class="label">Previous</span>
           <span class="title"><span class="num">{prev.number}</span> {prev.title}</span>
         </a>
@@ -71,7 +71,7 @@ const Content = rendered?.Content ?? null;
     }
     {
       next && (
-        <a href={`${subject.path}/${next.slug}`} class="next">
+        <a href={`${subject.path}/${next.slug}`} class="next" rel="next">
           <span class="label">Next</span>
           <span class="title"><span class="num">{next.number}</span> {next.title}</span>
         </a>
@@ -95,6 +95,18 @@ const Content = rendered?.Content ?? null;
     });
     button.addEventListener('click', () => setRead(path, !readSet().has(path)));
   }
+
+  // j goes to the next topic and k to the previous one, as in most readers.
+  document.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (event.key !== 'j' && event.key !== 'k') return;
+    const target = event.target as HTMLElement;
+    if (target.closest('input, textarea, select, [contenteditable]')) return;
+    const link = document.querySelector<HTMLAnchorElement>(
+      `.pager a[rel="${event.key === 'j' ? 'next' : 'prev'}"]`,
+    );
+    if (link) location.assign(link.href);
+  });
 </script>
 
 <style>
