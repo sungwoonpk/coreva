@@ -128,3 +128,44 @@ mark {
     navigation: none;
   }
 }
+
+/* Printing or saving as PDF: light colors whatever the theme, and only the
+   page itself, without the header, side map, buttons or footer. */
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --border: #d2d2d7;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0071e3;
+    --term: #1d4ed8;
+    --bad: #d92d20;
+    color-scheme: light;
+  }
+  header,
+  footer,
+  .skip,
+  .side,
+  .back,
+  .pager,
+  .read-toggle {
+    display: none !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .layout {
+    display: block !important;
+  }
+  .page {
+    max-width: none !important;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

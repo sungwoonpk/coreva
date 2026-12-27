@@ -24,6 +24,7 @@ The logo is the artwork in `docs/assets/logo-source.png`, a transparent PNG, cro
 - **Not found (`404.html`)** is a short page for any address that does not exist: "404", a plain sentence and links to Home and each subject, inside the normal header (so search still works). The host serves it for unknown paths. The layout check includes it.
 - **Skip link.** The first thing a keyboard user tabs to is a "Skip to content" pill that jumps past the header to the page's `main` element. It stays off screen until focused.
 - **Keys on a topic page.** `j` goes to the next topic and `k` to the previous one (the Next and Previous links at the bottom). They do nothing while typing in a field or with Ctrl, Cmd, Alt or Shift held.
+- **Printing.** Print or Save as PDF gives the page itself in light colors, whatever the theme: no header, side map, Previous and Next links, read button or footer, and a table row or code block is not split across pages.
 - **Footer** on every page: the last updated date (the last commit's date, or the build date without git history).
 
 ## Search
