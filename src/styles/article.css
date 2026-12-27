@@ -952,3 +952,16 @@
 .prose .nest.hl > span {
   color: var(--term);
 }
+
+/* Printing: code in the light highlight theme, and no block split across pages. */
+@media print {
+  :root[data-theme='dark'] .prose .astro-code,
+  :root[data-theme='dark'] .prose .astro-code span {
+    color: var(--shiki-light) !important;
+  }
+  .prose pre,
+  .prose figure,
+  .prose tr {
+    break-inside: avoid;
+  }
+}
